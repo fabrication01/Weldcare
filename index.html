@@ -21,7 +21,7 @@
 
   <style>
     /* =====================================================================
-       TEMA BARU: SOFT 3D ICE-BLUE NEUMORPHISM (HIGH CONTRAST)
+       TEMA: SOFT 3D ICE-BLUE NEUMORPHISM (HIGH CONTRAST - SYNC SAKU)
        ===================================================================== */
     :root,
     [data-theme="light"] {
@@ -80,7 +80,7 @@
       --orb-opacity: 0.95;
     }
 
-    /* MODE GELAP OPSIONAL (TOMBOL BULAN POJOK KANAN ATAS) */
+    /* MODE GELAP */
     [data-theme="dark"] {
       --bg-page: linear-gradient(160deg, #090F1E 0%, #0F172A 50%, #14203C 100%);
       --bg-solid: #0F172A;
@@ -152,7 +152,7 @@
       overflow-x: hidden;
     }
 
-    /* DEKORASI BOLA 3D BACKGROUND (MIRIP FOTO REFERENSI) */
+    /* DEKORASI BOLA 3D BACKGROUND */
     .bg-orb {
       position: fixed;
       border-radius: 50%;
@@ -188,10 +188,10 @@
     /* TOMBOL TOGGLE THEME 3D POJOK KANAN ATAS */
     .theme-toggle-fab {
       position: fixed;
-      top: 14px;
-      right: 16px;
-      width: 44px;
-      height: 44px;
+      top: 12px;
+      right: 14px;
+      width: 42px;
+      height: 42px;
       border-radius: 14px;
       border: 1.5px solid var(--border-card);
       background: var(--surface-card);
@@ -201,7 +201,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       box-shadow: var(--shadow-soft);
       cursor: pointer;
       z-index: 1050;
@@ -210,6 +210,34 @@
     .theme-toggle-fab:hover {
       transform: translateY(-2px) scale(1.04);
       box-shadow: var(--shadow-card);
+    }
+
+    /* TOMBOL KEMBALI KE PORTAL SAKU FABRIKASI */
+    .back-portal-btn {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface-card-solid);
+      color: var(--accent-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .back-portal-btn:hover {
+      background: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
+      transform: translateY(-50%) scale(1.03);
     }
 
     .page-section {
@@ -230,9 +258,11 @@
       border-bottom: 1px solid var(--nav-border);
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
-      padding: 16px 0;
+      padding: 16px 56px;
       box-shadow: var(--shadow-soft);
       z-index: 1020;
+      position: sticky;
+      top: 0;
     }
     .brand-title {
       font-weight: 800;
@@ -259,27 +289,6 @@
       border: 1px solid var(--border-subtle) !important;
       border-radius: 18px !important;
       box-shadow: none !important;
-    }
-
-    /* LOGO SQUIRCLE 3D LOGIN */
-    .logo-squircle {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 18px auto;
-      border-radius: 28px;
-      background: var(--surface-card-solid);
-      border: 2px solid var(--border-card);
-      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.16), inset 0 2px 6px rgba(255, 255, 255, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .logo-squircle img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 6px 10px rgba(37, 99, 235, 0.25));
     }
 
     /* INPUT & SELECT HIGH CONTRAST */
@@ -312,7 +321,7 @@
       color: var(--text-primary);
     }
 
-    /* INPUT DENGAN IKON KIRI (GAYA LOGIN REFERENSI) */
+    /* INPUT DENGAN IKON KIRI */
     .input-icon-group {
       position: relative;
     }
@@ -329,29 +338,6 @@
     .input-with-left-icon {
       padding-left: 46px !important;
       border-radius: 18px !important;
-    }
-
-    /* Mencegah warna autofill merusak kontras */
-    input:-webkit-autofill,
-    input:-webkit-autofill:hover,
-    input:-webkit-autofill:focus,
-    input:-webkit-autofill:active {
-      -webkit-box-shadow: 0 0 0 40px var(--surface-card-solid) inset !important;
-      -webkit-text-fill-color: var(--text-primary) !important;
-      caret-color: var(--text-primary) !important;
-    }
-
-    /* CHECKBOX BIRU REMEMBER ME */
-    .form-check-input {
-      width: 1.2em;
-      height: 1.2em;
-      border: 1.5px solid var(--border-subtle);
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .form-check-input:checked {
-      background-color: var(--accent-primary);
-      border-color: var(--accent-primary);
     }
 
     /* PRIMARY BUTTON GLOSSY BLUE */
@@ -372,27 +358,6 @@
       box-shadow: 0 12px 26px rgba(37, 99, 235, 0.42);
       color: #FFFFFF !important;
     }
-    .btn-login-pill {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 20px;
-      font-size: 1.05rem;
-      letter-spacing: 0.4px;
-    }
-    .btn-login-arrow {
-      position: absolute;
-      right: 8px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #FFFFFF;
-      font-size: 1.1rem;
-    }
 
     /* SECONDARY BUTTON */
     .btn-outline-theme {
@@ -408,19 +373,6 @@
       background: var(--accent-primary);
       color: #FFFFFF !important;
     }
-
-    .password-wrapper { position: relative; }
-    .password-toggle {
-      position: absolute;
-      top: 50%;
-      right: 16px;
-      transform: translateY(-50%);
-      cursor: pointer;
-      color: var(--text-secondary);
-      font-size: 1.2rem;
-      z-index: 4;
-    }
-    .password-toggle:hover { color: var(--accent-primary); }
 
     /* SECTION TROUBLE & KONDISI */
     .trouble-section {
@@ -676,67 +628,18 @@
   <div class="app-content-layer">
 
     <!-- HEADER TOP -->
-    <div class="top-header sticky-top text-center" id="topHeader" style="display:none;">
-      <h4 class="brand-title m-0 d-flex align-items-center justify-content-center gap-2" style="font-size: 1.45rem;">
+    <div class="top-header text-center" id="topHeader" style="display:none;">
+      <button type="button" class="back-portal-btn" onclick="kembaliKeSaku()" title="Kembali ke SAKU FABRIKASI">
+        <i class="bi bi-arrow-left"></i>
+        <span>SAKU</span>
+      </button>
+      <h4 class="brand-title m-0 d-flex align-items-center justify-content-center gap-2" style="font-size: 1.38rem;">
         <i class="bi bi-shield-check" style="-webkit-text-fill-color: var(--accent-primary);"></i>
         WELDCARE
       </h4>
     </div>
 
     <div class="container py-4">
-
-      <!-- HALAMAN LOGIN -->
-      <div id="loginPage" class="page-section" style="min-height: 86vh; display: flex; align-items: center; justify-content: center;">
-        <div class="col-12 col-sm-10 col-md-6 col-lg-5 mx-auto">
-          <div class="card p-4 p-md-5">
-            <div class="text-center mb-4">
-              <div class="logo-squircle">
-                <img src="https://lh3.googleusercontent.com/d/1AM4NGc_lgGg8Vjp1NnP6hXDwYl2verFM" alt="Logo WELDCARE" loading="lazy">
-              </div>
-              <h2 class="fw-extrabold mb-1" style="color: var(--text-primary); font-weight: 800; letter-spacing: 0.5px; font-size: 2rem;">WELDCARE</h2>
-              <p class="small mb-0" style="color: var(--text-secondary); letter-spacing: 1.6px; font-weight: 600;">P2H EQUIPMENT SYSTEM</p>
-            </div>
-
-            <form onsubmit="handleLogin(event)">
-              <div class="mb-3">
-                <label class="form-label small ms-1 mb-1">Nomor Induk (NIK)</label>
-                <div class="input-icon-group">
-                  <i class="bi bi-person input-icon-left"></i>
-                  <input type="text" class="form-control input-with-left-icon" id="loginNik" required placeholder="Masukkan NIK (Cth: 19020529)">
-                </div>
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label small ms-1 mb-1">Kata Sandi</label>
-                <div class="password-wrapper input-icon-group">
-                  <i class="bi bi-lock input-icon-left"></i>
-                  <input type="password" class="form-control input-with-left-icon" id="loginPassword" required placeholder="Masukkan kata sandi" style="padding-right: 46px;">
-                  <i class="bi bi-eye-slash password-toggle" id="toggleLoginPass" onclick="togglePassword('loginPassword', 'toggleLoginPass')"></i>
-                </div>
-              </div>
-
-              <div class="d-flex justify-content-between align-items-center mb-4 px-1">
-                <div class="form-check m-0 d-flex align-items-center gap-2">
-                  <input class="form-check-input m-0" type="checkbox" id="rememberMeCheck" checked>
-                  <label class="form-check-label small fw-semibold" for="rememberMeCheck" style="color: var(--text-primary); cursor: pointer;">Ingat Saya</label>
-                </div>
-                <a href="#" class="text-decoration-none small fw-bold" style="color: var(--accent-primary);" onclick="lupaSandi()">Lupa Sandi?</a>
-              </div>
-
-              <button type="submit" class="btn btn-theme btn-login-pill w-100" id="btnLogin">
-                <span>Masuk</span>
-                <span class="btn-login-arrow"><i class="bi bi-arrow-right"></i></span>
-              </button>
-
-              <div class="text-center mt-4 pt-2">
-                <small style="color: var(--text-muted); letter-spacing: 1.4px; font-weight: 600; font-size: 0.72rem;">
-                  PT. PUTRA PERKASA ABADI &bull; FABRIKASI
-                </small>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
 
       <!-- HALAMAN BERANDA / DASHBOARD STATISTIK -->
       <div id="dashboardPage" class="page-section" style="display:none;">
@@ -968,57 +871,20 @@
         </div>
       </div>
 
-      <!-- HALAMAN PROFIL & RIWAYAT -->
-      <div id="profilePage" class="page-section" style="display:none;">
-        <div class="row g-4">
-          <div class="col-md-5">
-            <div class="card p-4 text-center">
-              <div class="mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 82px; height: 82px; border-radius: 24px; background: var(--accent-soft-bg); color: var(--accent-primary);">
-                <i class="bi bi-person-bounding-box fs-1"></i>
-              </div>
-              <h5 class="fw-bold m-0" id="profNama" style="color: var(--text-primary);">Nama</h5>
-              <p class="small mb-2 section-subtitle" id="profJabatan">Jabatan</p>
-              <span class="badge badge-soft-blue rounded-pill px-3 py-2 mb-3 mx-auto" id="profPerusahaan">PT</span>
-              <hr class="divider-soft">
-              <div class="text-start mb-4 small p-3 rounded-4 sub-card">
-                <p class="mb-1 label-accent">NIK: <span id="profNik" class="value-strong"></span></p>
-                <p class="mb-0 label-accent">Role: <span id="profRole" class="value-strong"></span></p>
-              </div>
-
-              <h6 class="fw-bold text-start small mb-2" style="color: var(--accent-primary);"><i class="bi bi-key me-1"></i>Ganti Kata Sandi</h6>
-              <form onsubmit="prosesGantiSandi(event)" class="text-start mb-3">
-                <div class="mb-2">
-                  <div class="password-wrapper">
-                    <input type="password" id="oldPass" class="form-control form-control-sm" required placeholder="Sandi Lama" style="padding-right: 40px;">
-                    <i class="bi bi-eye-slash password-toggle" id="tglOld" onclick="togglePassword('oldPass', 'tglOld')"></i>
-                  </div>
-                </div>
-                <div class="mb-2">
-                  <div class="password-wrapper">
-                    <input type="password" id="newPass" class="form-control form-control-sm" required placeholder="Sandi Baru" style="padding-right: 40px;">
-                    <i class="bi bi-eye-slash password-toggle" id="tglNew" onclick="togglePassword('newPass', 'tglNew')"></i>
-                  </div>
-                </div>
-                <button type="submit" class="btn btn-outline-theme btn-sm w-100 mt-2">Update Sandi</button>
-              </form>
-
-              <hr class="divider-soft my-3">
-              <button class="btn btn-danger w-100 fw-bold rounded-pill shadow-sm py-2" onclick="confirmLogout()">
-                <i class="bi bi-box-arrow-right me-1"></i> Keluar Akun
-              </button>
+      <!-- HALAMAN RIWAYAT P2H SAYA -->
+      <div id="historyPage" class="page-section" style="display:none;">
+        <div class="card p-4">
+          <div class="border-bottom divider-soft pb-3 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <h5 class="section-heading m-0" id="myHistoryTitle"><i class="bi bi-clock-history me-2" style="color: var(--accent-primary);"></i>Riwayat P2H Saya</h5>
+              <p class="small section-subtitle m-0 mt-1" id="myHistorySubtitle">-</p>
             </div>
           </div>
-
-          <div class="col-md-7">
-            <div class="card p-4 h-100">
-              <h6 class="section-heading mb-3" id="profileHistoryTitle"><i class="bi bi-clock-history me-2" style="color: var(--accent-primary);"></i>Riwayat Laporan Saya</h6>
-              <div class="table-responsive" style="max-height: 440px;">
-                <table class="table table-hover align-middle small">
-                  <thead></thead>
-                  <tbody id="myHistoryBody"></tbody>
-                </table>
-              </div>
-            </div>
+          <div class="table-responsive" style="max-height: 66vh;">
+            <table class="table table-hover align-middle small">
+              <thead></thead>
+              <tbody id="myHistoryBody"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -1100,9 +966,9 @@
         <i class="bi bi-bar-chart-fill"></i>
         <span>Monitoring</span>
       </a>
-      <a href="#" class="nav-item" id="navProfile" onclick="navTo('profilePage', this.id); return false;">
-        <i class="bi bi-person-fill"></i>
-        <span>Profil</span>
+      <a href="#" class="nav-item" id="navHistory" onclick="navTo('historyPage', this.id); return false;">
+        <i class="bi bi-clock-history"></i>
+        <span>Riwayat</span>
       </a>
     </div>
 
@@ -1111,8 +977,9 @@
   <!-- JAVASCRIPT LOGIC -->
   <script>
     // =========================================================================
-    // KONFIGURASI API GOOGLE APPS SCRIPT (BACKEND)
+    // KONFIGURASI PORTAL SSO & API BACKEND WELDCARE
     // =========================================================================
+    const SAKU_PORTAL_URL = "https://fabrication01.github.io/SakuFabrikasi/";
     const API_URL = "https://script.google.com/macros/s/AKfycbzMU33rhOG-M0n5DJ2zvqI8YNh_d6-gIBFNS4fNYTZwHo2hNTdlrqaNUsvMF4IFcM3k/exec";
 
     async function callApi(action, args = []) {
@@ -1134,14 +1001,80 @@
     }
 
     // =========================================================================
-    // PENGELOLA TEMA TERANG / GELAP & HELPER WARNA
+    // PENGELOLA SESI SSO (1 PINTU LOGIN SAKU FABRIKASI)
+    // =========================================================================
+    function getSsoSession() {
+      const rawStr =
+        localStorage.getItem('saku_user') ||
+        sessionStorage.getItem('saku_user') ||
+        localStorage.getItem('weldcare_user') ||
+        sessionStorage.getItem('weldcare_user');
+
+      if (!rawStr) return null;
+
+      try {
+        const raw = JSON.parse(rawStr);
+        const nik = String(raw.nik || raw.NIK || '').trim();
+        if (!nik) return null;
+
+        return {
+          nik: nik,
+          nama: String(raw.nama || raw.NAMA || '').trim(),
+          jabatan: String(raw.jabatan || raw.JABATAN || '-').trim(),
+          perusahaan: String(raw.perusahaan || raw.company || raw.COMPANY || '-').trim(),
+          role: String(raw.role || raw.rules || raw.RULES || 'USER').trim()
+        };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function isSupervisorOrGL(user) {
+      if (!user) return false;
+      const role = String(user.role || '').toUpperCase();
+      const jabatan = String(user.jabatan || '').toUpperCase();
+      return (
+        role.includes('SUPERVISOR') ||
+        role.includes('GROUP LEADER') ||
+        role.includes('GL') ||
+        jabatan.includes('GROUP LEADER') ||
+        jabatan.includes('SECTION HEAD')
+      );
+    }
+
+    function canAccessApproval(user) {
+      if (!user) return false;
+      const role = String(user.role || '').toUpperCase();
+      return isSupervisorOrGL(user) || role.includes('ADMIN');
+    }
+
+    function redirectToSakuLogin() {
+      Swal.fire({
+        icon: 'info',
+        title: 'Login Diperlukan',
+        html: 'Akses <b>WELDCARE (P2H)</b> terhubung dengan akun terpusat.<br>Silakan masuk melalui <b>SAKU FABRIKASI</b> terlebih dahulu.',
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        confirmButtonText: '<i class="bi bi-box-arrow-in-right me-1"></i> Masuk via SAKU FABRIKASI',
+        confirmButtonColor: '#2563EB'
+      }).then(() => {
+        window.location.href = SAKU_PORTAL_URL + '?redirect=weldcare';
+      });
+    }
+
+    function kembaliKeSaku() {
+      window.location.href = SAKU_PORTAL_URL;
+    }
+
+    // =========================================================================
+    // PENGELOLA TEMA TERANG / GELAP (SINKRON DENGAN SAKU FABRIKASI)
     // =========================================================================
     function getThemeVar(varName) {
       return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
     }
 
     function applySavedTheme() {
-      const saved = localStorage.getItem('weldcare_theme') || 'light';
+      const saved = localStorage.getItem('saku_theme') || localStorage.getItem('weldcare_theme') || 'light';
       document.documentElement.setAttribute('data-theme', saved);
       updateThemeIcon(saved);
     }
@@ -1162,6 +1095,7 @@
       const current = document.documentElement.getAttribute('data-theme') || 'light';
       const next = current === 'light' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('saku_theme', next);
       localStorage.setItem('weldcare_theme', next);
       updateThemeIcon(next);
 
@@ -1190,7 +1124,7 @@
     window.revisionTimestamp = null;
 
     window.globalMonitoringData = [];
-    window.profileHistoryData = [];
+    window.myHistoryData = [];
     window.pendingApprovalData = {};
     window.currentMonitorUnitCode = '';
 
@@ -1269,31 +1203,43 @@
     window.onload = function () {
       applySavedTheme();
 
-      let savedUser = localStorage.getItem('weldcare_user') || sessionStorage.getItem('weldcare_user');
-      if (savedUser) {
-        currentUser = JSON.parse(savedUser);
-        document.getElementById('topHeader').style.display = 'block';
-        document.getElementById('bottomNav').style.display = 'flex';
-        document.getElementById('navApproval').style.display = 'flex';
-
-        setupP2HCategories();
-        let savedPage = localStorage.getItem('weldcare_active_page') || 'dashboardPage';
-        let savedNav = localStorage.getItem('weldcare_active_nav') || 'navHome';
-        if (savedPage === 'formPage' || savedPage === 'uninspectedPage' || savedPage === 'inspectedPage' || savedPage === 'detailKondisiPage') {
-          savedPage = 'dashboardPage';
-          savedNav = 'navHome';
-        }
-
-        navTo(savedPage, savedNav);
-        runPostLoginChecks();
-      } else {
-        showPage('loginPage');
+      const ssoUser = getSsoSession();
+      if (!ssoUser) {
+        redirectToSakuLogin();
+        return;
       }
+
+      currentUser = ssoUser;
+      document.getElementById('topHeader').style.display = 'block';
+      document.getElementById('bottomNav').style.display = 'flex';
+      document.getElementById('navApproval').style.display = 'flex';
+
+      setupP2HCategories();
+
+      let savedPage = localStorage.getItem('weldcare_active_page') || 'dashboardPage';
+      let savedNav = localStorage.getItem('weldcare_active_nav') || 'navHome';
+
+      if (savedPage === 'profilePage') {
+        savedPage = 'historyPage';
+        savedNav = 'navHistory';
+      }
+      if (
+        savedPage === 'loginPage' ||
+        savedPage === 'formPage' ||
+        savedPage === 'uninspectedPage' ||
+        savedPage === 'inspectedPage' ||
+        savedPage === 'detailKondisiPage'
+      ) {
+        savedPage = 'dashboardPage';
+        savedNav = 'navHome';
+      }
+
+      navTo(savedPage, savedNav);
+      runPostLoginChecks();
     };
 
     async function runPostLoginChecks() {
       try {
-        let role = String(currentUser.role).toUpperCase();
         const list = await callApi('getMonitoringData', [currentUser.nik]);
         let rejectedList = (list || []).filter(r => r.status === 'REJECT');
 
@@ -1305,10 +1251,10 @@
             showCancelButton: true,
             confirmButtonColor: '#DC2626',
             cancelButtonColor: '#64748B',
-            confirmButtonText: '<i class="bi bi-person-circle me-1"></i> Buka Profil',
+            confirmButtonText: '<i class="bi bi-clock-history me-1"></i> Buka Riwayat',
             cancelButtonText: 'Tutup'
-          }).then((resAlert) => { if (resAlert.isConfirmed) navTo('profilePage', 'navProfile'); });
-        } else if (role.includes('GL') || role.includes('GROUP LEADER')) {
+          }).then((resAlert) => { if (resAlert.isConfirmed) navTo('historyPage', 'navHistory'); });
+        } else if (isSupervisorOrGL(currentUser)) {
           const pendingList = await callApi('getPendingApprovals', [currentUser.nik]);
           if (pendingList && pendingList.length > 0) {
             Swal.fire({
@@ -1329,17 +1275,14 @@
     }
 
     function navTo(pageId, navId) {
-      if (pageId === 'approvalPage') {
-        let role = String(currentUser.role).toUpperCase();
-        if (!role.includes('GROUP LEADER') && !role.includes('GL') && !role.includes('ADMIN')) {
-          Swal.fire({
-            icon: 'error',
-            title: 'Akses Ditolak!',
-            text: 'Maaf, menu Approval ini khusus untuk Group Leader (GL) atau Admin.',
-            confirmButtonColor: '#2563EB'
-          });
-          return;
-        }
+      if (pageId === 'approvalPage' && !canAccessApproval(currentUser)) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Akses Ditolak!',
+          text: 'Maaf, menu Approval ini khusus untuk Group Leader (GL), Supervisor, atau Admin.',
+          confirmButtonColor: '#2563EB'
+        });
+        return;
       }
 
       localStorage.setItem('weldcare_active_page', pageId);
@@ -1351,101 +1294,18 @@
     }
 
     function showPage(pageId) {
-      const pages = ['loginPage', 'dashboardPage', 'p2hCategoryPage', 'formPage', 'profilePage', 'monitoringPage', 'approvalPage', 'uninspectedPage', 'inspectedPage', 'detailKondisiPage'];
+      const pages = ['dashboardPage', 'p2hCategoryPage', 'formPage', 'historyPage', 'monitoringPage', 'approvalPage', 'uninspectedPage', 'inspectedPage', 'detailKondisiPage'];
       pages.forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.style.display = (id === pageId) ? (id === 'loginPage' ? 'flex' : 'block') : 'none';
+        if (el) el.style.display = (id === pageId) ? 'block' : 'none';
       });
 
       if (pageId === 'monitoringPage') loadGlobalMonitoring();
       if (pageId === 'approvalPage') loadApprovals();
-      if (pageId === 'profilePage') openProfileData();
+      if (pageId === 'historyPage') openMyHistoryData();
       if (pageId === 'dashboardPage') renderDashboardCharts();
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function togglePassword(inputId, iconId) {
-      const input = document.getElementById(inputId);
-      const icon = document.getElementById(iconId);
-      if (input.type === "password") {
-        input.type = "text"; icon.classList.replace("bi-eye-slash", "bi-eye");
-      } else {
-        input.type = "password"; icon.classList.replace("bi-eye", "bi-eye-slash");
-      }
-    }
-
-    function lupaSandi() {
-      Swal.fire({
-        title: 'Hubungi Admin',
-        text: 'Dialihkan ke WhatsApp Admin?',
-        icon: 'question',
-        showCancelButton: true,
-        confirmButtonColor: '#059669',
-        cancelButtonColor: '#64748B',
-        confirmButtonText: '<i class="bi bi-whatsapp me-1"></i> Chat WhatsApp',
-        cancelButtonText: 'Batal'
-      }).then((result) => { if (result.isConfirmed) window.open('https://wa.me/6281264485527', '_blank'); });
-    }
-
-    async function handleLogin(e) {
-      e.preventDefault();
-      Swal.fire({ title: 'Memeriksa akun...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
-      try {
-        const nik = document.getElementById('loginNik').value;
-        const pass = document.getElementById('loginPassword').value;
-        const remember = document.getElementById('rememberMeCheck').checked;
-        const res = await callApi('loginUser', [nik, pass]);
-
-        if (res.status === 'success') {
-          currentUser = res;
-          if (remember) {
-            localStorage.setItem('weldcare_user', JSON.stringify(currentUser));
-            sessionStorage.removeItem('weldcare_user');
-          } else {
-            sessionStorage.setItem('weldcare_user', JSON.stringify(currentUser));
-            localStorage.removeItem('weldcare_user');
-          }
-          Swal.close();
-
-          document.getElementById('topHeader').style.display = 'block';
-          document.getElementById('bottomNav').style.display = 'flex';
-          document.getElementById('navApproval').style.display = 'flex';
-
-          setupP2HCategories();
-          navTo('dashboardPage', 'navHome');
-          runPostLoginChecks();
-        } else {
-          Swal.fire({ icon: 'error', title: 'Login Gagal', text: res.message, confirmButtonColor: '#2563EB' });
-        }
-      } catch (err) {
-        Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: err.message, confirmButtonColor: '#DC2626' });
-      }
-    }
-
-    function confirmLogout() {
-      Swal.fire({
-        title: 'Keluar Akun?',
-        text: "Sesi Anda akan diakhiri.",
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#DC2626',
-        cancelButtonColor: '#64748B',
-        confirmButtonText: 'Ya, Keluar',
-        cancelButtonText: 'Batal'
-      }).then((result) => {
-        if (result.isConfirmed) {
-          localStorage.removeItem('weldcare_user');
-          sessionStorage.removeItem('weldcare_user');
-          localStorage.removeItem('weldcare_active_page');
-          localStorage.removeItem('weldcare_active_nav');
-          currentUser = null; cachedUnits = null; cachedGLs = null;
-          document.getElementById('topHeader').style.display = 'none';
-          document.getElementById('bottomNav').style.display = 'none';
-          document.getElementById('loginPassword').value = '';
-          showPage('loginPage');
-        }
-      });
     }
 
     // =========================================================================
@@ -1872,11 +1732,10 @@
 
     function checkAndOpenApproval() {
       if (!currentUser) return;
-      let role = String(currentUser.role).toUpperCase();
-      if (role.includes('GROUP LEADER') || role.includes('GL') || role.includes('ADMIN')) {
+      if (canAccessApproval(currentUser)) {
         navTo('approvalPage', 'navApproval');
       } else {
-        Swal.fire({ icon: 'error', title: 'Akses Ditolak!', text: 'Maaf, menu Approval ini khusus untuk Group Leader (GL) atau Admin.', confirmButtonColor: '#2563EB' });
+        Swal.fire({ icon: 'error', title: 'Akses Ditolak!', text: 'Maaf, menu Approval ini khusus untuk Group Leader (GL), Supervisor, atau Admin.', confirmButtonColor: '#2563EB' });
       }
     }
 
@@ -2126,7 +1985,7 @@
     }
 
     // =========================================================================
-    // DETAIL POPUP & PROFIL
+    // DETAIL POPUP & RIWAYAT P2H SAYA
     // =========================================================================
     function showDetailPopup(data) {
       if (!data) return;
@@ -2191,61 +2050,54 @@
       });
     }
 
-    function openProfileData() {
-      document.getElementById('profNama').innerText = currentUser.nama;
-      document.getElementById('profJabatan').innerText = currentUser.jabatan;
-      document.getElementById('profPerusahaan').innerText = currentUser.perusahaan;
-      document.getElementById('profNik').innerText = currentUser.nik;
-      document.getElementById('profRole').innerText = currentUser.role;
-      document.getElementById('oldPass').value = currentUser.password || currentUser.sandi || currentUser.katasandi || '';
-
-      let role = String(currentUser.role).toUpperCase();
-      let isGL = role.includes('GL') || role.includes('GROUP LEADER');
-      let tableHeader = document.querySelector('#profilePage thead');
-      let tableTitle = document.getElementById('profileHistoryTitle');
+    function openMyHistoryData() {
+      let isGL = isSupervisorOrGL(currentUser);
+      let tableHeader = document.querySelector('#historyPage thead');
+      let tableTitle = document.getElementById('myHistoryTitle');
+      let tableSubtitle = document.getElementById('myHistorySubtitle');
       let tbody = document.getElementById('myHistoryBody');
+
+      tableSubtitle.innerText = `${currentUser.nama} (${currentUser.nik})`;
       tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">Memuat riwayat...</td></tr>`;
 
       if (isGL) {
-        tableTitle.innerHTML = '<i class="bi bi-check2-all me-2" style="color: var(--accent-primary);"></i>Riwayat Approval Saya';
+        tableTitle.innerHTML = '<i class="bi bi-check2-all me-2" style="color: var(--accent-primary);"></i>Riwayat Approval P2H Saya';
         tableHeader.innerHTML = '<tr><th>Tanggal</th><th>Unit</th><th>Status</th><th>Pelapor</th><th>Aksi</th></tr>';
         callApi('getMonitoringData').then(list => {
           let filtered = (list || []).filter(r =>
             String(r.nikGL).trim() === String(currentUser.nik).trim() ||
             String(r.namaGL).trim().toLowerCase() === String(currentUser.nama).trim().toLowerCase()
           );
-          window.profileHistoryData = filtered;
-          renderProfileHistory(filtered, isGL);
+          window.myHistoryData = filtered;
+          renderMyHistory(filtered, isGL);
         }).catch(err => {
           tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger small">${err.message}</td></tr>`;
         });
       } else {
-        tableTitle.innerHTML = '<i class="bi bi-clock-history me-2" style="color: var(--accent-primary);"></i>Riwayat Laporan Saya';
+        tableTitle.innerHTML = '<i class="bi bi-clock-history me-2" style="color: var(--accent-primary);"></i>Riwayat P2H Saya';
         tableHeader.innerHTML = '<tr><th>Tanggal</th><th>Unit</th><th>Status</th><th>GL</th><th>Aksi</th></tr>';
         callApi('getMonitoringData', [currentUser.nik]).then(list => {
-          window.profileHistoryData = list || [];
-          renderProfileHistory(list, isGL);
+          window.myHistoryData = list || [];
+          renderMyHistory(list, isGL);
         }).catch(err => {
           tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger small">${err.message}</td></tr>`;
         });
       }
     }
 
-    function openProfile() { navTo('profilePage', 'navProfile'); }
-
-    function renderProfileHistory(list, isGL) {
+    function renderMyHistory(list, isGL) {
       let tbody = document.getElementById('myHistoryBody');
       if (!list || list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">Belum ada riwayat.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">Belum ada riwayat P2H.</td></tr>`;
         return;
       }
       let htmlString = '';
       list.forEach((r, index) => {
-        let viewBtn = `<button class="btn btn-sm btn-outline-theme rounded-pill me-1" onclick="viewProfileDetail(${index})"><i class="bi bi-eye-fill"></i></button>`;
+        let viewBtn = `<button class="btn btn-sm btn-outline-theme rounded-pill me-1" onclick="viewMyHistoryDetail(${index})"><i class="bi bi-eye-fill"></i></button>`;
         let actionCol = '';
 
         if (!isGL && r.status === 'REJECT') {
-          actionCol = `<td class="text-nowrap">${viewBtn}<button class="btn btn-sm btn-danger rounded-pill shadow-sm" onclick="laporUlang('${r.kategori}', '${r.kodeUnit}', 'profilePage', 'navProfile', '${r.timestamp}')"><i class="bi bi-pencil-square"></i></button></td>`;
+          actionCol = `<td class="text-nowrap">${viewBtn}<button class="btn btn-sm btn-danger rounded-pill shadow-sm" onclick="laporUlang('${r.kategori}', '${r.kodeUnit}', 'historyPage', 'navHistory', '${r.timestamp}')"><i class="bi bi-pencil-square"></i></button></td>`;
         } else {
           actionCol = `<td>${viewBtn}</td>`;
         }
@@ -2264,11 +2116,11 @@
       tbody.innerHTML = htmlString;
     }
 
-    function viewProfileDetail(index) {
-      showDetailPopup(window.profileHistoryData[index]);
+    function viewMyHistoryDetail(index) {
+      showDetailPopup(window.myHistoryData[index]);
     }
 
-    function laporUlang(kategori, kodeUnit, sourcePage = 'profilePage', sourceNav = 'navProfile', originalTime = null) {
+    function laporUlang(kategori, kodeUnit, sourcePage = 'historyPage', sourceNav = 'navHistory', originalTime = null) {
       openForm(kategori, sourcePage, sourceNav, originalTime);
       let i = setInterval(() => {
         if (cachedUnits && cachedUnits.length > 0) {
@@ -2277,29 +2129,6 @@
           clearInterval(i);
         }
       }, 200);
-    }
-
-    async function prosesGantiSandi(e) {
-      e.preventDefault();
-      Swal.fire({ title: 'Menyimpan...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
-      try {
-        const oldP = document.getElementById('oldPass').value;
-        const newP = document.getElementById('newPass').value;
-        const res = await callApi('ubahKataSandi', [currentUser.nik, oldP, newP]);
-
-        if (res.status === 'success') {
-          currentUser.password = newP;
-          if (localStorage.getItem('weldcare_user')) localStorage.setItem('weldcare_user', JSON.stringify(currentUser));
-          if (sessionStorage.getItem('weldcare_user')) sessionStorage.setItem('weldcare_user', JSON.stringify(currentUser));
-          Swal.fire({ title: 'Berhasil', text: res.message, icon: 'success', confirmButtonColor: '#2563EB' });
-          document.getElementById('oldPass').value = newP;
-          document.getElementById('newPass').value = '';
-        } else {
-          Swal.fire({ title: 'Gagal', text: res.message, icon: 'error', confirmButtonColor: '#DC2626' });
-        }
-      } catch (err) {
-        Swal.fire({ title: 'Gagal', text: err.message, icon: 'error', confirmButtonColor: '#DC2626' });
-      }
     }
 
     // =========================================================================
