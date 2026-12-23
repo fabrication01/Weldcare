@@ -1,0 +1,3121 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>WELDCARE - P2H Fabrikasi</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Chart.js & DataLabels Plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+
+  <style>
+    /* =====================================================================
+       TEMA BARU: SOFT 3D ICE-BLUE NEUMORPHISM (HIGH CONTRAST)
+       ===================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg-page: linear-gradient(160deg, #F5F9FF 0%, #EBF2FF 48%, #E1ECFF 100%);
+      --bg-solid: #EDF3FF;
+      --surface-card: rgba(255, 255, 255, 0.86);
+      --surface-card-solid: #FFFFFF;
+      --surface-subtle: #F1F6FF;
+      --surface-input: rgba(255, 255, 255, 0.92);
+      --border-card: rgba(255, 255, 255, 0.98);
+      --border-subtle: #D5E2F8;
+      --shadow-card: 0 14px 34px rgba(37, 99, 235, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-soft: 0 8px 20px rgba(37, 99, 235, 0.08);
+      --shadow-input: inset 0 2px 5px rgba(148, 163, 184, 0.16), 0 4px 12px rgba(37, 99, 235, 0.06);
+
+      --text-primary: #0B1437;
+      --text-secondary: #475569;
+      --text-muted: #5C6B82;
+
+      --accent-primary: #2563EB;
+      --accent-primary-dark: #1D4ED8;
+      --accent-soft-bg: #DBEAFE;
+      --accent-soft-text: #1E40AF;
+      --accent-soft-border: #BFDBFE;
+
+      --btn-gradient: linear-gradient(135deg, #2B86FF 0%, #1D4ED8 58%, #4338CA 100%);
+      --btn-gradient-hover: linear-gradient(135deg, #1E75F0 0%, #1E40AF 58%, #3730A3 100%);
+      --btn-shadow: 0 10px 24px rgba(37, 99, 235, 0.34);
+
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --nav-border: rgba(213, 226, 248, 0.9);
+      --nav-inactive: #64748B;
+
+      --table-head-bg: #E6F0FF;
+      --table-head-text: #1E3A8A;
+      --table-hover: #EFF6FF;
+      --table-border: #E2ECFC;
+
+      --badge-wait-bg: #FEF3C7;
+      --badge-wait-text: #92400E;
+      --badge-wait-border: #F59E0B;
+
+      --trouble-bg: #FEF2F2;
+      --trouble-border: #DC2626;
+      --trouble-text: #991B1B;
+
+      --swal-bg: #FFFFFF;
+      --swal-text: #0B1437;
+      --swal-list-bg: #F8FAFF;
+
+      --chart-text: #1E293B;
+      --chart-grid: rgba(37, 99, 235, 0.10);
+      --chart-line: #2563EB;
+      --chart-doughnut-border: #FFFFFF;
+
+      --orb-opacity: 0.95;
+    }
+
+    /* MODE GELAP OPSIONAL (TOMBOL BULAN POJOK KANAN ATAS) */
+    [data-theme="dark"] {
+      --bg-page: linear-gradient(160deg, #090F1E 0%, #0F172A 50%, #14203C 100%);
+      --bg-solid: #0F172A;
+      --surface-card: rgba(30, 41, 59, 0.88);
+      --surface-card-solid: #1E293B;
+      --surface-subtle: rgba(15, 23, 42, 0.72);
+      --surface-input: rgba(15, 23, 42, 0.82);
+      --border-card: rgba(148, 163, 184, 0.18);
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.42);
+      --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.30);
+      --shadow-input: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --accent-primary: #60A5FA;
+      --accent-primary-dark: #93C5FD;
+      --accent-soft-bg: rgba(59, 130, 246, 0.22);
+      --accent-soft-text: #BFDBFE;
+      --accent-soft-border: rgba(96, 165, 250, 0.38);
+
+      --btn-gradient: linear-gradient(135deg, #3B82F6 0%, #2563EB 58%, #4F46E5 100%);
+      --btn-gradient-hover: linear-gradient(135deg, #2563EB 0%, #1D4ED8 58%, #4338CA 100%);
+      --btn-shadow: 0 10px 24px rgba(37, 99, 235, 0.42);
+
+      --nav-bg: rgba(15, 23, 42, 0.94);
+      --nav-border: rgba(148, 163, 184, 0.16);
+      --nav-inactive: #94A3B8;
+
+      --table-head-bg: rgba(37, 99, 235, 0.22);
+      --table-head-text: #BFDBFE;
+      --table-hover: rgba(59, 130, 246, 0.14);
+      --table-border: rgba(148, 163, 184, 0.14);
+
+      --badge-wait-bg: rgba(245, 158, 11, 0.22);
+      --badge-wait-text: #FDE68A;
+      --badge-wait-border: rgba(251, 191, 36, 0.45);
+
+      --trouble-bg: rgba(239, 68, 68, 0.16);
+      --trouble-border: #EF4444;
+      --trouble-text: #FCA5A5;
+
+      --swal-bg: #1E293B;
+      --swal-text: #F8FAFC;
+      --swal-list-bg: #0F172A;
+
+      --chart-text: #E2E8F0;
+      --chart-grid: rgba(148, 163, 184, 0.16);
+      --chart-line: #60A5FA;
+      --chart-doughnut-border: #1E293B;
+
+      --orb-opacity: 0.22;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background: var(--bg-page);
+      background-attachment: fixed;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, sans-serif;
+      min-height: 100vh;
+      color: var(--text-primary);
+      padding-bottom: 95px;
+      overflow-x: hidden;
+    }
+
+    /* DEKORASI BOLA 3D BACKGROUND (MIRIP FOTO REFERENSI) */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--orb-opacity);
+      transition: opacity 0.3s ease;
+    }
+    .bg-orb-1 {
+      width: 260px; height: 260px;
+      top: -90px; left: -90px;
+      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #DBEAFE 52%, #60A5FA 100%);
+      box-shadow: 0 20px 50px rgba(59, 130, 246, 0.28), inset -8px -8px 20px rgba(37, 99, 235, 0.25);
+    }
+    .bg-orb-2 {
+      width: 145px; height: 145px;
+      top: 22%; right: -55px;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #E0ECFF 58%, #93C5FD 100%);
+      box-shadow: 0 18px 40px rgba(59, 130, 246, 0.22), inset -6px -6px 16px rgba(59, 130, 246, 0.18);
+    }
+    .bg-orb-3 {
+      width: 220px; height: 220px;
+      bottom: -85px; right: -70px;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #E6F0FF 65%, #BFDBFE 100%);
+      box-shadow: 0 12px 35px rgba(37, 99, 235, 0.18);
+    }
+
+    .app-content-layer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* TOMBOL TOGGLE THEME 3D POJOK KANAN ATAS */
+    .theme-toggle-fab {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-card);
+      background: var(--surface-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      z-index: 1050;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-toggle-fab:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: var(--shadow-card);
+    }
+
+    .page-section {
+      animation: smoothFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      will-change: opacity, transform;
+    }
+
+    @keyframes smoothFadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* TOP HEADER */
+    .top-header {
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--nav-border);
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      padding: 16px 0;
+      box-shadow: var(--shadow-soft);
+      z-index: 1020;
+    }
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, var(--text-primary) 20%, var(--accent-primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* CARD NEUMORPHISM FROSTED GLASS */
+    .card {
+      border: 1.5px solid var(--border-card);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      background: var(--surface-card) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      margin-bottom: 18px;
+      color: var(--text-primary);
+    }
+    .sub-card {
+      background: var(--surface-subtle) !important;
+      border: 1px solid var(--border-subtle) !important;
+      border-radius: 18px !important;
+      box-shadow: none !important;
+    }
+
+    /* LOGO SQUIRCLE 3D LOGIN */
+    .logo-squircle {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 18px auto;
+      border-radius: 28px;
+      background: var(--surface-card-solid);
+      border: 2px solid var(--border-card);
+      box-shadow: 0 16px 32px rgba(37, 99, 235, 0.16), inset 0 2px 6px rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .logo-squircle img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(37, 99, 235, 0.25));
+    }
+
+    /* INPUT & SELECT HIGH CONTRAST */
+    .form-label {
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+    .form-control, .form-select {
+      border-radius: 16px;
+      background-color: var(--surface-input) !important;
+      border: 1.5px solid var(--border-subtle) !important;
+      color: var(--text-primary) !important;
+      padding: 13px 16px;
+      font-weight: 500;
+      box-shadow: var(--shadow-input);
+      transition: all 0.25s ease;
+    }
+    .form-control::placeholder {
+      color: var(--text-muted) !important;
+      opacity: 0.9;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--accent-primary) !important;
+      box-shadow: 0 0 0 0.22rem rgba(37, 99, 235, 0.18) !important;
+      background-color: var(--surface-card-solid) !important;
+      color: var(--text-primary) !important;
+    }
+    .form-select option {
+      background-color: var(--surface-card-solid);
+      color: var(--text-primary);
+    }
+
+    /* INPUT DENGAN IKON KIRI (GAYA LOGIN REFERENSI) */
+    .input-icon-group {
+      position: relative;
+    }
+    .input-icon-left {
+      position: absolute;
+      top: 50%;
+      left: 16px;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      font-size: 1.15rem;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .input-with-left-icon {
+      padding-left: 46px !important;
+      border-radius: 18px !important;
+    }
+
+    /* Mencegah warna autofill merusak kontras */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 40px var(--surface-card-solid) inset !important;
+      -webkit-text-fill-color: var(--text-primary) !important;
+      caret-color: var(--text-primary) !important;
+    }
+
+    /* CHECKBOX BIRU REMEMBER ME */
+    .form-check-input {
+      width: 1.2em;
+      height: 1.2em;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .form-check-input:checked {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
+
+    /* PRIMARY BUTTON GLOSSY BLUE */
+    .btn-theme {
+      background: var(--btn-gradient);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-weight: 700;
+      color: #FFFFFF !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: var(--btn-shadow);
+      position: relative;
+    }
+    .btn-theme:hover, .btn-theme:focus {
+      background: var(--btn-gradient-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.42);
+      color: #FFFFFF !important;
+    }
+    .btn-login-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+    }
+    .btn-login-arrow {
+      position: absolute;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 1.1rem;
+    }
+
+    /* SECONDARY BUTTON */
+    .btn-outline-theme {
+      background: var(--surface-card-solid);
+      border: 1.5px solid var(--accent-primary);
+      color: var(--accent-primary) !important;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .btn-outline-theme:hover {
+      background: var(--accent-primary);
+      color: #FFFFFF !important;
+    }
+
+    .password-wrapper { position: relative; }
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      z-index: 4;
+    }
+    .password-toggle:hover { color: var(--accent-primary); }
+
+    /* SECTION TROUBLE & KONDISI */
+    .trouble-section {
+      display: none;
+      background: var(--trouble-bg);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 10px;
+      border-left: 4px solid var(--trouble-border);
+      animation: smoothFadeIn 0.25s ease-out;
+    }
+
+    .btn-kondisi { border-radius: 14px; font-weight: 700; transition: all 0.2s ease; padding: 10px; font-size: 0.92rem; }
+    .btn-good-outline { border: 2px solid #059669; color: #059669; background: transparent; }
+    .btn-good-outline:hover { background: rgba(5, 150, 105, 0.1); color: #059669; }
+    .btn-good-active { background: #059669; color: #FFFFFF !important; border: 2px solid #059669; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3); }
+    .btn-trouble-outline { border: 2px solid #DC2626; color: #DC2626; background: transparent; }
+    .btn-trouble-outline:hover { background: rgba(220, 38, 38, 0.1); color: #DC2626; }
+    .btn-trouble-active { background: #DC2626; color: #FFFFFF !important; border: 2px solid #DC2626; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3); }
+
+    /* DASHBOARD CARD 3D KATEGORI */
+    .dashboard-card {
+      border-radius: 24px;
+      border: 1.5px solid var(--border-card) !important;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 12px !important;
+    }
+    .dashboard-card:hover { transform: translateY(-5px) scale(1.02); }
+
+    .icon-3d-wrapper {
+      width: 72px;
+      height: 72px;
+      margin-bottom: 12px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .icon-3d-wrapper img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0px 6px 8px rgba(15, 23, 42, 0.18));
+      transition: transform 0.3s ease;
+    }
+    .dashboard-card:hover .icon-3d-wrapper img { transform: scale(1.12) rotate(5deg); }
+
+    .monitoring-bar-hover { transition: transform 0.22s ease, box-shadow 0.22s ease; }
+    .monitoring-bar-hover:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(37, 99, 235, 0.16) !important; }
+    .monitoring-bar-hover:hover .monitoring-icon-img { transform: scale(1.1) rotate(8deg); }
+    .monitoring-icon-img { transition: transform 0.3s ease; }
+
+    /* BOTTOM NAVIGATION BAR */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--nav-border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 12px 6px 20px 6px;
+      box-shadow: 0 -8px 26px rgba(37, 99, 235, 0.10);
+      border-top-left-radius: 30px;
+      border-top-right-radius: 30px;
+      z-index: 1030;
+    }
+    .bottom-nav .nav-item {
+      text-decoration: none;
+      color: var(--nav-inactive);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      width: 66px;
+    }
+    .bottom-nav .nav-item i {
+      font-size: 1.48rem;
+      margin-bottom: 3px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bottom-nav .nav-item.active {
+      color: var(--accent-primary);
+    }
+    .bottom-nav .nav-item.active i {
+      transform: translateY(-4px) scale(1.12);
+      color: var(--accent-primary);
+      filter: drop-shadow(0 4px 8px rgba(37, 99, 235, 0.35));
+    }
+    .bottom-nav .nav-item:hover {
+      color: var(--accent-primary-dark);
+    }
+
+    /* KONTRAS TABEL */
+    .table {
+      color: var(--text-primary) !important;
+      border-color: var(--table-border) !important;
+      margin-bottom: 0;
+      background: transparent !important;
+    }
+    .table th, .table td {
+      background-color: transparent !important;
+      color: var(--text-primary) !important;
+      vertical-align: middle;
+      border-bottom: 1px solid var(--table-border) !important;
+      padding: 12px 10px;
+    }
+    .table-hover tbody tr:hover th,
+    .table-hover tbody tr:hover td {
+      background-color: var(--table-hover) !important;
+      color: var(--text-primary) !important;
+    }
+    .table thead th {
+      background-color: var(--table-head-bg) !important;
+      color: var(--table-head-text) !important;
+      border-bottom: 2px solid var(--accent-soft-border) !important;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.76rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* SEMANTIC BADGES & TEXT HELPERS */
+    .section-heading {
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+    .section-subtitle {
+      color: var(--text-secondary);
+    }
+    .label-accent {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .value-strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+    .badge-soft-blue {
+      background: var(--accent-soft-bg);
+      color: var(--accent-soft-text);
+      border: 1px solid var(--accent-soft-border);
+      font-weight: 700;
+    }
+    .badge-waiting {
+      background: var(--badge-wait-bg);
+      color: var(--badge-wait-text);
+      border: 1px solid var(--badge-wait-border);
+      font-weight: 700;
+    }
+    .badge-good {
+      background: #059669;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .badge-trouble {
+      background: #DC2626;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .divider-soft {
+      border-color: var(--border-subtle) !important;
+      opacity: 1;
+    }
+    .text-muted {
+      color: var(--text-muted) !important;
+    }
+
+    /* SWEETALERT HIGH CONTRAST */
+    .swal2-popup {
+      background: var(--swal-bg) !important;
+      color: var(--swal-text) !important;
+      border-radius: 26px !important;
+      border: 1.5px solid var(--border-subtle) !important;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22) !important;
+    }
+    .swal2-title, .swal2-html-container {
+      color: var(--swal-text) !important;
+    }
+    .swal-custom-list {
+      background: var(--swal-list-bg);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 16px;
+    }
+    .swal2-select {
+      background-color: var(--surface-card-solid) !important;
+      color: var(--text-primary) !important;
+      border: 1.5px solid var(--border-subtle) !important;
+      border-radius: 14px !important;
+      padding: 10px 12px !important;
+      font-weight: 600 !important;
+    }
+    .swal2-select option {
+      background-color: var(--surface-card-solid) !important;
+      color: var(--text-primary) !important;
+    }
+    .swal2-confirm, .swal2-cancel {
+      border-radius: 999px !important;
+      font-weight: 700 !important;
+      padding: 10px 22px !important;
+    }
+
+    /* BANNER NOTIFIKASI DASHBOARD */
+    .banner-danger {
+      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+      border: none !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 12px 24px rgba(220, 38, 38, 0.28) !important;
+    }
+    .banner-success {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+      border: none !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 12px 24px rgba(5, 150, 105, 0.26) !important;
+    }
+
+    /* TAB KONDISI ALAT */
+    .tab-inactive {
+      background: var(--surface-subtle) !important;
+      color: var(--text-primary) !important;
+      border: 1.5px solid var(--border-subtle) !important;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- DEKORASI BACKGROUND 3D -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <!-- TOMBOL GANTI TEMA (LIGHT / DARK) -->
+  <button type="button" class="theme-toggle-fab" id="themeToggleBtn" onclick="toggleAppTheme()" title="Ganti Tema Terang / Gelap">
+    <i class="bi bi-moon-fill" id="themeToggleIcon"></i>
+  </button>
+
+  <div class="app-content-layer">
+
+    <!-- HEADER TOP -->
+    <div class="top-header sticky-top text-center" id="topHeader" style="display:none;">
+      <h4 class="brand-title m-0 d-flex align-items-center justify-content-center gap-2" style="font-size: 1.45rem;">
+        <i class="bi bi-shield-check" style="-webkit-text-fill-color: var(--accent-primary);"></i>
+        WELDCARE
+      </h4>
+    </div>
+
+    <div class="container py-4">
+
+      <!-- HALAMAN LOGIN -->
+      <div id="loginPage" class="page-section" style="min-height: 86vh; display: flex; align-items: center; justify-content: center;">
+        <div class="col-12 col-sm-10 col-md-6 col-lg-5 mx-auto">
+          <div class="card p-4 p-md-5">
+            <div class="text-center mb-4">
+              <div class="logo-squircle">
+                <img src="https://lh3.googleusercontent.com/d/1AM4NGc_lgGg8Vjp1NnP6hXDwYl2verFM" alt="Logo WELDCARE" loading="lazy">
+              </div>
+              <h2 class="fw-extrabold mb-1" style="color: var(--text-primary); font-weight: 800; letter-spacing: 0.5px; font-size: 2rem;">WELDCARE</h2>
+              <p class="small mb-0" style="color: var(--text-secondary); letter-spacing: 1.6px; font-weight: 600;">P2H EQUIPMENT SYSTEM</p>
+            </div>
+
+            <form onsubmit="handleLogin(event)">
+              <div class="mb-3">
+                <label class="form-label small ms-1 mb-1">Nomor Induk (NIK)</label>
+                <div class="input-icon-group">
+                  <i class="bi bi-person input-icon-left"></i>
+                  <input type="text" class="form-control input-with-left-icon" id="loginNik" required placeholder="Masukkan NIK (Cth: 19020529)">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small ms-1 mb-1">Kata Sandi</label>
+                <div class="password-wrapper input-icon-group">
+                  <i class="bi bi-lock input-icon-left"></i>
+                  <input type="password" class="form-control input-with-left-icon" id="loginPassword" required placeholder="Masukkan kata sandi" style="padding-right: 46px;">
+                  <i class="bi bi-eye-slash password-toggle" id="toggleLoginPass" onclick="togglePassword('loginPassword', 'toggleLoginPass')"></i>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-4 px-1">
+                <div class="form-check m-0 d-flex align-items-center gap-2">
+                  <input class="form-check-input m-0" type="checkbox" id="rememberMeCheck" checked>
+                  <label class="form-check-label small fw-semibold" for="rememberMeCheck" style="color: var(--text-primary); cursor: pointer;">Ingat Saya</label>
+                </div>
+                <a href="#" class="text-decoration-none small fw-bold" style="color: var(--accent-primary);" onclick="lupaSandi()">Lupa Sandi?</a>
+              </div>
+
+              <button type="submit" class="btn btn-theme btn-login-pill w-100" id="btnLogin">
+                <span>Masuk</span>
+                <span class="btn-login-arrow"><i class="bi bi-arrow-right"></i></span>
+              </button>
+
+              <div class="text-center mt-4 pt-2">
+                <small style="color: var(--text-muted); letter-spacing: 1.4px; font-weight: 600; font-size: 0.72rem;">
+                  PT. PUTRA PERKASA ABADI &bull; FABRIKASI
+                </small>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALAMAN BERANDA / DASHBOARD STATISTIK -->
+      <div id="dashboardPage" class="page-section" style="display:none;">
+        <h5 class="section-heading mb-3"><i class="bi bi-speedometer2 me-2" style="color: var(--accent-primary);"></i>Dashboard Statistik</h5>
+
+        <!-- BANNER NOTIFIKASI BELUM P2H -->
+        <div id="uninspectedBanner" class="card banner-danger mb-3 p-3 text-center page-section" style="display:none; cursor:pointer;" onclick="openUninspectedPage()">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <div style="background: rgba(255,255,255,0.22); border-radius: 50%; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-exclamation-triangle-fill text-white fs-4"></i>
+              </div>
+              <div class="text-start">
+                <h6 class="fw-bold text-white mb-0 fs-5"><span id="uninspectedCount">0</span> Unit Belum P2H</h6>
+                <small class="text-white" style="opacity: 0.92;">Lebih dari 1 hari. Klik untuk melihat rincian.</small>
+              </div>
+            </div>
+            <i class="bi bi-chevron-right text-white fs-4"></i>
+          </div>
+        </div>
+
+        <!-- BANNER NOTIFIKASI SUDAH P2H -->
+        <div id="inspectedBanner" class="card banner-success mb-4 p-3 text-center page-section" style="display:none; cursor:pointer;" onclick="openInspectedPage()">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-3">
+              <div style="background: rgba(255,255,255,0.22); border-radius: 50%; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;">
+                <i class="bi bi-check-circle-fill text-white fs-4"></i>
+              </div>
+              <div class="text-start">
+                <h6 class="fw-bold text-white mb-0 fs-5"><span id="inspectedCount">0</span> Unit Sudah P2H</h6>
+                <small class="text-white" style="opacity: 0.92;">Telah dilaporkan hari ini. Klik untuk melihat.</small>
+              </div>
+            </div>
+            <i class="bi bi-chevron-right text-white fs-4"></i>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Chart Kondisi -->
+          <div class="col-md-6 col-12">
+            <div class="card p-3 h-100">
+              <h6 class="fw-bold text-center mb-1" style="color: var(--text-primary);">Persentase Kondisi Alat</h6>
+              <p class="text-center small mb-3" style="color: var(--accent-primary); font-size: 0.78rem; font-weight: 600;">(Klik pada diagram untuk melihat rincian)</p>
+              <div style="position: relative; height: 210px; width: 100%;">
+                <canvas id="kondisiChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart Frekuensi -->
+          <div class="col-md-6 col-12">
+            <div class="card p-3 h-100">
+              <h6 class="fw-bold text-center mb-3" style="color: var(--text-primary);">Frekuensi P2H (7 Hari Terakhir)</h6>
+              <div style="position: relative; height: 210px; width: 100%;">
+                <canvas id="frekuensiChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart Populasi -->
+          <div class="col-12">
+            <div class="card p-3">
+              <h6 class="fw-bold text-center mb-3" style="color: var(--text-primary);">Populasi Kategori Alat</h6>
+              <div style="position: relative; height: 265px; width: 100%;">
+                <canvas id="populasiChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALAMAN UNIT BELUM P2H -->
+      <div id="uninspectedPage" class="page-section" style="display:none;">
+        <button class="btn btn-outline-theme btn-sm mb-3" onclick="navTo('dashboardPage', 'navHome')"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
+        <h5 class="section-heading mb-1"><i class="bi bi-exclamation-octagon-fill text-danger me-2"></i>Unit Belum P2H</h5>
+        <p class="small section-subtitle mb-3">Daftar populasi alat yang belum dilaporkan P2H hari ini. Klik unit untuk mengisi P2H.</p>
+
+        <div class="row g-2 mb-4">
+          <div class="col-12">
+            <div class="input-icon-group">
+              <i class="bi bi-search input-icon-left"></i>
+              <input type="text" class="form-control input-with-left-icon" id="searchUninspected" placeholder="Cari Code Unit..." onkeyup="applyUninspectedFilters()">
+            </div>
+          </div>
+          <div class="col-6">
+            <select class="form-select" id="filterCategory" onchange="applyUninspectedFilters()">
+              <option value="">Semua Kategori</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <select class="form-select" id="filterLocation" onchange="applyUninspectedFilters()">
+              <option value="">Semua Lokasi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3" id="uninspectedListContainer"></div>
+      </div>
+
+      <!-- HALAMAN UNIT SUDAH P2H -->
+      <div id="inspectedPage" class="page-section" style="display:none;">
+        <button class="btn btn-outline-theme btn-sm mb-3" onclick="navTo('dashboardPage', 'navHome')"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
+        <h5 class="section-heading mb-1" style="color: #059669;"><i class="bi bi-check-circle-fill me-2"></i>Unit Sudah P2H</h5>
+        <p class="small section-subtitle mb-3">Daftar unit yang telah dilaporkan kondisinya pada hari ini.</p>
+
+        <div class="row g-2 mb-4">
+          <div class="col-12">
+            <div class="input-icon-group">
+              <i class="bi bi-search input-icon-left" style="color: #059669;"></i>
+              <input type="text" class="form-control input-with-left-icon" id="searchInspected" placeholder="Cari Code Unit..." onkeyup="applyInspectedFilters()">
+            </div>
+          </div>
+          <div class="col-6">
+            <select class="form-select" id="filterCategoryInspected" onchange="applyInspectedFilters()">
+              <option value="">Semua Kategori</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <select class="form-select" id="filterLocationInspected" onchange="applyInspectedFilters()">
+              <option value="">Semua Lokasi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3" id="inspectedListContainer"></div>
+      </div>
+
+      <!-- HALAMAN DETAIL KONDISI ALAT -->
+      <div id="detailKondisiPage" class="page-section" style="display:none;">
+        <button class="btn btn-outline-theme btn-sm mb-3" onclick="navTo('dashboardPage', 'navHome')"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
+        <h5 class="section-heading mb-1" id="detailKondisiTitle"><i class="bi bi-pie-chart-fill me-2" style="color: var(--accent-primary);"></i>Detail Kondisi Alat</h5>
+        <p class="small section-subtitle mb-3">Daftar unit berdasarkan laporan kondisi terbaru.</p>
+
+        <div class="d-flex gap-2 mb-3">
+          <button class="btn w-50 fw-bold rounded-pill py-2" id="btnTabGood" onclick="switchDetailKondisiTab('GOOD')">GOOD</button>
+          <button class="btn w-50 fw-bold rounded-pill py-2" id="btnTabTrouble" onclick="switchDetailKondisiTab('TROUBLE')">TROUBLE</button>
+        </div>
+
+        <div class="row g-2 mb-4">
+          <div class="col-12">
+            <div class="input-icon-group">
+              <i class="bi bi-search input-icon-left"></i>
+              <input type="text" class="form-control input-with-left-icon" id="searchDetailKondisi" placeholder="Cari Code Unit..." onkeyup="applyDetailKondisiFilters()">
+            </div>
+          </div>
+          <div class="col-6">
+            <select class="form-select" id="filterCategoryKondisi" onchange="applyDetailKondisiFilters()">
+              <option value="">Semua Kategori</option>
+            </select>
+          </div>
+          <div class="col-6">
+            <select class="form-select" id="filterLocationKondisi" onchange="applyDetailKondisiFilters()">
+              <option value="">Semua Lokasi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row g-3" id="detailKondisiListContainer"></div>
+      </div>
+
+      <!-- HALAMAN P2H CATEGORY -->
+      <div id="p2hCategoryPage" class="page-section" style="display:none;">
+        <h5 class="section-heading mb-3"><i class="bi bi-grid-fill me-2" style="color: var(--accent-primary);"></i>Kategori Alat</h5>
+        <div class="row g-3" id="categoryCardList"></div>
+      </div>
+
+      <!-- HALAMAN APPROVAL GL -->
+      <div id="approvalPage" class="page-section" style="display:none;">
+        <div class="card p-4">
+          <div class="border-bottom divider-soft pb-3 mb-4 d-flex justify-content-between align-items-center">
+            <div>
+              <h5 class="section-heading m-0"><i class="bi bi-check2-square me-2" style="color: var(--accent-primary);"></i>Menunggu Approval</h5>
+              <p class="small section-subtitle m-0">Tinjau laporan P2H tim Anda.</p>
+            </div>
+            <span class="badge badge-soft-blue px-3 py-2 rounded-pill"><i class="bi bi-shield-lock-fill me-1"></i>GL / Admin</span>
+          </div>
+          <div id="approvalListContainer"></div>
+        </div>
+      </div>
+
+      <!-- HALAMAN FORMULIR P2H -->
+      <div id="formPage" class="page-section" style="display:none;">
+        <button class="btn btn-outline-theme btn-sm mb-3" onclick="navTo(window.currentFormSource || 'p2hCategoryPage', window.currentFormNav || 'navP2h')"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
+        <div class="card p-4">
+          <div class="mb-3 text-center">
+            <span class="badge badge-soft-blue px-3 py-2 fs-6 rounded-pill" id="waktuPelaporan"><i class="bi bi-clock me-1"></i> Memuat Waktu...</span>
+          </div>
+
+          <h4 class="section-heading mb-4 text-center" id="formTitle">Laporan P2H</h4>
+          <form id="p2hForm" onsubmit="previewSubmitP2H(event)">
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label class="form-label small">Pilih Code Unit</label>
+                <input type="text" class="form-control fw-bold" id="selectCodeUnit" required readonly placeholder="Klik untuk pilih unit" onclick="pickUnit()" style="cursor:pointer;">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">Lokasi Unit</label>
+                <input type="text" class="form-control" id="inputLokasi" required placeholder="Bisa diedit jika alat pindah">
+              </div>
+              <div class="col-md-12">
+                <label class="form-label small">Shift Kerja</label>
+                <input type="text" class="form-control fw-bold" id="inputShift" required readonly placeholder="Klik untuk pilih shift" onclick="pickShift()" style="cursor:pointer;">
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4" id="hmFuelContainer" style="display: none;">
+              <div class="col-md-6">
+                <label class="form-label small">Hour Meter (HM)</label>
+                <input type="text" class="form-control" id="inputHm" placeholder="Masukkan angka HM">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small">Check Fuel (%)</label>
+                <input type="text" class="form-control" id="inputCheckFuel" placeholder="Contoh: 80">
+              </div>
+            </div>
+
+            <hr class="my-4 divider-soft">
+            <h6 class="section-heading mb-3"><i class="bi bi-card-checklist me-2" style="color: var(--accent-primary);"></i>Checklist Pemeriksaan</h6>
+            <div id="checklistContainer"></div>
+
+            <hr class="my-4 divider-soft">
+            <div class="mb-4">
+              <label class="form-label small text-danger fw-bold"><i class="bi bi-person-badge me-1"></i>Kirim Ke (Group Leader)</label>
+              <input type="text" class="form-control fw-bold" id="selectGroupLeader" required readonly placeholder="Klik untuk pilih Group Leader" onclick="pickGL()" style="cursor:pointer; border-color: #DC2626 !important;">
+            </div>
+
+            <button type="submit" class="btn btn-theme w-100 py-3 fs-6" id="btnSubmitForm"><i class="bi bi-send-fill me-2"></i>PREVIEW & KIRIM</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- HALAMAN PROFIL & RIWAYAT -->
+      <div id="profilePage" class="page-section" style="display:none;">
+        <div class="row g-4">
+          <div class="col-md-5">
+            <div class="card p-4 text-center">
+              <div class="mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 82px; height: 82px; border-radius: 24px; background: var(--accent-soft-bg); color: var(--accent-primary);">
+                <i class="bi bi-person-bounding-box fs-1"></i>
+              </div>
+              <h5 class="fw-bold m-0" id="profNama" style="color: var(--text-primary);">Nama</h5>
+              <p class="small mb-2 section-subtitle" id="profJabatan">Jabatan</p>
+              <span class="badge badge-soft-blue rounded-pill px-3 py-2 mb-3 mx-auto" id="profPerusahaan">PT</span>
+              <hr class="divider-soft">
+              <div class="text-start mb-4 small p-3 rounded-4 sub-card">
+                <p class="mb-1 label-accent">NIK: <span id="profNik" class="value-strong"></span></p>
+                <p class="mb-0 label-accent">Role: <span id="profRole" class="value-strong"></span></p>
+              </div>
+
+              <h6 class="fw-bold text-start small mb-2" style="color: var(--accent-primary);"><i class="bi bi-key me-1"></i>Ganti Kata Sandi</h6>
+              <form onsubmit="prosesGantiSandi(event)" class="text-start mb-3">
+                <div class="mb-2">
+                  <div class="password-wrapper">
+                    <input type="password" id="oldPass" class="form-control form-control-sm" required placeholder="Sandi Lama" style="padding-right: 40px;">
+                    <i class="bi bi-eye-slash password-toggle" id="tglOld" onclick="togglePassword('oldPass', 'tglOld')"></i>
+                  </div>
+                </div>
+                <div class="mb-2">
+                  <div class="password-wrapper">
+                    <input type="password" id="newPass" class="form-control form-control-sm" required placeholder="Sandi Baru" style="padding-right: 40px;">
+                    <i class="bi bi-eye-slash password-toggle" id="tglNew" onclick="togglePassword('newPass', 'tglNew')"></i>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-outline-theme btn-sm w-100 mt-2">Update Sandi</button>
+              </form>
+
+              <hr class="divider-soft my-3">
+              <button class="btn btn-danger w-100 fw-bold rounded-pill shadow-sm py-2" onclick="confirmLogout()">
+                <i class="bi bi-box-arrow-right me-1"></i> Keluar Akun
+              </button>
+            </div>
+          </div>
+
+          <div class="col-md-7">
+            <div class="card p-4 h-100">
+              <h6 class="section-heading mb-3" id="profileHistoryTitle"><i class="bi bi-clock-history me-2" style="color: var(--accent-primary);"></i>Riwayat Laporan Saya</h6>
+              <div class="table-responsive" style="max-height: 440px;">
+                <table class="table table-hover align-middle small">
+                  <thead></thead>
+                  <tbody id="myHistoryBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALAMAN MONITORING P2H FABRIKASI -->
+      <div id="monitoringPage" class="page-section" style="display:none;">
+        <h5 class="section-heading mb-3"><i class="bi bi-clipboard-data me-2" style="color: var(--accent-primary);"></i>Monitoring P2H Fabrikasi</h5>
+
+        <!-- STEP 1: PILIH KATEGORI / PENCARIAN GLOBAL -->
+        <div id="monitorCategoryView">
+          <div class="input-icon-group mb-3">
+            <i class="bi bi-search input-icon-left"></i>
+            <input type="text" class="form-control input-with-left-icon" id="searchGlobalUnit" placeholder="Cari Nomor Alat Langsung (Cth: WL 0010)..." onkeyup="filterGlobalUnit()">
+          </div>
+
+          <div class="row g-3" id="monitorCategoryList"></div>
+          <div class="row g-2 mt-2" id="globalUnitSearchResult" style="display:none;"></div>
+        </div>
+
+        <!-- STEP 2: PILIH UNIT DARI KATEGORI -->
+        <div id="monitorUnitView" style="display:none;">
+          <button class="btn btn-outline-theme btn-sm mb-3" onclick="showMonitorCategoryView()"><i class="bi bi-arrow-left me-1"></i> Kembali Kategori</button>
+          <h6 class="section-heading mb-3" id="monitorUnitTitle"><i class="bi bi-tools me-1"></i> Daftar Unit</h6>
+
+          <div class="input-icon-group mb-3">
+            <i class="bi bi-search input-icon-left"></i>
+            <input type="text" class="form-control input-with-left-icon" id="searchUnit" placeholder="Cari Nomor Unit (Misal: WL 0010)..." onkeyup="filterMonitorUnit()">
+          </div>
+
+          <div class="row g-3" id="monitorUnitList"></div>
+        </div>
+
+        <!-- STEP 3: RIWAYAT TABEL SPESIFIK UNIT -->
+        <div id="monitorHistoryView" style="display:none;">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <button class="btn btn-outline-theme btn-sm" id="btnBackHistory" onclick="goBackFromHistory()"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
+            <button class="btn btn-theme btn-sm px-3" onclick="showCetakPDFPopup()"><i class="bi bi-printer-fill me-1"></i> Cetak PDF</button>
+          </div>
+          <h6 class="section-heading mb-3" id="monitorHistoryTitle"><i class="bi bi-clock-history me-1"></i> Riwayat Unit</h6>
+          <div class="card p-3">
+            <div class="table-responsive" style="max-height: 62vh;">
+              <table class="table table-hover align-middle small m-0">
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Pelapor</th>
+                    <th>Unit</th>
+                    <th>Lokasi</th>
+                    <th>Status</th>
+                    <th>Kondisi</th>
+                    <th>Nama GL</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="monitoringTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- End Container -->
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <div class="bottom-nav" id="bottomNav" style="display: none;">
+      <a href="#" class="nav-item active" id="navHome" onclick="navTo('dashboardPage', this.id); return false;">
+        <i class="bi bi-house-door-fill"></i>
+        <span>Home</span>
+      </a>
+      <a href="#" class="nav-item" id="navP2h" onclick="navTo('p2hCategoryPage', this.id); return false;">
+        <i class="bi bi-ui-checks-grid"></i>
+        <span>P2H</span>
+      </a>
+      <a href="#" class="nav-item" id="navApproval" onclick="navTo('approvalPage', this.id); return false;">
+        <i class="bi bi-check-square-fill"></i>
+        <span>Approval</span>
+      </a>
+      <a href="#" class="nav-item" id="navMonitor" onclick="navTo('monitoringPage', this.id); return false;">
+        <i class="bi bi-bar-chart-fill"></i>
+        <span>Monitoring</span>
+      </a>
+      <a href="#" class="nav-item" id="navProfile" onclick="navTo('profilePage', this.id); return false;">
+        <i class="bi bi-person-fill"></i>
+        <span>Profil</span>
+      </a>
+    </div>
+
+  </div><!-- End app-content-layer -->
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // =========================================================================
+    // KONFIGURASI API GOOGLE APPS SCRIPT (BACKEND)
+    // =========================================================================
+    const API_URL = "https://script.google.com/macros/s/AKfycbzMU33rhOG-M0n5DJ2zvqI8YNh_d6-gIBFNS4fNYTZwHo2hNTdlrqaNUsvMF4IFcM3k/exec";
+
+    async function callApi(action, args = []) {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: action, args: args })
+      });
+
+      if (!response.ok) {
+        throw new Error("Gagal terhubung ke server (HTTP " + response.status + ")");
+      }
+
+      const json = await response.json();
+      if (json.status !== "ok") {
+        throw new Error(json.message || "Terjadi kesalahan pada server.");
+      }
+      return json.data;
+    }
+
+    // =========================================================================
+    // PENGELOLA TEMA TERANG / GELAP & HELPER WARNA
+    // =========================================================================
+    function getThemeVar(varName) {
+      return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+    }
+
+    function applySavedTheme() {
+      const saved = localStorage.getItem('weldcare_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', saved);
+      updateThemeIcon(saved);
+    }
+
+    function updateThemeIcon(theme) {
+      const icon = document.getElementById('themeToggleIcon');
+      if (!icon) return;
+      if (theme === 'dark') {
+        icon.className = 'bi bi-sun-fill';
+        icon.style.color = '#FBBF24';
+      } else {
+        icon.className = 'bi bi-moon-fill';
+        icon.style.color = '#0B1437';
+      }
+    }
+
+    function toggleAppTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('weldcare_theme', next);
+      updateThemeIcon(next);
+
+      // Render ulang chart agar warna teks & garis langsung menyesuaikan tema
+      const dash = document.getElementById('dashboardPage');
+      if (dash && dash.style.display === 'block') {
+        if (cachedUnits) drawPopulasi(cachedUnits);
+        if (window.globalMonitoringData) {
+          drawKondisi(window.globalMonitoringData);
+          drawFrekuensi(window.globalMonitoringData);
+        }
+      }
+    }
+
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    let currentUser = null;
+    let cachedUnits = null;
+    let cachedGLs = null;
+    let currentSelectedCategory = '';
+
+    window.currentFormSource = 'p2hCategoryPage';
+    window.currentFormNav = 'navP2h';
+    window.isRevision = false;
+    window.revisionTimestamp = null;
+
+    window.globalMonitoringData = [];
+    window.profileHistoryData = [];
+    window.pendingApprovalData = {};
+    window.currentMonitorUnitCode = '';
+
+    let chartPopulasi = null;
+    let chartFrekuensi = null;
+    let chartKondisi = null;
+
+    function getActualUnitStatus(record) {
+      if (!record) return '-';
+      if (record.details && record.details.length > 0) {
+        let hasUnresolvedTrouble = record.details.some(d => {
+          if (String(d.kondisi).toUpperCase() === 'TROUBLE') {
+            let isRepaired = (d.repairAction && String(d.repairAction).trim() !== '') || (d.repairPhotos && d.repairPhotos.length > 0);
+            if (record.status === 'APPROVE' && isRepaired) return false;
+            return true;
+          }
+          return false;
+        });
+        return hasUnresolvedTrouble ? 'TROUBLE' : 'GOOD';
+      }
+      return String(record.statusUnit || '-').trim().toUpperCase();
+    }
+
+    // KATEGORI UI DENGAN PALET ICE-PASTEL KONTRAS TINGGI
+    const categoryUI = [
+      {
+        name: 'Mesin Las',
+        img3d: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/High%20Voltage.png',
+        bg: 'linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%)',
+        shadow: 'rgba(14, 165, 233, 0.22)',
+        textColor: '#0C4A6E',
+        accent: '#0284C7'
+      },
+      {
+        name: 'Mesin Trafo',
+        img3d: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Electric%20Plug.png',
+        bg: 'linear-gradient(135deg, #EEF2FF 0%, #C7D2FE 100%)',
+        shadow: 'rgba(99, 102, 241, 0.22)',
+        textColor: '#1E1B4B',
+        accent: '#4F46E5'
+      },
+      {
+        name: 'OAW',
+        img3d: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Fire.png',
+        bg: 'linear-gradient(135deg, #FFE4E6 0%, #FECDD3 100%)',
+        shadow: 'rgba(244, 63, 94, 0.20)',
+        textColor: '#881337',
+        accent: '#E11D48'
+      },
+      {
+        name: 'Mesin Bubut',
+        img3d: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Gear.png',
+        bg: 'linear-gradient(135deg, #DCFCE7 0%, #A7F3D0 100%)',
+        shadow: 'rgba(16, 185, 129, 0.20)',
+        textColor: '#064E3B',
+        accent: '#059669'
+      },
+      {
+        name: 'Mesin Bor Duduk',
+        img3d: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Hammer%20and%20Wrench.png',
+        bg: 'linear-gradient(135deg, #F3E8FF 0%, #DDD6FE 100%)',
+        shadow: 'rgba(139, 92, 246, 0.22)',
+        textColor: '#4C1D95',
+        accent: '#7C3AED'
+      },
+      {
+        name: 'Approval GL',
+        img3d: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Shield.png',
+        bg: 'linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)',
+        shadow: 'rgba(245, 158, 11, 0.22)',
+        textColor: '#78350F',
+        accent: '#D97706'
+      }
+    ];
+
+    window.onload = function () {
+      applySavedTheme();
+
+      let savedUser = localStorage.getItem('weldcare_user') || sessionStorage.getItem('weldcare_user');
+      if (savedUser) {
+        currentUser = JSON.parse(savedUser);
+        document.getElementById('topHeader').style.display = 'block';
+        document.getElementById('bottomNav').style.display = 'flex';
+        document.getElementById('navApproval').style.display = 'flex';
+
+        setupP2HCategories();
+        let savedPage = localStorage.getItem('weldcare_active_page') || 'dashboardPage';
+        let savedNav = localStorage.getItem('weldcare_active_nav') || 'navHome';
+        if (savedPage === 'formPage' || savedPage === 'uninspectedPage' || savedPage === 'inspectedPage' || savedPage === 'detailKondisiPage') {
+          savedPage = 'dashboardPage';
+          savedNav = 'navHome';
+        }
+
+        navTo(savedPage, savedNav);
+        runPostLoginChecks();
+      } else {
+        showPage('loginPage');
+      }
+    };
+
+    async function runPostLoginChecks() {
+      try {
+        let role = String(currentUser.role).toUpperCase();
+        const list = await callApi('getMonitoringData', [currentUser.nik]);
+        let rejectedList = (list || []).filter(r => r.status === 'REJECT');
+
+        if (rejectedList.length > 0) {
+          Swal.fire({
+            title: 'Laporan Ditolak!',
+            text: `Ada ${rejectedList.length} laporan Anda berstatus REJECT.`,
+            icon: 'error',
+            showCancelButton: true,
+            confirmButtonColor: '#DC2626',
+            cancelButtonColor: '#64748B',
+            confirmButtonText: '<i class="bi bi-person-circle me-1"></i> Buka Profil',
+            cancelButtonText: 'Tutup'
+          }).then((resAlert) => { if (resAlert.isConfirmed) navTo('profilePage', 'navProfile'); });
+        } else if (role.includes('GL') || role.includes('GROUP LEADER')) {
+          const pendingList = await callApi('getPendingApprovals', [currentUser.nik]);
+          if (pendingList && pendingList.length > 0) {
+            Swal.fire({
+              title: 'Ada Laporan Menunggu!',
+              text: `Terdapat ${pendingList.length} laporan P2H baru.`,
+              icon: 'info',
+              showCancelButton: true,
+              confirmButtonText: 'Buka Approval',
+              cancelButtonText: 'Nanti Saja',
+              confirmButtonColor: '#2563EB',
+              cancelButtonColor: '#64748B'
+            }).then((resAlert) => { if (resAlert.isConfirmed) navTo('approvalPage', 'navApproval'); });
+          }
+        }
+      } catch (err) {
+        console.warn('Post-login check warning:', err);
+      }
+    }
+
+    function navTo(pageId, navId) {
+      if (pageId === 'approvalPage') {
+        let role = String(currentUser.role).toUpperCase();
+        if (!role.includes('GROUP LEADER') && !role.includes('GL') && !role.includes('ADMIN')) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Akses Ditolak!',
+            text: 'Maaf, menu Approval ini khusus untuk Group Leader (GL) atau Admin.',
+            confirmButtonColor: '#2563EB'
+          });
+          return;
+        }
+      }
+
+      localStorage.setItem('weldcare_active_page', pageId);
+      localStorage.setItem('weldcare_active_nav', navId);
+
+      document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active'));
+      if (navId && document.getElementById(navId)) document.getElementById(navId).classList.add('active');
+      showPage(pageId);
+    }
+
+    function showPage(pageId) {
+      const pages = ['loginPage', 'dashboardPage', 'p2hCategoryPage', 'formPage', 'profilePage', 'monitoringPage', 'approvalPage', 'uninspectedPage', 'inspectedPage', 'detailKondisiPage'];
+      pages.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = (id === pageId) ? (id === 'loginPage' ? 'flex' : 'block') : 'none';
+      });
+
+      if (pageId === 'monitoringPage') loadGlobalMonitoring();
+      if (pageId === 'approvalPage') loadApprovals();
+      if (pageId === 'profilePage') openProfileData();
+      if (pageId === 'dashboardPage') renderDashboardCharts();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function togglePassword(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (input.type === "password") {
+        input.type = "text"; icon.classList.replace("bi-eye-slash", "bi-eye");
+      } else {
+        input.type = "password"; icon.classList.replace("bi-eye", "bi-eye-slash");
+      }
+    }
+
+    function lupaSandi() {
+      Swal.fire({
+        title: 'Hubungi Admin',
+        text: 'Dialihkan ke WhatsApp Admin?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#059669',
+        cancelButtonColor: '#64748B',
+        confirmButtonText: '<i class="bi bi-whatsapp me-1"></i> Chat WhatsApp',
+        cancelButtonText: 'Batal'
+      }).then((result) => { if (result.isConfirmed) window.open('https://wa.me/6281264485527', '_blank'); });
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      Swal.fire({ title: 'Memeriksa akun...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+      try {
+        const nik = document.getElementById('loginNik').value;
+        const pass = document.getElementById('loginPassword').value;
+        const remember = document.getElementById('rememberMeCheck').checked;
+        const res = await callApi('loginUser', [nik, pass]);
+
+        if (res.status === 'success') {
+          currentUser = res;
+          if (remember) {
+            localStorage.setItem('weldcare_user', JSON.stringify(currentUser));
+            sessionStorage.removeItem('weldcare_user');
+          } else {
+            sessionStorage.setItem('weldcare_user', JSON.stringify(currentUser));
+            localStorage.removeItem('weldcare_user');
+          }
+          Swal.close();
+
+          document.getElementById('topHeader').style.display = 'block';
+          document.getElementById('bottomNav').style.display = 'flex';
+          document.getElementById('navApproval').style.display = 'flex';
+
+          setupP2HCategories();
+          navTo('dashboardPage', 'navHome');
+          runPostLoginChecks();
+        } else {
+          Swal.fire({ icon: 'error', title: 'Login Gagal', text: res.message, confirmButtonColor: '#2563EB' });
+        }
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Koneksi Gagal', text: err.message, confirmButtonColor: '#DC2626' });
+      }
+    }
+
+    function confirmLogout() {
+      Swal.fire({
+        title: 'Keluar Akun?',
+        text: "Sesi Anda akan diakhiri.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#DC2626',
+        cancelButtonColor: '#64748B',
+        confirmButtonText: 'Ya, Keluar',
+        cancelButtonText: 'Batal'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          localStorage.removeItem('weldcare_user');
+          sessionStorage.removeItem('weldcare_user');
+          localStorage.removeItem('weldcare_active_page');
+          localStorage.removeItem('weldcare_active_nav');
+          currentUser = null; cachedUnits = null; cachedGLs = null;
+          document.getElementById('topHeader').style.display = 'none';
+          document.getElementById('bottomNav').style.display = 'none';
+          document.getElementById('loginPassword').value = '';
+          showPage('loginPage');
+        }
+      });
+    }
+
+    // =========================================================================
+    // DASHBOARD CHARTS (HIGH CONTRAST)
+    // =========================================================================
+    function renderDashboardCharts() {
+      Chart.defaults.color = getThemeVar('--chart-text');
+      Chart.defaults.font.family = "'Plus Jakarta Sans', 'Segoe UI', sans-serif";
+      Chart.register(ChartDataLabels);
+
+      if (!cachedUnits) {
+        callApi('getUnitData').then(data => {
+          cachedUnits = (data && data.units) ? data.units : [];
+          drawPopulasi(cachedUnits);
+          checkUninspected();
+        }).catch(err => console.error(err));
+      } else {
+        drawPopulasi(cachedUnits);
+        checkUninspected();
+      }
+
+      callApi('getMonitoringData').then(list => {
+        window.globalMonitoringData = list || [];
+        drawKondisi(list);
+        drawFrekuensi(list);
+        checkUninspected();
+      }).catch(err => console.error(err));
+    }
+
+    function drawPopulasi(units) {
+      if (chartPopulasi) chartPopulasi.destroy();
+
+      let counts = {};
+      (units || []).forEach(u => {
+        let catName = String(u.kategori).trim().toUpperCase();
+        counts[catName] = (counts[catName] || 0) + 1;
+      });
+
+      let labels = Object.keys(counts);
+      let data = Object.values(counts);
+      let ctx = document.getElementById('populasiChart').getContext('2d');
+      let chartTextColor = getThemeVar('--chart-text');
+      let chartGridColor = getThemeVar('--chart-grid');
+      let primaryTextColor = getThemeVar('--text-primary');
+
+      let bgColors = [];
+      let loadedImages = {};
+      let imagesToLoad = 0;
+
+      labels.forEach(label => {
+        let cat = categoryUI.find(c => String(c.name).toUpperCase() === label);
+        let grad = ctx.createLinearGradient(0, 0, 0, 320);
+
+        if (cat) {
+          if (cat.name === 'Mesin Las') { grad.addColorStop(0, '#38BDF8'); grad.addColorStop(1, '#2563EB'); }
+          else if (cat.name === 'Mesin Trafo') { grad.addColorStop(0, '#818CF8'); grad.addColorStop(1, '#4F46E5'); }
+          else if (cat.name === 'OAW') { grad.addColorStop(0, '#FB7185'); grad.addColorStop(1, '#E11D48'); }
+          else if (cat.name === 'Mesin Bubut') { grad.addColorStop(0, '#34D399'); grad.addColorStop(1, '#059669'); }
+          else if (cat.name === 'Mesin Bor Duduk') { grad.addColorStop(0, '#A78BFA'); grad.addColorStop(1, '#7C3AED'); }
+          else { grad.addColorStop(0, '#FBBF24'); grad.addColorStop(1, '#D97706'); }
+          bgColors.push(grad);
+
+          let img = new Image();
+          imagesToLoad++;
+          img.onload = () => { imagesToLoad--; if (imagesToLoad === 0 && chartPopulasi) chartPopulasi.update(); };
+          img.src = cat.img3d;
+          loadedImages[label] = img;
+        } else {
+          grad.addColorStop(0, '#60A5FA'); grad.addColorStop(1, '#1D4ED8');
+          bgColors.push(grad);
+        }
+      });
+
+      const iconPlugin = {
+        id: 'iconPlugin',
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea: { bottom }, scales: { x } } = chart;
+          chart.data.labels.forEach((label, index) => {
+            let img = loadedImages[label];
+            if (img && img.complete) {
+              const xPos = x.getPixelForTick(index) - 14;
+              const yPos = bottom + 8;
+              ctx.drawImage(img, xPos, yPos, 28, 28);
+            }
+          });
+        }
+      };
+
+      chartPopulasi = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Total Unit',
+            data: data,
+            backgroundColor: bgColors,
+            borderRadius: 12,
+            borderSkipped: false
+          }]
+        },
+        plugins: [iconPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 26, bottom: 18 } },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              align: 'end',
+              anchor: 'end',
+              color: primaryTextColor,
+              font: { size: 13, weight: '800' },
+              formatter: Math.round
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1, color: chartTextColor, font: { weight: '600' } }, grid: { color: chartGridColor } },
+            x: { ticks: { color: chartTextColor, padding: 42, font: { weight: '700', size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function drawKondisi(list) {
+      if (chartKondisi) chartKondisi.destroy();
+      let good = 0, trouble = 0;
+      (list || []).forEach(r => {
+        if (r.status !== 'REJECT') {
+          let st = getActualUnitStatus(r);
+          if (st === 'GOOD') good++;
+          else if (st === 'TROUBLE') trouble++;
+        }
+      });
+      if (good === 0 && trouble === 0) { good = 1; trouble = 0; }
+
+      let ctx = document.getElementById('kondisiChart').getContext('2d');
+      let chartTextColor = getThemeVar('--chart-text');
+      let borderCol = getThemeVar('--chart-doughnut-border');
+
+      let gradGood = ctx.createLinearGradient(0, 0, 0, 200);
+      gradGood.addColorStop(0, '#10B981'); gradGood.addColorStop(1, '#059669');
+
+      let gradTrouble = ctx.createLinearGradient(0, 0, 0, 200);
+      gradTrouble.addColorStop(0, '#F43F5E'); gradTrouble.addColorStop(1, '#DC2626');
+
+      chartKondisi = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Good', 'Trouble'],
+          datasets: [{
+            data: [good, trouble],
+            backgroundColor: [gradGood, gradTrouble],
+            borderWidth: 3,
+            borderColor: borderCol,
+            hoverOffset: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '46%',
+          onHover: (event, chartElement) => {
+            event.native.target.style.cursor = chartElement[0] ? 'pointer' : 'default';
+          },
+          onClick: (event, elements) => {
+            if (elements.length > 0) {
+              let index = elements[0].index;
+              let label = chartKondisi.data.labels[index];
+              openDetailKondisiPage(label.toUpperCase());
+            }
+          },
+          plugins: {
+            legend: { position: 'right', labels: { color: chartTextColor, font: { weight: '700', size: 12 } } },
+            datalabels: {
+              color: '#FFFFFF',
+              font: { size: 14, weight: '800' },
+              textShadowBlur: 5,
+              textShadowColor: 'rgba(0,0,0,0.55)',
+              formatter: (value, context) => {
+                let sum = 0;
+                context.chart.data.datasets[0].data.forEach(d => { sum += d; });
+                if (sum === 0 || value === 0) return '';
+                return (value * 100 / sum).toFixed(1) + "%";
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function drawFrekuensi(list) {
+      if (chartFrekuensi) chartFrekuensi.destroy();
+      let dates = {};
+
+      for (let i = 6; i >= 0; i--) {
+        let d = new Date(); d.setDate(d.getDate() - i);
+        let dStr = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+        dates[dStr] = 0;
+      }
+
+      (list || []).forEach(r => {
+        let rd = new Date(r.timestamp);
+        let dStr = rd.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' });
+        if (dates[dStr] !== undefined) dates[dStr]++;
+      });
+
+      let ctx = document.getElementById('frekuensiChart').getContext('2d');
+      let chartTextColor = getThemeVar('--chart-text');
+      let chartGridColor = getThemeVar('--chart-grid');
+      let lineColor = getThemeVar('--chart-line');
+
+      let gradFill = ctx.createLinearGradient(0, 0, 0, 260);
+      gradFill.addColorStop(0, 'rgba(37, 99, 235, 0.28)');
+      gradFill.addColorStop(1, 'rgba(37, 99, 235, 0.0)');
+
+      chartFrekuensi = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: Object.keys(dates),
+          datasets: [{
+            label: 'Laporan Masuk',
+            data: Object.values(dates),
+            borderColor: lineColor,
+            borderWidth: 3,
+            backgroundColor: gradFill,
+            fill: true,
+            tension: 0.38,
+            pointBackgroundColor: lineColor,
+            pointBorderColor: '#FFFFFF',
+            pointBorderWidth: 2,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 24 } },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              align: 'top',
+              anchor: 'end',
+              color: lineColor,
+              font: { size: 12, weight: '800' },
+              formatter: (value) => value > 0 ? value : ''
+            }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1, color: chartTextColor, font: { weight: '600' } }, grid: { color: chartGridColor } },
+            x: { ticks: { color: chartTextColor, font: { weight: '600', size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function setupP2HCategories() {
+      let finalHtml = '';
+      categoryUI.forEach(cat => {
+        if (cat.name === 'Approval GL') return;
+        finalHtml += `
+          <div class="col-6">
+            <div class="card dashboard-card" style="background: ${cat.bg} !important; box-shadow: 0 10px 24px ${cat.shadow}; cursor:pointer; margin-bottom: 0;" onclick="openForm('${cat.name}', 'p2hCategoryPage', 'navP2h')">
+              <div class="icon-3d-wrapper">
+                <img src="${cat.img3d}" alt="${cat.name}">
+              </div>
+              <h6 class="fw-bold mb-0 text-center w-100" style="color: ${cat.textColor}; font-size:0.92rem;">${cat.name}</h6>
+            </div>
+          </div>`;
+      });
+      document.getElementById('categoryCardList').innerHTML = finalHtml;
+    }
+
+    async function validateDuplicateP2H() {
+      if (window.isRevision) {
+        Swal.close();
+        return;
+      }
+
+      let unit = document.getElementById('selectCodeUnit').value;
+      let shift = document.getElementById('inputShift').value;
+      if (!unit || !shift) return;
+
+      Swal.fire({ title: 'Mengecek Status P2H...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+      try {
+        const list = await callApi('getMonitoringData');
+        window.globalMonitoringData = list || [];
+
+        let d = new Date();
+        let todayStr = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+
+        let duplicate = (list || []).find(r => {
+          let rDate = new Date(r.timestamp);
+          let rStr = rDate.getFullYear() + '-' + (rDate.getMonth() + 1) + '-' + rDate.getDate();
+          return rStr === todayStr &&
+            String(r.kodeUnit).trim().toUpperCase() === unit.trim().toUpperCase() &&
+            String(r.shift).trim().toUpperCase() === shift.trim().toUpperCase() &&
+            r.status !== 'REJECT';
+        });
+
+        if (duplicate) {
+          Swal.fire({
+            icon: 'warning',
+            title: 'Sudah Dilaporkan!',
+            text: `Unit ${unit} sudah dilakukan P2H pada ${shift} hari ini oleh ${duplicate.pelapor}.`,
+            confirmButtonColor: '#2563EB'
+          }).then(() => {
+            document.getElementById('selectCodeUnit').value = '';
+            document.getElementById('inputLokasi').value = '';
+          });
+        } else {
+          Swal.close();
+        }
+      } catch (err) {
+        Swal.close();
+        console.error(err);
+      }
+    }
+
+    // =========================================================================
+    // FORMULIR P2H
+    // =========================================================================
+    function openForm(kategori, sourcePage = 'p2hCategoryPage', sourceNav = 'navP2h', originalTime = null) {
+      if (kategori === 'Approval GL') { checkAndOpenApproval(); return; }
+
+      window.currentFormSource = sourcePage;
+      window.currentFormNav = sourceNav;
+      window.isRevision = (originalTime !== null && originalTime !== 'undefined' && originalTime !== '');
+      window.revisionTimestamp = originalTime;
+
+      currentSelectedCategory = kategori;
+      document.getElementById('formTitle').innerText = `P2H - ${kategori}`;
+      document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active'));
+
+      const hmFuelContainer = document.getElementById('hmFuelContainer');
+      const inputHm = document.getElementById('inputHm');
+      const inputCheckFuel = document.getElementById('inputCheckFuel');
+
+      document.getElementById('selectCodeUnit').value = '';
+      document.getElementById('inputLokasi').value = '';
+      document.getElementById('inputShift').value = '';
+      document.getElementById('selectGroupLeader').value = '';
+      document.getElementById('selectGroupLeader').removeAttribute('data-nik');
+
+      if (String(kategori).trim().toUpperCase() === 'MESIN LAS') {
+        hmFuelContainer.style.display = 'flex'; inputHm.required = true; inputCheckFuel.required = true;
+      } else {
+        hmFuelContainer.style.display = 'none'; inputHm.required = false; inputCheckFuel.required = false; inputHm.value = ''; inputCheckFuel.value = '';
+      }
+
+      showPage('formPage');
+      if (window.currentFormNav && document.getElementById(window.currentFormNav)) {
+        document.getElementById(window.currentFormNav).classList.add('active');
+      }
+
+      if (window.waktuInt) clearInterval(window.waktuInt);
+      let elWaktu = document.getElementById('waktuPelaporan');
+
+      if (window.isRevision) {
+        let dtRev = new Date(originalTime);
+        if (elWaktu) {
+          elWaktu.innerHTML = `<i class="bi bi-pencil-square me-1"></i> REVISI | ${dtRev.toLocaleDateString('id-ID')} | ${dtRev.toLocaleTimeString('id-ID')}`;
+          elWaktu.className = "badge px-3 py-2 fs-6 rounded-pill bg-danger text-white";
+        }
+      } else {
+        if (elWaktu) {
+          elWaktu.className = "badge badge-soft-blue px-3 py-2 fs-6 rounded-pill";
+        }
+        window.waktuInt = setInterval(() => {
+          let dt = new Date();
+          if (elWaktu && elWaktu.offsetParent !== null) {
+            elWaktu.innerHTML = `<i class="bi bi-clock me-1"></i> ${dt.toLocaleDateString('id-ID')} | ${dt.toLocaleTimeString('id-ID')}`;
+          }
+        }, 1000);
+      }
+
+      if (!cachedUnits) callApi('getUnitData').then(data => { cachedUnits = (data && data.units) ? data.units : []; }).catch(console.error);
+      if (!cachedGLs) callApi('getGroupLeaders').then(gls => { cachedGLs = gls || []; }).catch(console.error);
+
+      document.getElementById('checklistContainer').innerHTML = `<div class="text-center py-4"><div class="spinner-border text-primary"></div><p class="small text-muted mt-2 mb-0">Memuat checklist...</p></div>`;
+
+      callApi('getMasterChecklist', [kategori]).then(items => {
+        let grouped = {};
+        (items || []).forEach(item => { if (!grouped[item.bagian]) grouped[item.bagian] = []; grouped[item.bagian].push(item); });
+
+        let finalChecklistHtml = '';
+        for (let bagian in grouped) {
+          let partHtml = `<div class="card sub-card mb-3 p-3"><h6 class="fw-bold mb-3 border-bottom divider-soft pb-2 small" style="color: var(--accent-primary);">${bagian}</h6>`;
+          grouped[bagian].forEach(chk => {
+            partHtml += `
+              <div class="mb-3 item-row" data-item="${chk.itemPemeriksaan}">
+                <div class="row align-items-center">
+                  <div class="col-12 mb-2"><span class="fw-semibold small" style="color: var(--text-primary);">${chk.itemPemeriksaan}</span></div>
+                  <div class="col-12">
+                    <input type="hidden" class="kondisi-select" value="">
+                    <div class="d-flex gap-2">
+                      <button type="button" class="btn btn-kondisi btn-good btn-good-outline w-50" onclick="setKondisi(this, 'Good')"><i class="bi bi-check-lg me-1"></i>Good</button>
+                      <button type="button" class="btn btn-kondisi btn-trouble btn-trouble-outline w-50" onclick="setKondisi(this, 'Trouble')"><i class="bi bi-exclamation-triangle me-1"></i>Trouble</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="trouble-section mt-2">
+                  <div class="row g-2">
+                    <div class="col-12">
+                      <label class="small fw-bold" style="color: var(--trouble-text);">Rincian Trouble</label>
+                      <input type="text" class="form-control form-control-sm remark-input" placeholder="Jelaskan kerusakan...">
+                    </div>
+                    <div class="col-12">
+                      <label class="small fw-bold" style="color: var(--trouble-text);"><i class="bi bi-camera-fill me-1"></i>Upload Foto Bukti</label>
+                      <input type="file" class="form-control form-control-sm photo-input" accept="image/png, image/jpeg, image/jpg, image/webp" multiple>
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+          });
+          partHtml += `</div>`;
+          finalChecklistHtml += partHtml;
+        }
+        document.getElementById('checklistContainer').innerHTML = finalChecklistHtml || '<p class="text-center text-muted small">Checklist belum tersedia untuk kategori ini.</p>';
+      }).catch(err => {
+        document.getElementById('checklistContainer').innerHTML = `<div class="alert alert-danger small">Gagal memuat checklist: ${err.message}</div>`;
+      });
+    }
+
+    function checkAndOpenApproval() {
+      if (!currentUser) return;
+      let role = String(currentUser.role).toUpperCase();
+      if (role.includes('GROUP LEADER') || role.includes('GL') || role.includes('ADMIN')) {
+        navTo('approvalPage', 'navApproval');
+      } else {
+        Swal.fire({ icon: 'error', title: 'Akses Ditolak!', text: 'Maaf, menu Approval ini khusus untuk Group Leader (GL) atau Admin.', confirmButtonColor: '#2563EB' });
+      }
+    }
+
+    function pickUnit() {
+      if (!cachedUnits || !cachedUnits.length) { Swal.fire({ title: 'Tunggu', text: 'Data sedang dimuat...', icon: 'info', confirmButtonColor: '#2563EB' }); return; }
+      let filteredUnits = cachedUnits.filter(u => String(u.kategori).trim().toUpperCase() === String(currentSelectedCategory).trim().toUpperCase());
+      if (!filteredUnits.length) { Swal.fire({ title: 'Info', text: `Tidak ada unit untuk ${currentSelectedCategory}`, icon: 'info', confirmButtonColor: '#2563EB' }); return; }
+      let opts = {}; filteredUnits.forEach(u => opts[u.codeUnit] = u.codeUnit);
+      Swal.fire({
+        title: 'Pilih Unit',
+        input: 'select',
+        inputOptions: opts,
+        showCancelButton: true,
+        confirmButtonText: 'Pilih',
+        cancelButtonText: 'Batal',
+        confirmButtonColor: '#2563EB',
+        cancelButtonColor: '#64748B'
+      }).then(res => {
+        if (res.isConfirmed && res.value) {
+          document.getElementById('selectCodeUnit').value = res.value;
+          onUnitSelected();
+        }
+      });
+    }
+
+    function setKondisi(btn, value) {
+      let itemRow = btn.closest('.item-row');
+      let hiddenInput = itemRow.querySelector('.kondisi-select');
+      hiddenInput.value = value;
+      let btnGood = itemRow.querySelector('.btn-good');
+      let btnTrouble = itemRow.querySelector('.btn-trouble');
+
+      if (value === 'Good') {
+        btnGood.className = 'btn btn-kondisi btn-good btn-good-active w-50';
+        btnTrouble.className = 'btn btn-kondisi btn-trouble btn-trouble-outline w-50';
+      } else {
+        btnGood.className = 'btn btn-kondisi btn-good btn-good-outline w-50';
+        btnTrouble.className = 'btn btn-kondisi btn-trouble btn-trouble-active w-50';
+      }
+
+      let troubleSec = itemRow.querySelector('.trouble-section');
+      let remarkInput = itemRow.querySelector('.remark-input');
+      let photoInput = itemRow.querySelector('.photo-input');
+
+      if (value === 'Trouble') { troubleSec.style.display = 'block'; remarkInput.required = true; }
+      else { troubleSec.style.display = 'none'; remarkInput.required = false; remarkInput.value = ''; photoInput.value = ''; }
+    }
+
+    function pickShift() {
+      Swal.fire({
+        title: 'Pilih Shift',
+        input: 'select',
+        inputOptions: { 'Shift 1': 'Shift 1', 'Shift 2': 'Shift 2' },
+        showCancelButton: true,
+        confirmButtonText: 'Pilih',
+        cancelButtonText: 'Batal',
+        confirmButtonColor: '#2563EB',
+        cancelButtonColor: '#64748B'
+      }).then(res => {
+        if (res.isConfirmed && res.value) {
+          document.getElementById('inputShift').value = res.value;
+          validateDuplicateP2H();
+        }
+      });
+    }
+
+    function pickGL() {
+      if (!cachedGLs || !cachedGLs.length) { Swal.fire({ title: 'Tunggu', text: 'Data GL sedang dimuat...', icon: 'info', confirmButtonColor: '#2563EB' }); return; }
+      let opts = {}; cachedGLs.forEach(gl => opts[gl.nik] = gl.nama);
+      Swal.fire({
+        title: 'Pilih Group Leader',
+        input: 'select',
+        inputOptions: opts,
+        showCancelButton: true,
+        confirmButtonText: 'Pilih',
+        cancelButtonText: 'Batal',
+        confirmButtonColor: '#2563EB',
+        cancelButtonColor: '#64748B'
+      }).then(res => {
+        if (res.isConfirmed && res.value) {
+          document.getElementById('selectGroupLeader').value = opts[res.value];
+          document.getElementById('selectGroupLeader').setAttribute('data-nik', res.value);
+        }
+      });
+    }
+
+    function onUnitSelected() {
+      let code = document.getElementById('selectCodeUnit').value;
+      let lastLocation = '';
+
+      let unit = (cachedUnits || []).find(u => u.codeUnit === code);
+      if (unit) lastLocation = unit.lokasi;
+
+      if (window.globalMonitoringData && window.globalMonitoringData.length > 0) {
+        let unitRecords = window.globalMonitoringData.filter(r =>
+          String(r.kodeUnit).trim().toUpperCase() === String(code).trim().toUpperCase() &&
+          r.status !== 'REJECT'
+        );
+        if (unitRecords.length > 0) {
+          unitRecords.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+          if (unitRecords[0].lokasi) lastLocation = unitRecords[0].lokasi;
+        }
+      }
+
+      document.getElementById('inputLokasi').value = lastLocation;
+      validateDuplicateP2H();
+    }
+
+    async function previewSubmitP2H(e) {
+      e.preventDefault();
+      let itemRows = document.querySelectorAll('.item-row');
+      for (let row of itemRows) {
+        if (!row.querySelector('.kondisi-select').value) {
+          Swal.fire({ title: 'Perhatian!', text: 'Pilih Good/Trouble pada semua item.', icon: 'warning', confirmButtonColor: '#2563EB' });
+          return;
+        }
+      }
+      let glNik = document.getElementById('selectGroupLeader').getAttribute('data-nik');
+      let glName = document.getElementById('selectGroupLeader').value;
+      if (!glNik) {
+        Swal.fire({ title: 'Peringatan!', text: 'Silakan pilih Group Leader terlebih dahulu.', icon: 'warning', confirmButtonColor: '#2563EB' });
+        return;
+      }
+
+      Swal.fire({ title: 'Menyiapkan Preview...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+
+      let unit = document.getElementById('selectCodeUnit').value || '-';
+      let lokasi = document.getElementById('inputLokasi').value || '-';
+      let shift = document.getElementById('inputShift').value || '-';
+      let hm = document.getElementById('inputHm').value;
+      let checkFuel = document.getElementById('inputCheckFuel').value;
+
+      let htmlDetail = `
+        <div class="text-start p-3 rounded-4 small mb-3 sub-card">
+          <p class="mb-1 label-accent">Kode Unit: <span class="value-strong">${unit}</span></p>
+          <p class="mb-1 label-accent">Lokasi: <span class="value-strong">${lokasi}</span></p>
+          <p class="mb-1 label-accent">Shift Kerja: <span class="value-strong">${shift}</span></p>
+          ${hm ? `<p class="mb-1 label-accent">Hour Meter (HM): <span class="value-strong">${hm}</span></p>` : ''}
+          ${checkFuel ? `<p class="mb-1 label-accent">Check Fuel (%): <span class="value-strong">${checkFuel}</span></p>` : ''}
+          <p class="mb-0 label-accent">Kirim ke (GL): <span class="value-strong">${glName}</span></p>
+        </div>
+        <h6 class="text-start fw-bold mb-2" style="color: var(--accent-primary);"><i class="bi bi-list-check me-1"></i>Hasil Pengecekan:</h6>
+        <ul class="ps-3 mb-0 text-start swal-custom-list p-3" style="max-height: 250px; overflow-y: auto;">
+      `;
+
+      for (let row of itemRows) {
+        let item = row.getAttribute('data-item');
+        let kondisi = row.querySelector('.kondisi-select').value;
+        let remark = row.querySelector('.remark-input').value;
+        let photoInput = row.querySelector('.photo-input');
+
+        let badgeColor = kondisi === 'Good' ? 'text-success fw-bold' : 'text-danger fw-bold';
+        let imgHtml = '';
+
+        if (kondisi === 'Trouble' && photoInput.files.length > 0) {
+          imgHtml += '<div class="d-flex flex-wrap gap-2 mt-2">';
+          for (let file of photoInput.files) {
+            let base64 = await readFileAsBase64(file);
+            imgHtml += `<img src="${base64}" class="img-thumbnail shadow-sm rounded border-0" style="width: 60px; height: 60px; object-fit: cover;">`;
+          }
+          imgHtml += '</div>';
+        }
+
+        htmlDetail += `
+          <li class="mb-2 text-start small border-bottom divider-soft pb-2">
+            <div><strong style="color: var(--text-primary);">${item}</strong>: <span class="${badgeColor}">${kondisi}</span></div>
+            ${remark ? `<div class="text-muted mt-1">Remark: ${remark}</div>` : ''}
+            ${imgHtml}
+          </li>`;
+      }
+
+      htmlDetail += `</ul>`;
+
+      Swal.hideLoading();
+      Swal.close();
+
+      setTimeout(() => {
+        Swal.fire({
+          title: 'Preview Laporan',
+          html: htmlDetail,
+          width: '600px',
+          showCancelButton: true,
+          confirmButtonText: '<i class="bi bi-send-fill me-1"></i> Kirim Laporan',
+          cancelButtonText: 'Batal',
+          confirmButtonColor: '#2563EB',
+          cancelButtonColor: '#64748B'
+        }).then((result) => {
+          if (result.isConfirmed) processAndSubmit();
+        });
+      }, 150);
+    }
+
+    async function processAndSubmit() {
+      Swal.fire({ title: 'Mengirim Laporan...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+      try {
+        let checklistResults = [];
+        let itemRows = document.querySelectorAll('.item-row');
+
+        for (let row of itemRows) {
+          let item = row.getAttribute('data-item');
+          let kondisi = row.querySelector('.kondisi-select').value;
+          let remark = row.querySelector('.remark-input').value;
+          let photoInput = row.querySelector('.photo-input');
+          let photos = [];
+          if (kondisi === 'Trouble' && photoInput.files.length > 0) {
+            for (let file of photoInput.files) photos.push({ name: file.name, type: file.type, data: await readFileAsBase64(file) });
+          }
+          checklistResults.push({ item: item, kondisi: kondisi, remark: remark, photos: photos });
+        }
+
+        let formData = {
+          nikPelapor: currentUser.nik,
+          namaPelapor: currentUser.nama,
+          kategori: currentSelectedCategory,
+          kodeUnit: document.getElementById('selectCodeUnit').value,
+          lokasi: document.getElementById('inputLokasi').value,
+          shift: document.getElementById('inputShift').value,
+          hm: document.getElementById('inputHm').value,
+          checkFuel: document.getElementById('inputCheckFuel').value,
+          nikGL: document.getElementById('selectGroupLeader').getAttribute('data-nik'),
+          checklistResults: checklistResults,
+          isRevision: window.isRevision,
+          timestampAsli: window.revisionTimestamp
+        };
+
+        const res = await callApi('submitP2HReport', [formData]);
+        if (res.status === 'success') {
+          Swal.fire({ title: 'Sukses!', text: res.message, icon: 'success', confirmButtonColor: '#2563EB' });
+          window.isRevision = false;
+          window.revisionTimestamp = null;
+          navTo(window.currentFormSource || 'p2hCategoryPage', window.currentFormNav || 'navP2h');
+        } else {
+          Swal.fire({ title: 'Gagal!', text: res.message, icon: 'error', confirmButtonColor: '#DC2626' });
+        }
+      } catch (err) {
+        Swal.fire({ title: 'Gagal Mengirim', text: err.message, icon: 'error', confirmButtonColor: '#DC2626' });
+      }
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((res, rej) => {
+        let r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = e => rej(e);
+        r.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // DETAIL POPUP & PROFIL
+    // =========================================================================
+    function showDetailPopup(data) {
+      if (!data) return;
+
+      let detailsHtml = '<li class="text-muted small">Tidak ada rincian checklist.</li>';
+      if (data.details && data.details.length > 0) {
+        let fallBackStr = "this.onerror=null; this.parentElement.innerHTML=`<span class='badge bg-danger small py-2'><i class='bi bi-image'></i> Gagal Load</span>`;";
+        let dHtml = '';
+        data.details.forEach(d => {
+          let badgeColor = String(d.kondisi).toUpperCase() === 'GOOD' ? 'text-success fw-bold' : 'text-danger fw-bold';
+          let photoSection = '';
+          let urls = d.photoUrls || d.photos || [];
+          if (urls && Array.isArray(urls) && urls.length > 0) {
+            photoSection = '<div class="d-flex flex-wrap gap-2 mt-2">';
+            urls.forEach((imgData) => {
+              let rawUrl = (typeof imgData === 'string') ? imgData : (imgData.url || imgData.data || imgData.link || '');
+              let imgUrl = formatGoogleDriveImgUrl(rawUrl);
+              if (imgUrl) photoSection += `<div style="cursor: pointer;" onclick="zoomImage('${imgUrl}')"><img src="${imgUrl}" loading="lazy" class="img-thumbnail shadow-sm rounded border-0" style="width: 70px; height: 70px; object-fit: cover;" onerror="${fallBackStr}"></div>`;
+            });
+            photoSection += '</div>';
+          }
+
+          let repairSection = '';
+          if (String(d.kondisi).toUpperCase() === 'TROUBLE' && (d.repairAction || (d.repairPhotos && d.repairPhotos.length > 0))) {
+            let repairPhotosHtml = '';
+            if (d.repairPhotos && Array.isArray(d.repairPhotos) && d.repairPhotos.length > 0) {
+              repairPhotosHtml = '<div class="d-flex flex-wrap gap-2 mt-1">';
+              d.repairPhotos.forEach((rawUrl) => {
+                let rImgUrl = formatGoogleDriveImgUrl(rawUrl);
+                if (rImgUrl) repairPhotosHtml += `<div style="cursor: pointer;" onclick="zoomImage('${rImgUrl}')"><img src="${rImgUrl}" loading="lazy" class="img-thumbnail shadow-sm rounded border-0" style="width: 60px; height: 60px; object-fit: cover;" onerror="${fallBackStr}"></div>`;
+              });
+              repairPhotosHtml += '</div>';
+            }
+            repairSection = `
+              <div class="mt-2 p-2 rounded-3 sub-card">
+                <div class="small fw-bold text-danger mb-1"><i class="bi bi-tools me-1"></i>Tindakan Perbaikan:</div>
+                <div class="small mb-2" style="color: var(--text-primary);">${d.repairAction || '-'}</div>
+                ${repairPhotosHtml ? `<div class="small fw-bold mb-1" style="color: var(--accent-primary);"><i class="bi bi-camera me-1"></i>Foto Bukti Perbaikan:</div>${repairPhotosHtml}` : ''}
+              </div>`;
+          }
+
+          dHtml += `<li class="mb-2 text-start small border-bottom divider-soft pb-2"><div><strong style="color: var(--text-primary);">${d.item}</strong>: <span class="${badgeColor}">${d.kondisi}</span></div>${d.remark ? `<div class="text-muted mt-1">Remark: ${d.remark}</div>` : ''}${photoSection}${repairSection}</li>`;
+        });
+        detailsHtml = dHtml;
+      }
+
+      let statusBadgeClass = data.status === 'APPROVE' ? 'badge-good' : (data.status === 'REJECT' ? 'badge-trouble' : 'badge-waiting');
+
+      Swal.fire({
+        title: `<span class="fs-6 fw-bold" style="color: var(--accent-primary);">Detail P2H - ${data.kodeUnit}</span>`,
+        html: `
+          <div class="text-start p-3 rounded-4 small mb-3 sub-card">
+            <p class="mb-1 label-accent">Pelapor: <span class="value-strong">${data.pelapor}</span></p>
+            <p class="mb-1 label-accent">Waktu: <span class="value-strong">${new Date(data.timestamp).toLocaleString('id-ID')}</span></p>
+            <p class="mb-1 label-accent">Status: <span class="badge ${statusBadgeClass}">${data.status}</span></p>
+            <p class="mb-0 label-accent">Catatan GL: <span class="value-strong">${data.catatanGL || '-'}</span></p>
+          </div>
+          <ul class="ps-3 mb-0 text-start swal-custom-list p-3" style="max-height: 250px; overflow-y: auto;">${detailsHtml}</ul>`,
+        width: '600px',
+        confirmButtonText: 'Tutup',
+        confirmButtonColor: '#2563EB'
+      });
+    }
+
+    function openProfileData() {
+      document.getElementById('profNama').innerText = currentUser.nama;
+      document.getElementById('profJabatan').innerText = currentUser.jabatan;
+      document.getElementById('profPerusahaan').innerText = currentUser.perusahaan;
+      document.getElementById('profNik').innerText = currentUser.nik;
+      document.getElementById('profRole').innerText = currentUser.role;
+      document.getElementById('oldPass').value = currentUser.password || currentUser.sandi || currentUser.katasandi || '';
+
+      let role = String(currentUser.role).toUpperCase();
+      let isGL = role.includes('GL') || role.includes('GROUP LEADER');
+      let tableHeader = document.querySelector('#profilePage thead');
+      let tableTitle = document.getElementById('profileHistoryTitle');
+      let tbody = document.getElementById('myHistoryBody');
+      tbody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">Memuat riwayat...</td></tr>`;
+
+      if (isGL) {
+        tableTitle.innerHTML = '<i class="bi bi-check2-all me-2" style="color: var(--accent-primary);"></i>Riwayat Approval Saya';
+        tableHeader.innerHTML = '<tr><th>Tanggal</th><th>Unit</th><th>Status</th><th>Pelapor</th><th>Aksi</th></tr>';
+        callApi('getMonitoringData').then(list => {
+          let filtered = (list || []).filter(r =>
+            String(r.nikGL).trim() === String(currentUser.nik).trim() ||
+            String(r.namaGL).trim().toLowerCase() === String(currentUser.nama).trim().toLowerCase()
+          );
+          window.profileHistoryData = filtered;
+          renderProfileHistory(filtered, isGL);
+        }).catch(err => {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger small">${err.message}</td></tr>`;
+        });
+      } else {
+        tableTitle.innerHTML = '<i class="bi bi-clock-history me-2" style="color: var(--accent-primary);"></i>Riwayat Laporan Saya';
+        tableHeader.innerHTML = '<tr><th>Tanggal</th><th>Unit</th><th>Status</th><th>GL</th><th>Aksi</th></tr>';
+        callApi('getMonitoringData', [currentUser.nik]).then(list => {
+          window.profileHistoryData = list || [];
+          renderProfileHistory(list, isGL);
+        }).catch(err => {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger small">${err.message}</td></tr>`;
+        });
+      }
+    }
+
+    function openProfile() { navTo('profilePage', 'navProfile'); }
+
+    function renderProfileHistory(list, isGL) {
+      let tbody = document.getElementById('myHistoryBody');
+      if (!list || list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">Belum ada riwayat.</td></tr>`;
+        return;
+      }
+      let htmlString = '';
+      list.forEach((r, index) => {
+        let viewBtn = `<button class="btn btn-sm btn-outline-theme rounded-pill me-1" onclick="viewProfileDetail(${index})"><i class="bi bi-eye-fill"></i></button>`;
+        let actionCol = '';
+
+        if (!isGL && r.status === 'REJECT') {
+          actionCol = `<td class="text-nowrap">${viewBtn}<button class="btn btn-sm btn-danger rounded-pill shadow-sm" onclick="laporUlang('${r.kategori}', '${r.kodeUnit}', 'profilePage', 'navProfile', '${r.timestamp}')"><i class="bi bi-pencil-square"></i></button></td>`;
+        } else {
+          actionCol = `<td>${viewBtn}</td>`;
+        }
+
+        let badgeClass = r.status === 'APPROVE' ? 'badge-good' : (r.status === 'REJECT' ? 'badge-trouble' : 'badge-waiting');
+        let glOrUser = isGL ? (r.pelapor || '-') : (r.namaGL || '-');
+        htmlString += `
+          <tr>
+            <td style="color: var(--text-secondary);">${new Date(r.timestamp).toLocaleDateString('id-ID')}</td>
+            <td class="fw-bold" style="color: var(--accent-primary);">${r.kodeUnit}</td>
+            <td><span class="badge ${badgeClass}">${r.status}</span></td>
+            <td>${glOrUser}</td>
+            ${actionCol}
+          </tr>`;
+      });
+      tbody.innerHTML = htmlString;
+    }
+
+    function viewProfileDetail(index) {
+      showDetailPopup(window.profileHistoryData[index]);
+    }
+
+    function laporUlang(kategori, kodeUnit, sourcePage = 'profilePage', sourceNav = 'navProfile', originalTime = null) {
+      openForm(kategori, sourcePage, sourceNav, originalTime);
+      let i = setInterval(() => {
+        if (cachedUnits && cachedUnits.length > 0) {
+          document.getElementById('selectCodeUnit').value = kodeUnit;
+          onUnitSelected();
+          clearInterval(i);
+        }
+      }, 200);
+    }
+
+    async function prosesGantiSandi(e) {
+      e.preventDefault();
+      Swal.fire({ title: 'Menyimpan...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+      try {
+        const oldP = document.getElementById('oldPass').value;
+        const newP = document.getElementById('newPass').value;
+        const res = await callApi('ubahKataSandi', [currentUser.nik, oldP, newP]);
+
+        if (res.status === 'success') {
+          currentUser.password = newP;
+          if (localStorage.getItem('weldcare_user')) localStorage.setItem('weldcare_user', JSON.stringify(currentUser));
+          if (sessionStorage.getItem('weldcare_user')) sessionStorage.setItem('weldcare_user', JSON.stringify(currentUser));
+          Swal.fire({ title: 'Berhasil', text: res.message, icon: 'success', confirmButtonColor: '#2563EB' });
+          document.getElementById('oldPass').value = newP;
+          document.getElementById('newPass').value = '';
+        } else {
+          Swal.fire({ title: 'Gagal', text: res.message, icon: 'error', confirmButtonColor: '#DC2626' });
+        }
+      } catch (err) {
+        Swal.fire({ title: 'Gagal', text: err.message, icon: 'error', confirmButtonColor: '#DC2626' });
+      }
+    }
+
+    // =========================================================================
+    // APPROVAL GROUP LEADER
+    // =========================================================================
+    async function loadApprovals() {
+      let container = document.getElementById('approvalListContainer');
+      container.innerHTML = `<div class="text-center py-5"><div class="spinner-border text-primary"></div></div>`;
+      try {
+        const list = await callApi('getPendingApprovals', [currentUser.nik]);
+        if (!list || list.length === 0) {
+          container.innerHTML = `<div class="text-center py-5 rounded-4 sub-card"><i class="bi bi-check-circle display-4 text-success mb-2 d-block"></i><h6 class="fw-bold" style="color: var(--text-primary);">Selesai!</h6><p class="small text-muted m-0">Tidak ada laporan pending.</p></div>`;
+          return;
+        }
+        window.pendingApprovalData = {};
+        let approvalHtml = '';
+        list.forEach(item => {
+          window.pendingApprovalData[item.rowIdx] = item;
+          approvalHtml += `
+          <div class="card sub-card p-3 mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge badge-waiting px-2 py-1 rounded-pill">WAITING APPROVAL</span>
+              <span class="small fw-semibold" style="color: var(--text-secondary);">${new Date(item.timestamp || Date.now()).toLocaleDateString('id-ID')}</span>
+            </div>
+            <h5 class="fw-bold m-0" style="color: var(--text-primary);"><i class="bi bi-tools me-2" style="color: var(--accent-primary);"></i>${item.kodeUnit}</h5>
+            <div class="row g-2 p-2 rounded-3 small my-2" style="background: var(--surface-card-solid); border: 1px solid var(--border-subtle);">
+              <div class="col-6 label-accent">Pelapor:<br><span class="value-strong">${item.pelapor}</span></div>
+              <div class="col-6 label-accent">Lokasi:<br><span class="value-strong">${item.lokasi}</span></div>
+            </div>
+            <button class="btn btn-theme w-100 btn-sm py-2" onclick="openApprovalPopup(${item.rowIdx})"><i class="bi bi-eye me-1"></i> Tinjau Laporan</button>
+          </div>`;
+        });
+        container.innerHTML = approvalHtml;
+      } catch (err) {
+        container.innerHTML = `<div class="alert alert-danger small">Gagal memuat data approval: ${err.message}</div>`;
+      }
+    }
+
+    function formatGoogleDriveImgUrl(url) {
+      if (!url) return '';
+      if (url.includes('drive.google.com/file/d/')) {
+        let m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+        if (m && m[1]) return 'https://lh3.googleusercontent.com/d/' + m[1];
+      } else if (url.includes('drive.google.com/open?id=')) {
+        let m = url.split('id=')[1];
+        if (m) return 'https://lh3.googleusercontent.com/d/' + m;
+      }
+      return url;
+    }
+
+    function openApprovalPopup(rowIdx) {
+      let item = window.pendingApprovalData[rowIdx];
+      if (!item) return;
+
+      let detailsHtml = '<li class="text-muted small">Tidak ada rincian checklist.</li>';
+      if (item.details && item.details.length > 0) {
+        let fallBackStr = "this.onerror=null; this.parentElement.innerHTML=`<span class='badge bg-danger small py-2'><i class='bi bi-image'></i> Gagal Load</span>`;";
+        let dHtml = '';
+        item.details.forEach((d, index) => {
+          let badgeColor = String(d.kondisi).toUpperCase() === 'GOOD' ? 'text-success fw-bold' : 'text-danger fw-bold';
+          let photoSection = '';
+          let urls = d.photoUrls || d.photos || [];
+          if (urls && Array.isArray(urls) && urls.length > 0) {
+            photoSection = '<div class="d-flex flex-wrap gap-2 mt-2">';
+            urls.forEach((imgData) => {
+              let rawUrl = (typeof imgData === 'string') ? imgData : (imgData.url || imgData.data || imgData.link || '');
+              let imgUrl = formatGoogleDriveImgUrl(rawUrl);
+              if (imgUrl) photoSection += `<div style="cursor: pointer;" onclick="zoomImage('${imgUrl}')"><img src="${imgUrl}" loading="lazy" class="img-thumbnail shadow-sm rounded border-0" style="width: 70px; height: 70px; object-fit: cover;" onerror="${fallBackStr}"></div>`;
+            });
+            photoSection += '</div>';
+          }
+
+          let repairSection = '';
+          if (String(d.kondisi).toUpperCase() === 'TROUBLE') {
+            let repairPhotosHtml = '';
+            if (d.repairPhotos && Array.isArray(d.repairPhotos) && d.repairPhotos.length > 0) {
+              repairPhotosHtml = '<div class="d-flex flex-wrap gap-2 mt-2">';
+              d.repairPhotos.forEach((rawUrl) => {
+                let rImgUrl = formatGoogleDriveImgUrl(rawUrl);
+                repairPhotosHtml += `<div style="cursor: pointer;" onclick="zoomImage('${rImgUrl}')"><img src="${rImgUrl}" loading="lazy" class="img-thumbnail shadow-sm rounded border-0" style="width: 60px; height: 60px; object-fit: cover;"></div>`;
+              });
+              repairPhotosHtml += '</div>';
+            }
+            repairSection = `
+              <div class="mt-2 p-2 rounded-3 sub-card">
+                <label class="form-label fw-bold text-danger small mb-1">Tindakan Perbaikan:</label>
+                <input type="text" class="form-control form-control-sm mb-2" id="repair-text-${rowIdx}-${index}" value="${d.repairAction || ''}" placeholder="Isi tindakan perbaikan...">
+                <label class="form-label fw-bold small mb-1" style="color: var(--accent-primary);">Foto Perbaikan:</label>
+                <input type="file" class="form-control form-control-sm mb-1" id="repair-file-${rowIdx}-${index}" accept="image/png, image/jpeg, image/jpg, image/webp" multiple>
+                ${repairPhotosHtml}
+              </div>`;
+          }
+          dHtml += `<li class="mb-3 text-start small border-bottom divider-soft pb-3"><div><strong style="color: var(--text-primary);">${d.item}</strong>: <span class="${badgeColor}">${d.kondisi}</span></div>${d.remark ? `<div class="text-muted mt-1">Remark: ${d.remark}</div>` : ''}${photoSection}${repairSection}</li>`;
+        });
+        detailsHtml = dHtml;
+      }
+
+      Swal.fire({
+        title: `<span class="fs-6 fw-bold" style="color: var(--accent-primary);">Tinjau - ${item.kodeUnit}</span>`,
+        html: `
+          <ul class="ps-3 mb-3 p-3 text-start swal-custom-list" style="max-height: 250px; overflow-y: auto;">${detailsHtml}</ul>
+          <div class="mt-2 text-start border-top divider-soft pt-3">
+            <label class="fw-bold small mb-1 label-accent">Catatan Lanjutan (Opsional):</label>
+            <input type="text" class="form-control form-control-sm mb-3" id="swal-cat-${item.rowIdx}" placeholder="Ketik catatan di sini...">
+            <div class="row g-2">
+              <div class="col-6"><button class="btn btn-success w-100 fw-bold py-2 rounded-pill shadow-sm" onclick="confApprove(${item.rowIdx}, 'APPROVE')">Setujui</button></div>
+              <div class="col-6"><button class="btn btn-danger w-100 fw-bold py-2 rounded-pill shadow-sm" onclick="confApprove(${item.rowIdx}, 'REJECT')">Tolak</button></div>
+            </div>
+          </div>`,
+        width: '600px',
+        showConfirmButton: false,
+        showCloseButton: true
+      });
+    }
+
+    function confApprove(rowIdx, status) {
+      let item = window.pendingApprovalData[rowIdx];
+      let catInput = document.getElementById(`swal-cat-${rowIdx}`);
+      let generalCat = catInput ? catInput.value : '';
+
+      let updatedDetails = item.details.map((d, index) => {
+        if (String(d.kondisi).toUpperCase() === 'TROUBLE') {
+          let textInput = document.getElementById(`repair-text-${rowIdx}-${index}`);
+          if (textInput) d.repairAction = textInput.value;
+
+          let fileInput = document.getElementById(`repair-file-${rowIdx}-${index}`);
+          if (fileInput && fileInput.files && fileInput.files.length > 0) {
+            d.pendingFiles = Array.from(fileInput.files);
+          }
+        }
+        return d;
+      });
+
+      Swal.fire({
+        title: 'Konfirmasi',
+        text: `Ubah status laporan menjadi ${status}?`,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: status === 'APPROVE' ? '#059669' : '#DC2626',
+        cancelButtonColor: '#64748B',
+        confirmButtonText: 'Ya, Lanjutkan',
+        cancelButtonText: 'Batal'
+      }).then(async r => {
+        if (r.isConfirmed) {
+          Swal.fire({ title: 'Memproses...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+          try {
+            const finalDetails = await uploadAllRepairPhotos(updatedDetails);
+            await callApi('updateApprovalWithRepair', [rowIdx, status, generalCat, finalDetails, currentUser.nik, currentUser.nama]);
+            Swal.fire({ icon: 'success', title: 'Berhasil!', timer: 1500, showConfirmButton: false });
+            loadApprovals();
+          } catch (err) {
+            Swal.fire({ icon: 'error', title: 'Gagal Memproses', text: err.message, confirmButtonColor: '#DC2626' });
+          }
+        }
+      });
+    }
+
+    async function uploadAllRepairPhotos(details) {
+      for (let i = 0; i < details.length; i++) {
+        let d = details[i];
+        if (String(d.kondisi).toUpperCase() === 'TROUBLE' && d.pendingFiles && d.pendingFiles.length > 0) {
+          let repairPhotoUrls = d.repairPhotos || [];
+          for (let file of d.pendingFiles) {
+            const base64 = await readFileAsBase64(file);
+            const uploadedUrl = await callApi('uploadPhotoToDrive', [base64, file.type, `Repair_${i}_${file.name}`]);
+            repairPhotoUrls.push(uploadedUrl);
+          }
+          d.repairPhotos = repairPhotoUrls;
+          delete d.pendingFiles;
+        }
+      }
+      return details;
+    }
+
+    function zoomImage(url) {
+      let overlay = document.createElement('div');
+      overlay.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 20, 55, 0.88); z-index: 99999; display: flex; align-items: center; justify-content: center; cursor: pointer; animation: smoothFadeIn 0.2s;';
+      overlay.innerHTML = `<div style="position: relative; max-width: 90%; max-height: 90%;"><img src="${url}" loading="lazy" style="max-width: 100%; max-height: 85vh; border-radius: 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.5);"><button style="position: absolute; top: -12px; right: -12px; background: #DC2626; color: white; border: none; border-radius: 50%; width: 34px; height: 34px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.35);">×</button></div>`;
+      overlay.onclick = function () { document.body.removeChild(overlay); };
+      document.body.appendChild(overlay);
+    }
+
+    function viewMonitoringDetail(index) {
+      showDetailPopup(window.globalMonitoringData[index]);
+    }
+
+    // =========================================================================
+    // MONITORING P2H FABRIKASI
+    // =========================================================================
+    function loadGlobalMonitoring() {
+      document.getElementById('monitorCategoryView').style.display = 'block';
+      document.getElementById('monitorUnitView').style.display = 'none';
+      document.getElementById('monitorHistoryView').style.display = 'none';
+
+      let catHtml = '';
+      categoryUI.forEach(cat => {
+        if (cat.name === 'Approval GL') return;
+        catHtml += `
+        <div class="col-12">
+          <div class="card monitoring-bar-hover flex-row align-items-center p-3" style="background: ${cat.bg} !important; box-shadow: 0 8px 20px ${cat.shadow}; cursor:pointer; margin-bottom:0; border-radius: 20px;" onclick="openMonitorCategory('${cat.name}')">
+            <div style="width: 52px; height: 52px; border-radius: 15px; background: rgba(255,255,255,0.85); display:flex; align-items:center; justify-content:center; margin-right:14px; padding:8px;">
+              <img src="${cat.img3d}" alt="${cat.name}" class="monitoring-icon-img" style="max-width:100%; max-height:100%;">
+            </div>
+            <h6 class="fw-bold mb-0 flex-grow-1 text-start" style="color: ${cat.textColor}; font-size:1rem;">History P2H ${cat.name}</h6>
+            <i class="bi bi-chevron-right fs-5" style="color:${cat.textColor};"></i>
+          </div>
+        </div>`;
+      });
+      document.getElementById('monitorCategoryList').innerHTML = catHtml;
+
+      callApi('getMonitoringData').then(list => {
+        window.globalMonitoringData = list || [];
+      }).catch(console.error);
+
+      if (!cachedUnits) {
+        callApi('getUnitData').then(data => {
+          cachedUnits = (data && data.units) ? data.units : [];
+        }).catch(console.error);
+      }
+    }
+
+    function showMonitorCategoryView() {
+      document.getElementById('monitorCategoryView').style.display = 'block';
+      document.getElementById('monitorUnitView').style.display = 'none';
+      document.getElementById('monitorHistoryView').style.display = 'none';
+      document.getElementById('searchGlobalUnit').value = '';
+      filterGlobalUnit();
+    }
+
+    function openMonitorCategory(category) {
+      document.getElementById('monitorCategoryView').style.display = 'none';
+      document.getElementById('monitorUnitView').style.display = 'block';
+      document.getElementById('monitorHistoryView').style.display = 'none';
+      document.getElementById('monitorUnitTitle').innerHTML = `<i class="bi bi-tools me-2" style="color: var(--accent-primary);"></i>Daftar Unit - ${category}`;
+      document.getElementById('searchUnit').value = '';
+
+      let units = [];
+      if (cachedUnits) {
+        units = cachedUnits.filter(u => String(u.kategori).trim().toUpperCase() === category.toUpperCase());
+      }
+
+      units.sort((a, b) => String(a.codeUnit).trim().localeCompare(String(b.codeUnit).trim(), undefined, { numeric: true, sensitivity: 'base' }));
+
+      let catData = categoryUI.find(c => c.name === category) || categoryUI[0];
+
+      if (units.length === 0) {
+        document.getElementById('monitorUnitList').innerHTML = '<div class="col-12"><div class="text-center p-4 text-muted small sub-card">Data unit kosong atau sedang dimuat...</div></div>';
+        return;
+      }
+
+      let uHtml = '';
+      units.forEach(u => {
+        uHtml += `
+        <div class="col-6 col-md-4">
+          <div class="card p-3 text-center monitoring-bar-hover" style="background: ${catData.bg} !important; box-shadow: 0 8px 18px ${catData.shadow}; cursor:pointer; border-radius: 18px; margin-bottom:0;" onclick="openMonitorHistory('${u.codeUnit}')">
+            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.85); padding: 8px;">
+              <img src="${catData.img3d}" class="monitoring-icon-img" style="max-height:100%; max-width:100%; object-fit:contain;">
+            </div>
+            <h6 class="fw-bold mb-0 small" style="color:${catData.textColor};">${u.codeUnit}</h6>
+          </div>
+        </div>`;
+      });
+      document.getElementById('monitorUnitList').innerHTML = uHtml;
+    }
+
+    function openMonitorHistory(codeUnit) {
+      window.currentMonitorUnitCode = codeUnit;
+      document.getElementById('monitorCategoryView').style.display = 'none';
+      document.getElementById('monitorUnitView').style.display = 'none';
+      document.getElementById('monitorHistoryView').style.display = 'block';
+      document.getElementById('monitorHistoryTitle').innerHTML = `<i class="bi bi-clock-history me-2" style="color: var(--accent-primary);"></i>Riwayat - ${codeUnit}`;
+
+      let tbody = document.getElementById('monitoringTableBody');
+      let list = window.globalMonitoringData || [];
+      let filteredList = list.filter(r => String(r.kodeUnit).trim() === String(codeUnit).trim());
+
+      if (filteredList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted py-4">Belum ada riwayat laporan untuk unit ini.</td></tr>`;
+        return;
+      }
+
+      let monitorHtml = '';
+      filteredList.forEach((r) => {
+        let originalIndex = window.globalMonitoringData.indexOf(r);
+        let statusUnitRaw = getActualUnitStatus(r);
+        let badgeUnit = statusUnitRaw === 'GOOD' ? 'badge-good' : 'badge-trouble';
+        let rStatusBadge = r.status === 'APPROVE' ? 'badge-good' : (r.status === 'REJECT' ? 'badge-trouble' : 'badge-waiting');
+
+        monitorHtml += `
+        <tr>
+          <td style="color: var(--text-secondary);">${new Date(r.timestamp).toLocaleDateString('id-ID')}</td>
+          <td class="fw-semibold">${r.pelapor}</td>
+          <td class="fw-bold" style="color: var(--accent-primary);">${r.kodeUnit}</td>
+          <td style="color: var(--text-secondary);">${r.lokasi || '-'}</td>
+          <td><span class="badge ${rStatusBadge}">${r.status}</span></td>
+          <td><span class="badge ${badgeUnit}">${statusUnitRaw}</span></td>
+          <td class="fw-semibold">${r.namaGL || '-'}</td>
+          <td><button class="btn btn-sm btn-outline-theme rounded-pill" onclick="viewMonitoringDetail(${originalIndex})"><i class="bi bi-eye-fill"></i></button></td>
+        </tr>`;
+      });
+      tbody.innerHTML = monitorHtml;
+    }
+
+    function filterGlobalUnit() {
+      let input = document.getElementById('searchGlobalUnit').value.toLowerCase().trim();
+      let catList = document.getElementById('monitorCategoryList');
+      let resList = document.getElementById('globalUnitSearchResult');
+
+      if (input === '') {
+        catList.style.display = 'flex';
+        resList.style.display = 'none';
+        return;
+      }
+
+      catList.style.display = 'none';
+      resList.style.display = 'flex';
+
+      if (!cachedUnits) return;
+
+      let matched = cachedUnits.filter(u => String(u.codeUnit).toLowerCase().includes(input));
+      matched.sort((a, b) => String(a.codeUnit).trim().localeCompare(String(b.codeUnit).trim(), undefined, { numeric: true, sensitivity: 'base' }));
+
+      if (matched.length === 0) {
+        resList.innerHTML = '<div class="col-12"><div class="text-center p-4 text-muted small sub-card"><i class="bi bi-search display-6 mb-2 d-block opacity-50"></i>Alat tidak ditemukan.</div></div>';
+        return;
+      }
+
+      let html = '';
+      matched.forEach(u => {
+        let catData = categoryUI.find(c => String(c.name).toUpperCase() === String(u.kategori).trim().toUpperCase()) || categoryUI[0];
+        html += `
+        <div class="col-6 col-md-4">
+          <div class="card p-3 text-center monitoring-bar-hover" style="background: ${catData.bg} !important; box-shadow: 0 8px 18px ${catData.shadow}; cursor:pointer; border-radius: 18px; margin-bottom:0;" onclick="openMonitorHistory('${u.codeUnit}')">
+            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.85); padding: 8px;">
+              <img src="${catData.img3d}" class="monitoring-icon-img" style="max-height:100%; max-width:100%; object-fit:contain;">
+            </div>
+            <h6 class="fw-bold mb-0 small" style="color:${catData.textColor};">${u.codeUnit}</h6>
+          </div>
+        </div>`;
+      });
+      resList.innerHTML = html;
+    }
+
+    function filterMonitorUnit() {
+      let input = document.getElementById('searchUnit').value.toLowerCase();
+      let items = document.querySelectorAll('#monitorUnitList > div');
+      items.forEach(item => {
+        let text = item.innerText.toLowerCase();
+        item.style.display = text.includes(input) ? '' : 'none';
+      });
+    }
+
+    // =========================================================================
+    // CETAK PDF P2H
+    // =========================================================================
+    function showCetakPDFPopup() {
+      if (!window.currentMonitorUnitCode) return;
+      let unitCode = window.currentMonitorUnitCode;
+      let unitData = (cachedUnits || []).find(u => u.codeUnit === unitCode);
+      let kategori = unitData ? unitData.kategori : '';
+
+      if (!kategori) {
+        Swal.fire({ title: 'Error', text: 'Data kategori mesin belum termuat, silakan muat ulang halaman.', icon: 'error', confirmButtonColor: '#DC2626' });
+        return;
+      }
+
+      const currentMonthIdx = new Date().getMonth();
+      const months = ['JANUARI', 'FEBRUARI', 'MARET', 'APRIL', 'MEI', 'JUNI', 'JULI', 'AGUSTUS', 'SEPTEMBER', 'OKTOBER', 'NOVEMBER', 'DESEMBER'];
+      let monthOptionsHtml = months.map((m, idx) => `<option value="${m}" ${idx === currentMonthIdx ? 'selected' : ''}>${m}</option>`).join('');
+
+      Swal.fire({
+        title: `<span style="color: var(--accent-primary); font-size:1.2rem; font-weight:800;">Cetak Laporan PDF</span>`,
+        html: `
+          <p class="small text-muted mb-3">Pilih periode laporan bulanan untuk Unit <b>${unitCode}</b></p>
+          <div class="mb-3 text-start">
+            <label class="form-label small">Bulan</label>
+            <select id="pdfMonth" class="form-select form-select-sm">${monthOptionsHtml}</select>
+          </div>
+          <div class="mb-2 text-start">
+            <label class="form-label small">Tahun</label>
+            <input type="number" id="pdfYear" class="form-control form-control-sm" value="${new Date().getFullYear()}">
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: '<i class="bi bi-printer-fill me-1"></i> Proses PDF',
+        cancelButtonText: 'Batal',
+        confirmButtonColor: '#2563EB',
+        cancelButtonColor: '#64748B',
+        preConfirm: () => ({
+          month: document.getElementById('pdfMonth').value,
+          year: document.getElementById('pdfYear').value
+        })
+      }).then((result) => {
+        if (result.isConfirmed) {
+          prosesCetakPDF(kategori, unitCode, result.value.month, result.value.year);
+        }
+      });
+    }
+
+    async function prosesCetakPDF(kategori, unitCode, month, year) {
+      Swal.fire({
+        title: 'Merakit Dokumen PDF...',
+        html: 'Mohon tunggu sebentar, sistem sedang merekap data ceklis 1 bulan.<br><br><strong style="color: var(--accent-primary);">Proses ini memakan waktu sekitar 5 - 10 detik.</strong>',
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        showConfirmButton: false,
+        didOpen: () => { Swal.showLoading(); }
+      });
+
+      try {
+        const pdfUrl = await callApi('generatePDFReport', [kategori, unitCode, month, year]);
+        Swal.fire({
+          icon: 'success',
+          title: 'PDF Siap!',
+          text: 'Dokumen Laporan P2H berhasil dibuat.',
+          confirmButtonText: '<i class="bi bi-file-earmark-pdf-fill me-1"></i> Buka / Download PDF',
+          confirmButtonColor: '#059669',
+          showCancelButton: true,
+          cancelButtonText: 'Tutup',
+          cancelButtonColor: '#64748B'
+        }).then((result) => {
+          if (result.isConfirmed) window.open(pdfUrl, '_blank');
+        });
+      } catch (error) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Gagal Mencetak',
+          text: 'Terjadi kesalahan: ' + error.message,
+          confirmButtonColor: '#DC2626'
+        });
+      }
+    }
+
+    // =========================================================================
+    // TRACKING UNIT BELUM P2H & SUDAH P2H
+    // =========================================================================
+    window.uninspectedListData = [];
+    window.inspectedListData = [];
+    window.historyBackTarget = null;
+
+    function checkUninspected() {
+      if (!cachedUnits || !window.globalMonitoringData) return;
+
+      let today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      let uninspectedCount = 0;
+      let inspectedCount = 0;
+      let uninspectedList = [];
+      let inspectedList = [];
+
+      cachedUnits.forEach(u => {
+        let unitRecords = window.globalMonitoringData.filter(r => r.kodeUnit === u.codeUnit && r.status !== 'REJECT');
+        unitRecords.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+        let lastRecord = unitRecords[0];
+        let daysDiff = -1;
+
+        if (lastRecord) {
+          let lastDate = new Date(lastRecord.timestamp);
+          lastDate.setHours(0, 0, 0, 0);
+          let diffTime = today.getTime() - lastDate.getTime();
+          daysDiff = diffTime > 0 ? Math.floor(diffTime / (1000 * 60 * 60 * 24)) : 0;
+        }
+
+        if (daysDiff >= 1 || daysDiff === -1) {
+          uninspectedCount++;
+          uninspectedList.push({ unit: u, lastRecord: lastRecord, daysDiff: daysDiff });
+        } else if (daysDiff === 0) {
+          inspectedCount++;
+          inspectedList.push({ unit: u, lastRecord: lastRecord, daysDiff: daysDiff });
+        }
+      });
+
+      uninspectedList.sort((a, b) => (b.daysDiff === -1 ? 9999 : b.daysDiff) - (a.daysDiff === -1 ? 9999 : a.daysDiff));
+      inspectedList.sort((a, b) => new Date(b.lastRecord.timestamp) - new Date(a.lastRecord.timestamp));
+
+      window.uninspectedListData = uninspectedList;
+      window.inspectedListData = inspectedList;
+
+      let countEl = document.getElementById('uninspectedCount');
+      let bannerEl = document.getElementById('uninspectedBanner');
+      if (countEl && bannerEl) {
+        countEl.innerText = uninspectedCount;
+        bannerEl.style.display = uninspectedCount > 0 ? 'block' : 'none';
+      }
+
+      let iCountEl = document.getElementById('inspectedCount');
+      let iBannerEl = document.getElementById('inspectedBanner');
+      if (iCountEl && iBannerEl) {
+        iCountEl.innerText = inspectedCount;
+        iBannerEl.style.display = inspectedCount > 0 ? 'block' : 'none';
+      }
+    }
+
+    function openHistoryFromCard(unitCode, sourcePageId, sourceNavId, autoPrint) {
+      window.historyBackTarget = { page: sourcePageId, nav: sourceNavId };
+      document.querySelectorAll('.page-section').forEach(el => el.style.display = 'none');
+      document.getElementById('monitoringPage').style.display = 'block';
+
+      let catView = document.getElementById('monitorCategoryView');
+      let histView = document.getElementById('monitorHistoryView');
+      if (catView) catView.style.display = 'none';
+      if (histView) histView.style.display = 'block';
+
+      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      let navMonitor = document.getElementById('navMonitor');
+      if (navMonitor) navMonitor.classList.add('active');
+
+      setTimeout(() => {
+        openMonitorHistory(unitCode);
+        if (autoPrint) setTimeout(() => { showCetakPDFPopup(); }, 350);
+      }, 50);
+    }
+
+    function goBackFromHistory() {
+      if (window.historyBackTarget) {
+        navTo(window.historyBackTarget.page, window.historyBackTarget.nav);
+        window.historyBackTarget = null;
+      } else {
+        showMonitorCategoryView();
+      }
+    }
+
+    // --- BELUM P2H ---
+    function populateUninspectedFilters() {
+      let categories = new Set(), locations = new Set();
+      window.uninspectedListData.forEach(item => {
+        categories.add(item.unit.kategori);
+        locations.add(item.lastRecord && item.lastRecord.lokasi ? item.lastRecord.lokasi : (item.unit.lokasi || '-'));
+      });
+      document.getElementById('filterCategory').innerHTML = '<option value="">Semua Kategori</option>' + Array.from(categories).sort().map(c => `<option value="${c}">${c}</option>`).join('');
+      document.getElementById('filterLocation').innerHTML = '<option value="">Semua Lokasi</option>' + Array.from(locations).sort().map(l => `<option value="${l}">${l}</option>`).join('');
+    }
+
+    function openUninspectedPage() {
+      document.querySelectorAll('.page-section').forEach(el => el.style.display = 'none');
+      document.getElementById('uninspectedPage').style.display = 'block';
+      document.getElementById('searchUninspected').value = '';
+      populateUninspectedFilters();
+      renderUninspectedCards(window.uninspectedListData);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyUninspectedFilters() {
+      let search = document.getElementById('searchUninspected').value.toLowerCase().trim();
+      let catFilter = document.getElementById('filterCategory').value;
+      let locFilter = document.getElementById('filterLocation').value;
+
+      let filtered = window.uninspectedListData.filter(item => {
+        let lastLocation = item.lastRecord && item.lastRecord.lokasi ? item.lastRecord.lokasi : (item.unit.lokasi || '-');
+        return item.unit.codeUnit.toLowerCase().includes(search) &&
+          (catFilter === "" || item.unit.kategori === catFilter) &&
+          (locFilter === "" || lastLocation === locFilter);
+      });
+      renderUninspectedCards(filtered);
+    }
+
+    function renderUninspectedCards(dataList) {
+      let container = document.getElementById('uninspectedListContainer');
+      if (!dataList || dataList.length === 0) {
+        container.innerHTML = window.uninspectedListData.length === 0
+          ? '<div class="col-12"><div class="card p-4 text-center"><i class="bi bi-shield-check display-3 text-success mb-2"></i><h5 class="fw-bold">Luar Biasa!</h5><p class="small text-muted mb-0">Semua unit telah dilakukan P2H hari ini.</p></div></div>'
+          : '<div class="col-12"><div class="card p-4 text-center text-muted small">Unit tidak ditemukan dengan filter tersebut.</div></div>';
+        return;
+      }
+
+      let html = '';
+      dataList.forEach(item => {
+        let badgeText = item.daysDiff === -1 ? 'Belum Pernah' : `Belum P2H ${item.daysDiff} Hari`;
+        let lastDateText = item.lastRecord ? new Date(item.lastRecord.timestamp).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+        let lastLocation = item.lastRecord && item.lastRecord.lokasi ? item.lastRecord.lokasi : (item.unit.lokasi || '-');
+        let lastCondition = item.lastRecord ? getActualUnitStatus(item.lastRecord) : '-';
+        let shiftValue = item.lastRecord && (item.lastRecord.shift || item.lastRecord.Shift) ? (item.lastRecord.shift || item.lastRecord.Shift) : '-';
+        let pelaporValue = item.lastRecord && item.lastRecord.pelapor ? item.lastRecord.pelapor : 'Belum Ada';
+
+        let condBadge = lastCondition === 'GOOD'
+          ? `<span class="badge badge-good py-1 px-2"><i class="bi bi-check-circle me-1"></i>GOOD</span>`
+          : (lastCondition === 'TROUBLE'
+            ? `<span class="badge badge-trouble py-1 px-2"><i class="bi bi-exclamation-triangle-fill me-1"></i>TROUBLE</span>`
+            : `<span class="badge bg-secondary py-1 px-2">${lastCondition}</span>`);
+
+        html += `
+        <div class="col-md-6 col-12">
+          <div class="card p-3 h-100 monitoring-bar-hover d-flex flex-column" style="border-left: 5px solid #DC2626 !important; cursor: pointer;" onclick="laporUlang('${item.unit.kategori}', '${item.unit.codeUnit}', 'uninspectedPage', 'navHome')">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="fw-bold mb-0 fs-5" style="color: var(--text-primary);"><i class="bi bi-tools me-2" style="color: var(--accent-primary);"></i>${item.unit.codeUnit}</h6>
+              <span class="badge badge-trouble rounded-pill py-2 px-3" style="font-size:0.74rem;"><i class="bi bi-clock-history me-1"></i>${badgeText}</span>
+            </div>
+            <hr class="divider-soft my-2">
+            <div class="row g-2 small mb-2 flex-grow-1">
+              <div class="col-6"><span class="label-accent">Kategori:</span><br><span class="value-strong">${item.unit.kategori}</span></div>
+              <div class="col-6"><span class="label-accent">Tgl Terakhir:</span><br><span class="value-strong">${lastDateText}</span></div>
+              <div class="col-6"><span class="label-accent">Lokasi Terakhir:</span><br><span class="value-strong">${lastLocation}</span></div>
+              <div class="col-6"><span class="label-accent">Shift Terakhir:</span><br><span class="badge badge-soft-blue mt-1">${shiftValue}</span></div>
+              <div class="col-6"><span class="label-accent">Kondisi:</span><br><div class="mt-1">${condBadge}</div></div>
+              <div class="col-6"><span class="label-accent">Pelapor:</span><br><span class="value-strong text-truncate d-block" title="${pelaporValue}">${pelaporValue}</span></div>
+            </div>
+            <div class="mt-auto pt-2">
+              <div class="text-center rounded-pill py-2" style="background: var(--accent-soft-bg); border: 1px dashed var(--accent-primary);">
+                <small class="fw-bold" style="color: var(--accent-soft-text);"><i class="bi bi-pencil-square me-1"></i>Buka untuk P2H</small>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    // --- SUDAH P2H ---
+    function populateInspectedFilters() {
+      let categories = new Set(), locations = new Set();
+      window.inspectedListData.forEach(item => {
+        categories.add(item.unit.kategori);
+        locations.add(item.lastRecord && item.lastRecord.lokasi ? item.lastRecord.lokasi : (item.unit.lokasi || '-'));
+      });
+      document.getElementById('filterCategoryInspected').innerHTML = '<option value="">Semua Kategori</option>' + Array.from(categories).sort().map(c => `<option value="${c}">${c}</option>`).join('');
+      document.getElementById('filterLocationInspected').innerHTML = '<option value="">Semua Lokasi</option>' + Array.from(locations).sort().map(l => `<option value="${l}">${l}</option>`).join('');
+    }
+
+    function openInspectedPage() {
+      document.querySelectorAll('.page-section').forEach(el => el.style.display = 'none');
+      document.getElementById('inspectedPage').style.display = 'block';
+      document.getElementById('searchInspected').value = '';
+      populateInspectedFilters();
+      renderInspectedCards(window.inspectedListData);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyInspectedFilters() {
+      let search = document.getElementById('searchInspected').value.toLowerCase().trim();
+      let catFilter = document.getElementById('filterCategoryInspected').value;
+      let locFilter = document.getElementById('filterLocationInspected').value;
+
+      let filtered = window.inspectedListData.filter(item => {
+        let lastLocation = item.lastRecord && item.lastRecord.lokasi ? item.lastRecord.lokasi : (item.unit.lokasi || '-');
+        return item.unit.codeUnit.toLowerCase().includes(search) &&
+          (catFilter === "" || item.unit.kategori === catFilter) &&
+          (locFilter === "" || lastLocation === locFilter);
+      });
+      renderInspectedCards(filtered);
+    }
+
+    function renderInspectedCards(dataList) {
+      let container = document.getElementById('inspectedListContainer');
+      if (!dataList || dataList.length === 0) {
+        container.innerHTML = '<div class="col-12"><div class="card p-4 text-center text-muted small">Unit tidak ditemukan dengan filter tersebut.</div></div>';
+        return;
+      }
+
+      let html = '';
+      dataList.forEach(item => {
+        let lastDateText = item.lastRecord ? new Date(item.lastRecord.timestamp).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+        let lastLocation = item.lastRecord && item.lastRecord.lokasi ? item.lastRecord.lokasi : (item.unit.lokasi || '-');
+        let lastCondition = item.lastRecord ? getActualUnitStatus(item.lastRecord) : '-';
+        let shiftValue = item.lastRecord && (item.lastRecord.shift || item.lastRecord.Shift) ? (item.lastRecord.shift || item.lastRecord.Shift) : '-';
+        let pelaporValue = item.lastRecord && item.lastRecord.pelapor ? item.lastRecord.pelapor : 'Belum Ada';
+
+        let isPending = !(item.lastRecord && item.lastRecord.status === 'APPROVE');
+        let cardBorder = isPending ? '#D97706' : '#059669';
+        let badgeHtml = isPending
+          ? `<span class="badge badge-waiting rounded-pill py-2 px-3" style="font-size:0.74rem;"><i class="bi bi-hourglass-split me-1"></i>Waiting Approval</span>`
+          : `<span class="badge badge-good rounded-pill py-2 px-3" style="font-size:0.74rem;"><i class="bi bi-check2-circle me-1"></i>Selesai P2H</span>`;
+
+        let condBadge = lastCondition === 'GOOD'
+          ? `<span class="badge badge-good py-1 px-2"><i class="bi bi-check-circle me-1"></i>GOOD</span>`
+          : (lastCondition === 'TROUBLE'
+            ? `<span class="badge badge-trouble py-1 px-2"><i class="bi bi-exclamation-triangle-fill me-1"></i>TROUBLE</span>`
+            : `<span class="badge bg-secondary py-1 px-2">${lastCondition}</span>`);
+
+        html += `
+        <div class="col-md-6 col-12">
+          <div class="card p-3 h-100 d-flex flex-column" style="border-left: 5px solid ${cardBorder} !important;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="fw-bold mb-0 fs-5" style="color: var(--text-primary);"><i class="bi bi-tools me-2" style="color: ${cardBorder};"></i>${item.unit.codeUnit}</h6>
+              ${badgeHtml}
+            </div>
+            <hr class="divider-soft my-2">
+            <div class="row g-2 small mb-2 flex-grow-1">
+              <div class="col-6"><span class="label-accent">Kategori:</span><br><span class="value-strong">${item.unit.kategori}</span></div>
+              <div class="col-6"><span class="label-accent">Tgl Terakhir:</span><br><span class="value-strong">${lastDateText}</span></div>
+              <div class="col-6"><span class="label-accent">Lokasi Terakhir:</span><br><span class="value-strong">${lastLocation}</span></div>
+              <div class="col-6"><span class="label-accent">Shift Terakhir:</span><br><span class="badge badge-soft-blue mt-1">${shiftValue}</span></div>
+              <div class="col-6"><span class="label-accent">Kondisi:</span><br><div class="mt-1">${condBadge}</div></div>
+              <div class="col-6"><span class="label-accent">Pelapor:</span><br><span class="value-strong text-truncate d-block" title="${pelaporValue}">${pelaporValue}</span></div>
+            </div>
+            <div class="row g-2 mt-auto pt-3 border-top divider-soft">
+              <div class="col-6"><button class="btn btn-outline-theme w-100 btn-sm" onclick="openHistoryFromCard('${item.unit.codeUnit}', 'inspectedPage', 'navHome', false)"><i class="bi bi-clock-history me-1"></i>Detail P2H</button></div>
+              <div class="col-6"><button class="btn btn-theme w-100 btn-sm" onclick="openHistoryFromCard('${item.unit.codeUnit}', 'inspectedPage', 'navHome', true)"><i class="bi bi-printer-fill me-1"></i>Cetak</button></div>
+            </div>
+          </div>
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // DETAIL KONDISI ALAT (KLIK DIAGRAM DOUGHNUT)
+    // =========================================================================
+    window.currentKondisiTab = 'GOOD';
+    window.detailKondisiData = [];
+
+    function openDetailKondisiPage(status) {
+      document.querySelectorAll('.page-section').forEach(el => el.style.display = 'none');
+      document.getElementById('detailKondisiPage').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      let allUnitsKondisi = [];
+      if (cachedUnits) {
+        cachedUnits.forEach(u => {
+          let unitRecords = (window.globalMonitoringData || []).filter(r => r.kodeUnit === u.codeUnit && r.status !== 'REJECT');
+          unitRecords.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+          let lastRecord = unitRecords[0];
+          let lastCond = lastRecord ? getActualUnitStatus(lastRecord) : '-';
+          if (lastCond === 'GOOD' || lastCond === 'TROUBLE') {
+            allUnitsKondisi.push({ unit: u, lastRecord: lastRecord, kondisi: lastCond });
+          }
+        });
+      }
+      window.detailKondisiData = allUnitsKondisi;
+
+      populateDetailKondisiFilters();
+      switchDetailKondisiTab(status);
+    }
+
+    function switchDetailKondisiTab(status) {
+      window.currentKondisiTab = status;
+      let btnGood = document.getElementById('btnTabGood');
+      let btnTrouble = document.getElementById('btnTabTrouble');
+
+      if (status === 'GOOD') {
+        btnGood.className = 'btn w-50 fw-bold rounded-pill py-2 shadow-sm text-white';
+        btnGood.style.background = '#059669';
+        btnTrouble.className = 'btn w-50 fw-bold rounded-pill py-2 tab-inactive';
+        btnTrouble.style.background = '';
+      } else {
+        btnTrouble.className = 'btn w-50 fw-bold rounded-pill py-2 shadow-sm text-white';
+        btnTrouble.style.background = '#DC2626';
+        btnGood.className = 'btn w-50 fw-bold rounded-pill py-2 tab-inactive';
+        btnGood.style.background = '';
+      }
+
+      document.getElementById('searchDetailKondisi').value = '';
+      document.getElementById('filterCategoryKondisi').value = '';
+      document.getElementById('filterLocationKondisi').value = '';
+      applyDetailKondisiFilters();
+    }
+
+    function populateDetailKondisiFilters() {
+      let categories = new Set(), locations = new Set();
+      window.detailKondisiData.forEach(item => {
+        categories.add(item.unit.kategori);
+        locations.add(item.lastRecord && item.lastRecord.lokasi ? item.lastRecord.lokasi : (item.unit.lokasi || '-'));
+      });
+      document.getElementById('filterCategoryKondisi').innerHTML = '<option value="">Semua Kategori</option>' + Array.from(categories).sort().map(c => `<option value="${c}">${c}</option>`).join('');
+      document.getElementById('filterLocationKondisi').innerHTML = '<option value="">Semua Lokasi</option>' + Array.from(locations).sort().map(l => `<option value="${l}">${l}</option>`).join('');
+    }
+
+    function applyDetailKondisiFilters() {
+      let search = document.getElementById('searchDetailKondisi').value.toLowerCase().trim();
+      let catFilter = document.getElementById('filterCategoryKondisi').value;
+      let locFilter = document.getElementById('filterLocationKondisi').value;
+
+      let filtered = window.detailKondisiData.filter(item => {
+        let lastLocation = item.lastRecord && item.lastRecord.lokasi ? item.lastRecord.lokasi : (item.unit.lokasi || '-');
+        return item.kondisi === window.currentKondisiTab &&
+          item.unit.codeUnit.toLowerCase().includes(search) &&
+          (catFilter === "" || item.unit.kategori === catFilter) &&
+          (locFilter === "" || lastLocation === locFilter);
+      });
+      renderDetailKondisiCards(filtered);
+    }
+
+    function renderDetailKondisiCards(dataList) {
+      let container = document.getElementById('detailKondisiListContainer');
+      if (!dataList || dataList.length === 0) {
+        container.innerHTML = '<div class="col-12"><div class="card p-4 text-center text-muted small">Unit tidak ditemukan.</div></div>';
+        return;
+      }
+
+      let html = '';
+      dataList.forEach(item => {
+        let lastDateText = item.lastRecord ? new Date(item.lastRecord.timestamp).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-';
+        let lastLocation = item.lastRecord && item.lastRecord.lokasi ? item.lastRecord.lokasi : (item.unit.lokasi || '-');
+        let shiftValue = item.lastRecord && (item.lastRecord.shift || item.lastRecord.Shift) ? (item.lastRecord.shift || item.lastRecord.Shift) : '-';
+        let pelaporValue = item.lastRecord && item.lastRecord.pelapor ? item.lastRecord.pelapor : 'Belum Ada';
+        let borderColor = item.kondisi === 'GOOD' ? '#059669' : '#DC2626';
+
+        html += `
+        <div class="col-md-6 col-12">
+          <div class="card p-3 h-100 d-flex flex-column" style="border-left: 5px solid ${borderColor} !important;">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="fw-bold mb-0 fs-5" style="color: var(--text-primary);"><i class="bi bi-tools me-2" style="color: ${borderColor};"></i>${item.unit.codeUnit}</h6>
+              <span class="badge rounded-pill text-white py-2 px-3" style="background: ${borderColor}; font-size:0.78rem;"><i class="bi bi-info-circle me-1"></i>${item.kondisi}</span>
+            </div>
+            <hr class="divider-soft my-2">
+            <div class="row g-2 small mb-2 flex-grow-1">
+              <div class="col-6"><span class="label-accent">Kategori:</span><br><span class="value-strong">${item.unit.kategori}</span></div>
+              <div class="col-6"><span class="label-accent">Tgl Terakhir:</span><br><span class="value-strong">${lastDateText}</span></div>
+              <div class="col-6"><span class="label-accent">Lokasi:</span><br><span class="value-strong">${lastLocation}</span></div>
+              <div class="col-6"><span class="label-accent">Shift:</span><br><span class="badge badge-soft-blue mt-1">${shiftValue}</span></div>
+              <div class="col-12 mt-2 pt-2 border-top divider-soft text-end text-truncate">
+                <span class="label-accent">Pelapor: </span>
+                <span class="value-strong" title="${pelaporValue}">${pelaporValue}</span>
+              </div>
+            </div>
+            <div class="row g-2 mt-auto pt-3 border-top divider-soft">
+              <div class="col-6"><button class="btn btn-outline-theme w-100 btn-sm" onclick="openHistoryFromCard('${item.unit.codeUnit}', 'detailKondisiPage', 'navHome', false)"><i class="bi bi-clock-history me-1"></i>Detail P2H</button></div>
+              <div class="col-6"><button class="btn btn-theme w-100 btn-sm" onclick="openHistoryFromCard('${item.unit.codeUnit}', 'detailKondisiPage', 'navHome', true)"><i class="bi bi-printer-fill me-1"></i>Cetak</button></div>
+            </div>
+          </div>
+        </div>`;
+      });
+      container.innerHTML = html;
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
