@@ -1,64 +1,87 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="light">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>WELDCARE - P2H Fabrikasi</title>
+  <link rel="icon" type="image/jpeg" href="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg">
+  <link rel="shortcut icon" type="image/jpeg" href="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg">
+  <link rel="apple-touch-icon" href="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg">
 
-  <!-- Bootstrap & Icons -->
+  <!-- Bootstrap 5 & Bootstrap Icons (Ikon Bawaan WELDCARE Tetap Utuh) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
-  <!-- Google Fonts: Plus Jakarta Sans -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans (Seragam SAKU FABRIKASI) -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- SweetAlert2 -->
+  <!-- SweetAlert2, Chart.js + DataLabels, & PDF.js (Penampil PDF Zoom 2 Jari) -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-  <!-- Chart.js & DataLabels Plugin -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
   <style>
     /* =====================================================================
-       TEMA: SOFT 3D ICE-BLUE NEUMORPHISM (HIGH CONTRAST - SYNC SAKU)
+       TEMA GLOBAL: 3D ICE-BLUE GLASS (SERAGAM SAKU FABRIKASI • LIGHT & DARK)
        ===================================================================== */
-    :root,
-    [data-theme="light"] {
-      --bg-page: linear-gradient(160deg, #F5F9FF 0%, #EBF2FF 48%, #E1ECFF 100%);
-      --bg-solid: #EDF3FF;
-      --surface-card: rgba(255, 255, 255, 0.86);
+    :root, [data-theme="light"] {
+      --bg-page: linear-gradient(155deg, #F6F9FF 0%, #ECF3FF 48%, #E1ECFE 100%);
+      --surface-card: linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(242, 247, 255, 0.94));
       --surface-card-solid: #FFFFFF;
-      --surface-subtle: #F1F6FF;
-      --surface-input: rgba(255, 255, 255, 0.92);
-      --border-card: rgba(255, 255, 255, 0.98);
-      --border-subtle: #D5E2F8;
-      --shadow-card: 0 14px 34px rgba(37, 99, 235, 0.10), 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-soft: 0 8px 20px rgba(37, 99, 235, 0.08);
-      --shadow-input: inset 0 2px 5px rgba(148, 163, 184, 0.16), 0 4px 12px rgba(37, 99, 235, 0.06);
+      --surface-soft-3d: linear-gradient(180deg, #FFFFFF 0%, #EEF4FF 100%);
+      --surface-subtle: rgba(232, 241, 255, 0.84);
+      --surface-input: linear-gradient(145deg, #FFFFFF, #EDF4FF);
 
-      --text-primary: #0B1437;
-      --text-secondary: #475569;
-      --text-muted: #5C6B82;
+      --border-glass: rgba(255, 255, 255, 0.98);
+      --border-white-3d: #C2D6F7;
+      --border-subtle: rgba(164, 192, 238, 0.65);
 
+      --slab-ice-lip: #92B1E4;
+      --slab-ice-glow: rgba(34, 72, 156, 0.22);
+      --slab-ice-glow-soft: rgba(34, 72, 156, 0.14);
+
+      --shadow-3d-card:
+        0 6px 0 #AFC6EC,
+        0 18px 34px rgba(34, 72, 156, 0.16),
+        inset 0 2px 3px #FFFFFF;
+      --shadow-3d-soft:
+        0 5px 0 var(--slab-ice-lip),
+        0 12px 22px var(--slab-ice-glow-soft),
+        inset 0 2px 3px #FFFFFF,
+        inset 0 -2px 4px rgba(120, 154, 218, 0.22);
+      --shadow-3d-input:
+        0 4px 12px rgba(40, 78, 158, 0.12),
+        inset 0 2px 4px rgba(255, 255, 255, 0.96),
+        inset 0 -2px 5px rgba(132, 166, 226, 0.20);
+
+      --text-primary: #0D122B;
+      --text-secondary: #3E4C6B;
+      --text-muted: #6C7D9D;
+
+      --accent-sky: #2DA3FF;
       --accent-primary: #2563EB;
+      --accent-royal: #1E5BFF;
       --accent-primary-dark: #1D4ED8;
-      --accent-soft-bg: #DBEAFE;
-      --accent-soft-text: #1E40AF;
-      --accent-soft-border: #BFDBFE;
+      --accent-soft-bg: rgba(37, 99, 235, 0.12);
+      --accent-soft-text: #1D4ED8;
+      --accent-soft-border: rgba(96, 165, 250, 0.42);
 
-      --btn-gradient: linear-gradient(135deg, #2B86FF 0%, #1D4ED8 58%, #4338CA 100%);
-      --btn-gradient-hover: linear-gradient(135deg, #1E75F0 0%, #1E40AF 58%, #3730A3 100%);
-      --btn-shadow: 0 10px 24px rgba(37, 99, 235, 0.34);
+      --btn-3d-grad: linear-gradient(95deg, #2FA4FF 0%, #1F6BFF 52%, #4C3DF7 100%);
+      --btn-3d-grad-hover: linear-gradient(95deg, #2193F0 0%, #1959E0 52%, #3E2FE6 100%);
+      --btn-3d-lip: #163BA6;
+      --btn-3d-shadow:
+        0 5px 0 var(--btn-3d-lip),
+        0 14px 26px rgba(37, 99, 235, 0.36),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
 
-      --nav-bg: rgba(255, 255, 255, 0.94);
-      --nav-border: rgba(213, 226, 248, 0.9);
-      --nav-inactive: #64748B;
+      --nav-bg: rgba(246, 250, 255, 0.92);
+      --nav-border: rgba(192, 212, 246, 0.95);
+      --nav-inactive: #596B8C;
 
       --table-head-bg: #E6F0FF;
       --table-head-text: #1E3A8A;
       --table-hover: #EFF6FF;
-      --table-border: #E2ECFC;
+      --table-border: rgba(164, 192, 238, 0.48);
 
       --badge-wait-bg: #FEF3C7;
       --badge-wait-text: #92400E;
@@ -68,54 +91,74 @@
       --trouble-border: #DC2626;
       --trouble-text: #991B1B;
 
-      --swal-bg: #FFFFFF;
-      --swal-text: #0B1437;
-      --swal-list-bg: #F8FAFF;
+      --swal-bg: #F8FBFF;
+      --swal-text: #0A1334;
+      --swal-list-bg: #EEF4FF;
 
       --chart-text: #1E293B;
       --chart-grid: rgba(37, 99, 235, 0.10);
       --chart-line: #2563EB;
       --chart-doughnut-border: #FFFFFF;
 
-      --orb-opacity: 0.95;
+      --orb-opacity: 0.72;
     }
 
-    /* MODE GELAP */
     [data-theme="dark"] {
-      --bg-page: linear-gradient(160deg, #090F1E 0%, #0F172A 50%, #14203C 100%);
-      --bg-solid: #0F172A;
-      --surface-card: rgba(30, 41, 59, 0.88);
-      --surface-card-solid: #1E293B;
-      --surface-subtle: rgba(15, 23, 42, 0.72);
-      --surface-input: rgba(15, 23, 42, 0.82);
-      --border-card: rgba(148, 163, 184, 0.18);
-      --border-subtle: rgba(148, 163, 184, 0.24);
-      --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.42);
-      --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.30);
-      --shadow-input: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+      --bg-page: linear-gradient(155deg, #070C1A 0%, #0D162C 50%, #122042 100%);
+      --surface-card: linear-gradient(145deg, rgba(26, 39, 68, 0.94), rgba(16, 25, 45, 0.94));
+      --surface-card-solid: #16223C;
+      --surface-soft-3d: linear-gradient(180deg, #243760 0%, #162444 100%);
+      --surface-subtle: rgba(13, 21, 40, 0.85);
+      --surface-input: linear-gradient(145deg, rgba(16, 26, 48, 0.94), rgba(22, 34, 60, 0.90));
 
-      --text-primary: #F8FAFC;
-      --text-secondary: #CBD5E1;
-      --text-muted: #94A3B8;
+      --border-glass: rgba(148, 179, 235, 0.22);
+      --border-white-3d: rgba(130, 170, 240, 0.32);
+      --border-subtle: rgba(125, 162, 230, 0.24);
 
+      --slab-ice-lip: #0A1224;
+      --slab-ice-glow: rgba(0, 0, 0, 0.56);
+      --slab-ice-glow-soft: rgba(0, 0, 0, 0.42);
+
+      --shadow-3d-card:
+        0 6px 0 #091020,
+        0 18px 34px rgba(0, 0, 0, 0.52),
+        inset 0 1.5px 2px rgba(147, 197, 253, 0.20);
+      --shadow-3d-soft:
+        0 5px 0 var(--slab-ice-lip),
+        0 12px 22px var(--slab-ice-glow-soft),
+        inset 0 1.5px 2px rgba(147, 197, 253, 0.22);
+      --shadow-3d-input:
+        inset 0 2px 6px rgba(0, 0, 0, 0.48),
+        0 4px 12px rgba(0, 0, 0, 0.26);
+
+      --text-primary: #F8FAFF;
+      --text-secondary: #C5D4F0;
+      --text-muted: #8FA4CA;
+
+      --accent-sky: #38BDF8;
       --accent-primary: #60A5FA;
+      --accent-royal: #3B82F6;
       --accent-primary-dark: #93C5FD;
       --accent-soft-bg: rgba(59, 130, 246, 0.22);
       --accent-soft-text: #BFDBFE;
-      --accent-soft-border: rgba(96, 165, 250, 0.38);
+      --accent-soft-border: rgba(96, 165, 250, 0.40);
 
-      --btn-gradient: linear-gradient(135deg, #3B82F6 0%, #2563EB 58%, #4F46E5 100%);
-      --btn-gradient-hover: linear-gradient(135deg, #2563EB 0%, #1D4ED8 58%, #4338CA 100%);
-      --btn-shadow: 0 10px 24px rgba(37, 99, 235, 0.42);
+      --btn-3d-grad: linear-gradient(95deg, #2DA3FF 0%, #2563EB 52%, #4F46E5 100%);
+      --btn-3d-grad-hover: linear-gradient(95deg, #38BDF8 0%, #3B82F6 52%, #6366F1 100%);
+      --btn-3d-lip: #112A75;
+      --btn-3d-shadow:
+        0 5px 0 var(--btn-3d-lip),
+        0 14px 26px rgba(37, 99, 235, 0.44),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.30);
 
-      --nav-bg: rgba(15, 23, 42, 0.94);
-      --nav-border: rgba(148, 163, 184, 0.16);
-      --nav-inactive: #94A3B8;
+      --nav-bg: rgba(13, 22, 44, 0.94);
+      --nav-border: rgba(125, 162, 230, 0.18);
+      --nav-inactive: #9BB0D4;
 
-      --table-head-bg: rgba(37, 99, 235, 0.22);
+      --table-head-bg: rgba(37, 99, 235, 0.24);
       --table-head-text: #BFDBFE;
       --table-hover: rgba(59, 130, 246, 0.14);
-      --table-border: rgba(148, 163, 184, 0.14);
+      --table-border: rgba(125, 162, 230, 0.18);
 
       --badge-wait-bg: rgba(245, 158, 11, 0.22);
       --badge-wait-text: #FDE68A;
@@ -125,14 +168,14 @@
       --trouble-border: #EF4444;
       --trouble-text: #FCA5A5;
 
-      --swal-bg: #1E293B;
-      --swal-text: #F8FAFC;
-      --swal-list-bg: #0F172A;
+      --swal-bg: #15213B;
+      --swal-text: #F8FAFF;
+      --swal-list-bg: #0D162C;
 
       --chart-text: #E2E8F0;
       --chart-grid: rgba(148, 163, 184, 0.16);
       --chart-line: #60A5FA;
-      --chart-doughnut-border: #1E293B;
+      --chart-doughnut-border: #16223C;
 
       --orb-opacity: 0.22;
     }
@@ -140,477 +183,467 @@
     * { box-sizing: border-box; }
 
     html, body {
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, sans-serif;
       background: var(--bg-page);
       background-attachment: fixed;
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, sans-serif;
-      min-height: 100vh;
       color: var(--text-primary);
-      padding-bottom: 95px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
+    h1, h2, h3, h4, h5, h6, .font-display {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    }
 
-    /* DEKORASI BOLA 3D BACKGROUND */
+    /* DEKORASI BOLA KACA 3D */
     .bg-orb {
       position: fixed;
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
       opacity: var(--orb-opacity);
-      transition: opacity 0.3s ease;
+      transition: opacity 0.35s ease;
     }
     .bg-orb-1 {
-      width: 260px; height: 260px;
-      top: -90px; left: -90px;
-      background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #DBEAFE 52%, #60A5FA 100%);
-      box-shadow: 0 20px 50px rgba(59, 130, 246, 0.28), inset -8px -8px 20px rgba(37, 99, 235, 0.25);
+      width: 300px; height: 300px; top: -110px; left: -110px;
+      background: radial-gradient(circle at 38% 38%, #FFFFFF 0%, #E7F0FF 56%, #79A8FF 88%, #3B7BFF 100%);
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 54px rgba(59, 123, 255, 0.24), inset -14px -14px 32px rgba(59, 123, 255, 0.26);
     }
     .bg-orb-2 {
-      width: 145px; height: 145px;
-      top: 22%; right: -55px;
-      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #E0ECFF 58%, #93C5FD 100%);
-      box-shadow: 0 18px 40px rgba(59, 130, 246, 0.22), inset -6px -6px 16px rgba(59, 130, 246, 0.18);
+      width: 170px; height: 170px; top: 18%; right: -65px;
+      background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #DCE9FF 55%, #9BBCFF 100%);
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 20px 44px rgba(79, 124, 232, 0.20);
     }
     .bg-orb-3 {
-      width: 220px; height: 220px;
-      bottom: -85px; right: -70px;
-      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #E6F0FF 65%, #BFDBFE 100%);
-      box-shadow: 0 12px 35px rgba(37, 99, 235, 0.18);
+      width: 250px; height: 250px; bottom: -100px; right: -80px;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF 0%, #E6F0FF 62%, #B2CEFF 100%);
+      border: 3px solid rgba(255, 255, 255, 0.82);
+      box-shadow: 0 18px 42px rgba(59, 130, 246, 0.18);
     }
 
-    .app-content-layer {
-      position: relative;
-      z-index: 2;
-    }
+    .app-content-layer { position: relative; z-index: 2; }
 
-    /* TOMBOL TOGGLE THEME 3D POJOK KANAN ATAS */
-    .theme-toggle-fab {
+    .logo-squircle-sm {
+      width: 42px; height: 42px; min-width: 42px; border-radius: 13px;
+      overflow: hidden; box-shadow: 0 6px 14px rgba(34, 72, 156, 0.20);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-squircle-sm img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.16); display: block; }
+
+    /* =====================================================================
+       LAYOUT PORTAL ADAPTIF: SIDEBAR PC (>= 992px) <-> BOTTOM NAV HP
+       ===================================================================== */
+    .portal-shell { display: none; min-height: 100vh; }
+
+    .desktop-sidebar {
+      display: none;
       position: fixed;
-      top: 12px;
-      right: 14px;
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border-card);
-      background: var(--surface-card);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      box-shadow: var(--shadow-soft);
-      cursor: pointer;
-      z-index: 1050;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .theme-toggle-fab:hover {
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: var(--shadow-card);
-    }
-
-    /* TOMBOL KEMBALI KE PORTAL SAKU FABRIKASI */
-    .back-portal-btn {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      height: 40px;
-      padding: 0 12px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border-subtle);
-      background: var(--surface-card-solid);
-      color: var(--accent-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      box-shadow: var(--shadow-soft);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .back-portal-btn:hover {
-      background: var(--accent-primary);
-      color: #FFFFFF;
-      border-color: var(--accent-primary);
-      transform: translateY(-50%) scale(1.03);
-    }
-
-    .page-section {
-      animation: smoothFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-      will-change: opacity, transform;
-    }
-
-    @keyframes smoothFadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* TOP HEADER */
-    .top-header {
+      top: 0; left: 0; bottom: 0;
+      width: 262px;
       background: var(--nav-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--nav-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1.5px solid var(--nav-border);
+      padding: 22px 16px;
+      z-index: 1040;
+      flex-direction: column;
+      box-shadow: 8px 0 30px rgba(74, 118, 206, 0.10);
+    }
+    .sidebar-nav-btn {
+      display: flex; align-items: center; gap: 12px; width: 100%;
+      padding: 11px 14px; border-radius: 18px;
+      border: 1.5px solid transparent; background: transparent; color: var(--nav-inactive);
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.94rem;
+      text-align: left; transition: all 0.22s ease; cursor: pointer; margin-bottom: 8px;
+    }
+    .sidebar-nav-btn i { font-size: 1.25rem; width: 26px; text-align: center; }
+    .sidebar-nav-btn:hover {
+      background: var(--surface-soft-3d); border-color: var(--border-white-3d);
+      color: var(--accent-primary); box-shadow: var(--shadow-3d-soft);
+    }
+    .sidebar-nav-btn.active {
+      background: var(--btn-3d-grad); color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.28); box-shadow: var(--btn-3d-shadow);
+    }
+
+    .portal-main { width: 100%; padding-bottom: 98px; }
+
+    /* TOPBAR RAPI SERAGAM SAKU (TOMBOL SAKU + JUDUL + TEMA) */
+    .top-header {
+      position: sticky; top: 0; z-index: 1030;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1.5px solid var(--nav-border);
       border-bottom-left-radius: 26px;
       border-bottom-right-radius: 26px;
-      padding: 16px 56px;
-      box-shadow: var(--shadow-soft);
-      z-index: 1020;
-      position: sticky;
-      top: 0;
-    }
-    .brand-title {
-      font-weight: 800;
-      letter-spacing: 1.8px;
-      color: var(--text-primary);
-      background: linear-gradient(135deg, var(--text-primary) 20%, var(--accent-primary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      padding: 12px 16px;
+      box-shadow: 0 8px 24px rgba(74, 118, 206, 0.10);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
 
-    /* CARD NEUMORPHISM FROSTED GLASS */
+    .back-portal-btn {
+      height: 40px; padding: 0 13px; border-radius: 14px;
+      border: 1.5px solid var(--border-white-3d);
+      background: var(--surface-soft-3d);
+      color: var(--accent-primary);
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 800;
+      box-shadow: 0 4px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow-soft);
+      cursor: pointer; transition: all 0.18s ease; flex-shrink: 0;
+    }
+    .back-portal-btn:hover { border-color: var(--accent-sky); transform: translateY(-2px); color: var(--accent-primary); }
+    .back-portal-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--slab-ice-lip); }
+
+    .topbar-icon-btn {
+      width: 40px; height: 40px; border-radius: 14px;
+      border: 1.5px solid var(--border-white-3d);
+      background: var(--surface-soft-3d); color: var(--text-primary);
+      box-shadow: 0 4px 0 var(--slab-ice-lip), 0 8px 14px var(--slab-ice-glow-soft);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.12rem; cursor: pointer; transition: all 0.18s ease; flex-shrink: 0;
+    }
+    .topbar-icon-btn:hover { border-color: var(--accent-sky); transform: translateY(-2px); }
+    .topbar-icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--slab-ice-lip); }
+
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800; letter-spacing: 1.4px; font-size: 1.2rem;
+      color: var(--text-primary);
+      background: linear-gradient(135deg, var(--text-primary) 20%, var(--accent-primary) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    /* BOTTOM NAVIGATION BAR HP (5 MENU, IKON BOOTSTRAP BAWAAN TETAP UTUH) */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1.5px solid var(--nav-border);
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 10px 6px 16px 6px;
+      box-shadow: 0 -10px 28px rgba(74, 118, 206, 0.14);
+      border-top-left-radius: 28px; border-top-right-radius: 28px;
+      z-index: 1040;
+    }
+    .bottom-nav .nav-item {
+      text-decoration: none; color: var(--nav-inactive);
+      display: flex; flex-direction: column; align-items: center;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.7rem; font-weight: 700; transition: all 0.22s ease; flex: 1;
+    }
+    .bottom-nav .nav-item i {
+      font-size: 1.42rem; margin-bottom: 2px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bottom-nav .nav-item.active { color: var(--accent-royal); }
+    .bottom-nav .nav-item.active i {
+      transform: translateY(-4px) scale(1.12);
+      color: var(--accent-royal);
+      filter: drop-shadow(0 4px 8px rgba(37, 99, 235, 0.35));
+    }
+    .bottom-nav .nav-item:hover { color: var(--accent-primary-dark); }
+
+    @media (min-width: 992px) {
+      .desktop-sidebar { display: flex; }
+      .bottom-nav { display: none !important; }
+      .portal-main { margin-left: 262px; width: calc(100% - 262px); padding-bottom: 40px; }
+      .top-header { border-radius: 0 0 26px 26px; padding: 14px 28px; }
+      .mobile-back-saku { display: none !important; }
+    }
+
+    .page-section { animation: smoothFadeIn 0.32s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+    @keyframes smoothFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* =====================================================================
+       CARD 3D ICE-BLUE, INPUTS & TOMBOL 3D (SERAGAM SAKU FABRIKASI)
+       ===================================================================== */
     .card {
-      border: 1.5px solid var(--border-card);
-      border-radius: 24px;
-      box-shadow: var(--shadow-card);
+      border: 1.5px solid var(--border-white-3d);
+      border-radius: 26px;
+      box-shadow: var(--shadow-3d-card);
       background: var(--surface-card) !important;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       margin-bottom: 18px;
       color: var(--text-primary);
     }
     .sub-card {
       background: var(--surface-subtle) !important;
-      border: 1px solid var(--border-subtle) !important;
-      border-radius: 18px !important;
-      box-shadow: none !important;
+      border: 1.5px solid var(--border-white-3d) !important;
+      border-radius: 20px !important;
+      box-shadow: inset 0 2px 6px rgba(84, 118, 188, 0.12) !important;
     }
 
-    /* INPUT & SELECT HIGH CONTRAST */
-    .form-label {
-      color: var(--text-secondary);
-      font-weight: 700;
-    }
+    .form-label { color: var(--text-secondary); font-weight: 700; font-size: 0.8rem; }
     .form-control, .form-select {
-      border-radius: 16px;
-      background-color: var(--surface-input) !important;
-      border: 1.5px solid var(--border-subtle) !important;
+      border-radius: 18px;
+      background: var(--surface-input) !important;
+      border: 1.5px solid var(--border-white-3d) !important;
       color: var(--text-primary) !important;
-      padding: 13px 16px;
+      padding: 12px 15px;
       font-weight: 500;
-      box-shadow: var(--shadow-input);
-      transition: all 0.25s ease;
+      box-shadow: var(--shadow-3d-input);
+      transition: all 0.22s ease;
     }
-    .form-control::placeholder {
-      color: var(--text-muted) !important;
-      opacity: 0.9;
-    }
+    .form-control::placeholder { color: var(--text-muted) !important; }
     .form-control:focus, .form-select:focus {
-      border-color: var(--accent-primary) !important;
-      box-shadow: 0 0 0 0.22rem rgba(37, 99, 235, 0.18) !important;
-      background-color: var(--surface-card-solid) !important;
+      border-color: var(--accent-sky) !important;
+      box-shadow: 0 0 0 0.24rem rgba(45, 163, 255, 0.20), var(--shadow-3d-soft) !important;
+      background: var(--surface-card-solid) !important;
       color: var(--text-primary) !important;
     }
-    .form-select option {
-      background-color: var(--surface-card-solid);
-      color: var(--text-primary);
-    }
+    .form-select option { background-color: var(--surface-card-solid); color: var(--text-primary); }
 
-    /* INPUT DENGAN IKON KIRI */
-    .input-icon-group {
-      position: relative;
-    }
+    .input-icon-group { position: relative; }
     .input-icon-left {
-      position: absolute;
-      top: 50%;
-      left: 16px;
-      transform: translateY(-50%);
-      color: var(--text-secondary);
-      font-size: 1.15rem;
-      pointer-events: none;
-      z-index: 3;
+      position: absolute; top: 50%; left: 16px; transform: translateY(-50%);
+      color: var(--text-secondary); font-size: 1.1rem; pointer-events: none; z-index: 3;
     }
-    .input-with-left-icon {
-      padding-left: 46px !important;
-      border-radius: 18px !important;
-    }
+    .input-with-left-icon { padding-left: 44px !important; }
 
-    /* PRIMARY BUTTON GLOSSY BLUE */
     .btn-theme {
-      background: var(--btn-gradient);
-      border: none;
+      background: var(--btn-3d-grad);
+      border: 1px solid rgba(255, 255, 255, 0.30);
       border-radius: 999px;
-      padding: 12px 22px;
-      font-weight: 700;
+      padding: 11px 20px;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; letter-spacing: 0.2px;
       color: #FFFFFF !important;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-      box-shadow: var(--btn-shadow);
-      position: relative;
+      box-shadow: var(--btn-3d-shadow);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
     .btn-theme:hover, .btn-theme:focus {
-      background: var(--btn-gradient-hover);
+      background: var(--btn-3d-grad-hover);
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.42);
+      box-shadow: 0 8px 0 var(--btn-3d-lip), 0 20px 32px rgba(37, 99, 235, 0.44), inset 0 2px 3px rgba(255, 255, 255, 0.5);
       color: #FFFFFF !important;
+    }
+    .btn-theme:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--btn-3d-lip), 0 6px 12px rgba(37, 99, 235, 0.30);
     }
 
-    /* SECONDARY BUTTON */
     .btn-outline-theme {
-      background: var(--surface-card-solid);
-      border: 1.5px solid var(--accent-primary);
+      background: var(--surface-soft-3d);
+      border: 1.5px solid var(--border-white-3d);
       color: var(--accent-primary) !important;
-      border-radius: 999px;
-      padding: 8px 18px;
+      border-radius: 16px;
+      padding: 8px 16px;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
-      transition: all 0.2s ease;
+      box-shadow: 0 4px 0 var(--slab-ice-lip), 0 8px 16px var(--slab-ice-glow-soft);
+      transition: all 0.18s ease;
     }
     .btn-outline-theme:hover {
-      background: var(--accent-primary);
-      color: #FFFFFF !important;
+      border-color: var(--accent-sky);
+      transform: translateY(-2px);
+      color: var(--accent-primary) !important;
     }
+    .btn-outline-theme:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--slab-ice-lip); }
 
     /* SECTION TROUBLE & KONDISI */
     .trouble-section {
-      display: none;
-      background: var(--trouble-bg);
-      border-radius: 16px;
-      padding: 14px;
-      margin-top: 10px;
-      border-left: 4px solid var(--trouble-border);
-      animation: smoothFadeIn 0.25s ease-out;
+      display: none; background: var(--trouble-bg); border-radius: 16px; padding: 14px; margin-top: 10px;
+      border-left: 4px solid var(--trouble-border); animation: smoothFadeIn 0.25s ease-out;
     }
-
     .btn-kondisi { border-radius: 14px; font-weight: 700; transition: all 0.2s ease; padding: 10px; font-size: 0.92rem; }
     .btn-good-outline { border: 2px solid #059669; color: #059669; background: transparent; }
     .btn-good-outline:hover { background: rgba(5, 150, 105, 0.1); color: #059669; }
-    .btn-good-active { background: #059669; color: #FFFFFF !important; border: 2px solid #059669; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3); }
+    .btn-good-active { background: #059669; color: #FFFFFF !important; border: 2px solid #059669; box-shadow: 0 4px 0 #047857, 0 8px 16px rgba(5, 150, 105, 0.32); }
     .btn-trouble-outline { border: 2px solid #DC2626; color: #DC2626; background: transparent; }
     .btn-trouble-outline:hover { background: rgba(220, 38, 38, 0.1); color: #DC2626; }
-    .btn-trouble-active { background: #DC2626; color: #FFFFFF !important; border: 2px solid #DC2626; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3); }
+    .btn-trouble-active { background: #DC2626; color: #FFFFFF !important; border: 2px solid #DC2626; box-shadow: 0 4px 0 #991B1B, 0 8px 16px rgba(220, 38, 38, 0.32); }
 
-    /* DASHBOARD CARD 3D KATEGORI */
+    /* DASHBOARD CARD 3D KATEGORI (IKON 3D BAWAAN WELDCARE TETAP UTUH) */
     .dashboard-card {
-      border-radius: 24px;
-      border: 1.5px solid var(--border-card) !important;
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      border-radius: 26px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+      transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 20px 12px !important;
     }
     .dashboard-card:hover { transform: translateY(-5px) scale(1.02); }
+    .dashboard-card:active { transform: translateY(3px); }
 
     .icon-3d-wrapper {
-      width: 72px;
-      height: 72px;
-      margin-bottom: 12px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.85);
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
+      width: 72px; height: 72px; margin-bottom: 12px; border-radius: 20px;
+      background: rgba(255, 255, 255, 0.90);
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.10), 0 10px 20px rgba(15, 23, 42, 0.12);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
     }
     .icon-3d-wrapper img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
+      max-width: 100%; max-height: 100%; object-fit: contain;
       filter: drop-shadow(0px 6px 8px rgba(15, 23, 42, 0.18));
       transition: transform 0.3s ease;
     }
     .dashboard-card:hover .icon-3d-wrapper img { transform: scale(1.12) rotate(5deg); }
 
-    .monitoring-bar-hover { transition: transform 0.22s ease, box-shadow 0.22s ease; }
-    .monitoring-bar-hover:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(37, 99, 235, 0.16) !important; }
+    .monitoring-bar-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .monitoring-bar-hover:hover { transform: translateY(-3px); }
+    .monitoring-bar-hover:active { transform: translateY(3px); }
     .monitoring-bar-hover:hover .monitoring-icon-img { transform: scale(1.1) rotate(8deg); }
     .monitoring-icon-img { transition: transform 0.3s ease; }
 
-    /* BOTTOM NAVIGATION BAR */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: var(--nav-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--nav-border);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 12px 6px 20px 6px;
-      box-shadow: 0 -8px 26px rgba(37, 99, 235, 0.10);
-      border-top-left-radius: 30px;
-      border-top-right-radius: 30px;
-      z-index: 1030;
-    }
-    .bottom-nav .nav-item {
-      text-decoration: none;
-      color: var(--nav-inactive);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      transition: all 0.25s ease;
-      width: 66px;
-    }
-    .bottom-nav .nav-item i {
-      font-size: 1.48rem;
-      margin-bottom: 3px;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .bottom-nav .nav-item.active {
-      color: var(--accent-primary);
-    }
-    .bottom-nav .nav-item.active i {
-      transform: translateY(-4px) scale(1.12);
-      color: var(--accent-primary);
-      filter: drop-shadow(0 4px 8px rgba(37, 99, 235, 0.35));
-    }
-    .bottom-nav .nav-item:hover {
-      color: var(--accent-primary-dark);
-    }
-
-    /* KONTRAS TABEL */
-    .table {
-      color: var(--text-primary) !important;
-      border-color: var(--table-border) !important;
-      margin-bottom: 0;
-      background: transparent !important;
-    }
-    .table th, .table td {
-      background-color: transparent !important;
-      color: var(--text-primary) !important;
-      vertical-align: middle;
-      border-bottom: 1px solid var(--table-border) !important;
-      padding: 12px 10px;
-    }
-    .table-hover tbody tr:hover th,
-    .table-hover tbody tr:hover td {
-      background-color: var(--table-hover) !important;
-      color: var(--text-primary) !important;
-    }
-    .table thead th {
-      background-color: var(--table-head-bg) !important;
-      color: var(--table-head-text) !important;
-      border-bottom: 2px solid var(--accent-soft-border) !important;
-      font-weight: 800;
-      text-transform: uppercase;
-      font-size: 0.76rem;
-      letter-spacing: 0.5px;
-    }
-
-    /* SEMANTIC BADGES & TEXT HELPERS */
-    .section-heading {
-      color: var(--text-primary);
-      font-weight: 800;
-    }
-    .section-subtitle {
-      color: var(--text-secondary);
-    }
-    .label-accent {
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-    .value-strong {
-      color: var(--text-primary);
-      font-weight: 700;
-    }
-    .badge-soft-blue {
-      background: var(--accent-soft-bg);
-      color: var(--accent-soft-text);
-      border: 1px solid var(--accent-soft-border);
-      font-weight: 700;
-    }
-    .badge-waiting {
-      background: var(--badge-wait-bg);
-      color: var(--badge-wait-text);
-      border: 1px solid var(--badge-wait-border);
-      font-weight: 700;
-    }
-    .badge-good {
-      background: #059669;
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-    .badge-trouble {
-      background: #DC2626;
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-    .divider-soft {
-      border-color: var(--border-subtle) !important;
-      opacity: 1;
-    }
-    .text-muted {
-      color: var(--text-muted) !important;
-    }
-
-    /* SWEETALERT HIGH CONTRAST */
-    .swal2-popup {
-      background: var(--swal-bg) !important;
-      color: var(--swal-text) !important;
-      border-radius: 26px !important;
-      border: 1.5px solid var(--border-subtle) !important;
-      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22) !important;
-    }
-    .swal2-title, .swal2-html-container {
-      color: var(--swal-text) !important;
-    }
-    .swal-custom-list {
-      background: var(--swal-list-bg);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      border-radius: 16px;
-    }
-    .swal2-select {
-      background-color: var(--surface-card-solid) !important;
-      color: var(--text-primary) !important;
-      border: 1.5px solid var(--border-subtle) !important;
-      border-radius: 14px !important;
-      padding: 10px 12px !important;
-      font-weight: 600 !important;
-    }
-    .swal2-select option {
-      background-color: var(--surface-card-solid) !important;
-      color: var(--text-primary) !important;
-    }
-    .swal2-confirm, .swal2-cancel {
-      border-radius: 999px !important;
-      font-weight: 700 !important;
-      padding: 10px 22px !important;
-    }
-
-    /* BANNER NOTIFIKASI DASHBOARD */
+    /* BANNER NOTIFIKASI DASHBOARD 3D */
     .banner-danger {
-      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
-      border: none !important;
+      background: linear-gradient(135deg, #FF3B5C 0%, #DC2626 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
       color: #FFFFFF !important;
-      box-shadow: 0 12px 24px rgba(220, 38, 38, 0.28) !important;
+      box-shadow: 0 7px 0 #991B1B, 0 16px 26px rgba(220, 38, 38, 0.34), inset 0 2px 3px rgba(255, 255, 255, 0.32) !important;
+      transition: transform 0.18s ease;
     }
+    .banner-danger:hover { transform: translateY(-2px); }
+    .banner-danger:active { transform: translateY(3px); }
+
     .banner-success {
       background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
-      border: none !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
       color: #FFFFFF !important;
-      box-shadow: 0 12px 24px rgba(5, 150, 105, 0.26) !important;
+      box-shadow: 0 7px 0 #047857, 0 16px 26px rgba(5, 150, 105, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.32) !important;
+      transition: transform 0.18s ease;
+    }
+    .banner-success:hover { transform: translateY(-2px); }
+    .banner-success:active { transform: translateY(3px); }
+
+    /* TABEL */
+    .table { color: var(--text-primary) !important; border-color: var(--table-border) !important; margin-bottom: 0; background: transparent !important; }
+    .table th, .table td { background-color: transparent !important; color: var(--text-primary) !important; vertical-align: middle; border-bottom: 1px solid var(--table-border) !important; padding: 11px 10px; }
+    .table-hover tbody tr:hover th, .table-hover tbody tr:hover td { background-color: var(--table-hover) !important; color: var(--text-primary) !important; }
+    .table thead th {
+      background-color: var(--table-head-bg) !important; color: var(--table-head-text) !important;
+      border-bottom: 2px solid var(--accent-soft-border) !important; font-weight: 800;
+      text-transform: uppercase; font-size: 0.74rem; letter-spacing: 0.5px;
     }
 
-    /* TAB KONDISI ALAT */
-    .tab-inactive {
-      background: var(--surface-subtle) !important;
-      color: var(--text-primary) !important;
-      border: 1.5px solid var(--border-subtle) !important;
+    /* SEMANTIC BADGES & HELPERS */
+    .section-heading { color: var(--text-primary); font-weight: 800; }
+    .section-subtitle { color: var(--text-secondary); }
+    .label-accent { color: var(--text-secondary); font-weight: 600; }
+    .value-strong { color: var(--text-primary); font-weight: 700; }
+    .badge-soft-blue { background: var(--accent-soft-bg); color: var(--accent-soft-text); border: 1px solid var(--accent-soft-border); font-weight: 700; }
+    .badge-waiting { background: var(--badge-wait-bg); color: var(--badge-wait-text); border: 1px solid var(--badge-wait-border); font-weight: 700; }
+    .badge-good { background: #059669; color: #FFFFFF; font-weight: 700; }
+    .badge-trouble { background: #DC2626; color: #FFFFFF; font-weight: 700; }
+    .divider-soft { border-color: var(--border-subtle) !important; opacity: 1; }
+    .text-muted { color: var(--text-muted) !important; }
+    .text-accent { color: var(--accent-primary) !important; }
+    .tab-inactive { background: var(--surface-subtle) !important; color: var(--text-primary) !important; border: 1.5px solid var(--border-white-3d) !important; }
+
+    /* =====================================================================
+       IN-APP PDF VIEWER FULLSCREEN (ZOOM 2 JARI + GESER PENUH + LAYAR LUAR)
+       ===================================================================== */
+    .inapp-viewer-overlay {
+      position: fixed; inset: 0; z-index: 100000; display: none; flex-direction: column;
+      background: var(--bg-page); color: var(--text-primary);
     }
+    .inapp-viewer-overlay.open { display: flex; }
+
+    .inapp-viewer-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px;
+      background: var(--nav-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1.5px solid var(--nav-border); box-shadow: 0 6px 18px rgba(34, 72, 156, 0.12);
+      flex-shrink: 0; z-index: 5;
+    }
+    .viewer-back-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 13px;
+      border: 1.5px solid var(--border-white-3d); background: var(--btn-3d-grad); color: #FFFFFF;
+      font-family: 'Outfit', sans-serif; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 3px 0 var(--btn-3d-lip), 0 6px 14px rgba(37, 99, 235, 0.30); flex-shrink: 0;
+    }
+    .viewer-back-btn:active { transform: translateY(2px); }
+
+    .viewer-title-box { min-width: 0; flex: 1; text-align: left; padding: 0 4px; }
+    .viewer-title-txt { font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 0.9rem; line-height: 1.15; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .viewer-sub-txt { font-size: 0.68rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .viewer-tool-btn {
+      height: 34px; min-width: 34px; padding: 0 9px; border-radius: 11px;
+      border: 1.5px solid var(--border-white-3d); background: var(--surface-soft-3d); color: var(--text-primary);
+      font-family: 'Outfit', sans-serif; font-size: 0.76rem; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+      box-shadow: 0 3px 0 var(--slab-ice-lip);
+    }
+    .viewer-tool-btn:active { transform: translateY(2px); }
+
+    .inapp-viewer-subbar {
+      display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px;
+      background: var(--surface-subtle); border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.74rem; font-weight: 700; color: var(--text-secondary); flex-shrink: 0;
+    }
+    .inapp-viewer-subbar.show { display: flex; }
+
+    .inapp-viewer-body { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #DDE7F8; }
+    [data-theme="dark"] .inapp-viewer-body { background: #091020; }
+
+    .viewer-loading {
+      position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 10px; padding: 24px; text-align: center; background: var(--bg-page);
+    }
+
+    .pdf-stage-wrap { position: absolute; inset: 0; display: none; flex-direction: column; background: #DDE7F8; }
+    [data-theme="dark"] .pdf-stage-wrap { background: #0A1224; }
+    .pdf-stage-wrap.active { display: flex; }
+
+    .pdf-stage {
+      position: relative; flex: 1; min-height: 0; overflow: auto;
+      -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y;
+      padding: 14px 12px 32px 12px;
+    }
+    .pdf-stage.is-zoomed { cursor: grab; }
+    .pdf-stage.is-dragging { cursor: grabbing; user-select: none; }
+
+    /* Fix Geser Penuh Sampai Ujung Kiri & Kanan Saat Di-Zoom */
+    .pdf-zoom-layer {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      width: max-content; min-width: 100%; margin: 0 auto;
+    }
+    .pdf-page-card {
+      background: #FFFFFF; border-radius: 10px; box-shadow: 0 10px 26px rgba(15, 28, 66, 0.20);
+      overflow: hidden; position: relative; flex-shrink: 0;
+    }
+    .pdf-page-card canvas { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+    .pdf-page-num {
+      position: absolute; bottom: 8px; right: 10px; background: rgba(10, 19, 52, 0.72); color: #FFFFFF;
+      font-family: 'Outfit', sans-serif; font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; pointer-events: none;
+    }
+
+    .pdf-hint-bar {
+      padding: 8px 12px; background: var(--surface-card-solid); border-top: 1.5px solid var(--border-white-3d);
+      font-size: 0.72rem; line-height: 1.32; color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+      box-shadow: 0 -4px 14px rgba(24, 58, 148, 0.08);
+    }
+
+    .iframe-stage { position: absolute; inset: 0; display: none; flex-direction: column; background: #FFFFFF; }
+    .iframe-stage.active { display: flex; }
+    .iframe-stage iframe { width: 100%; flex: 1; border: none; background: #FFFFFF; }
+
+    /* SWEETALERT2 PRESISI & KONTRAS TINGGI */
+    .swal2-container.swal2-center { display: flex !important; align-items: center !important; justify-content: center !important; padding: 16px !important; }
+    @media (min-width: 992px) { body.portal-active .swal2-container.swal2-center { padding-left: 278px !important; } }
+    .swal2-popup {
+      background: var(--swal-bg) !important; color: var(--swal-text) !important;
+      border-radius: 28px !important; border: 1.5px solid var(--border-white-3d) !important;
+      box-shadow: var(--shadow-3d-card) !important;
+    }
+    .swal2-title, .swal2-html-container { color: var(--swal-text) !important; font-family: 'Plus Jakarta Sans', sans-serif !important; }
+    .swal2-title { font-family: 'Outfit', sans-serif !important; font-weight: 800 !important; }
+    .swal-custom-list { background: var(--swal-list-bg); border: 1px solid var(--border-subtle); color: var(--text-primary); border-radius: 16px; }
+    .swal2-select {
+      background-color: var(--surface-card-solid) !important; color: var(--text-primary) !important;
+      border: 1.5px solid var(--border-white-3d) !important; border-radius: 16px !important;
+      padding: 10px 12px !important; font-weight: 600 !important;
+    }
+    .swal2-select option { background-color: var(--surface-card-solid) !important; color: var(--text-primary) !important; }
+    .swal2-confirm, .swal2-cancel { border-radius: 999px !important; font-weight: 700 !important; padding: 10px 22px !important; }
   </style>
 </head>
 
@@ -620,336 +653,447 @@
   <div class="bg-orb bg-orb-2"></div>
   <div class="bg-orb bg-orb-3"></div>
 
-  <!-- TOMBOL GANTI TEMA (LIGHT / DARK) -->
-  <button type="button" class="theme-toggle-fab" id="themeToggleBtn" onclick="toggleAppTheme()" title="Ganti Tema Terang / Gelap">
-    <i class="bi bi-moon-fill" id="themeToggleIcon"></i>
-  </button>
-
-  <div class="app-content-layer">
-
-    <!-- HEADER TOP -->
-    <div class="top-header text-center" id="topHeader" style="display:none;">
-      <button type="button" class="back-portal-btn" onclick="kembaliKeSaku()" title="Kembali ke SAKU FABRIKASI">
-        <i class="bi bi-arrow-left"></i>
-        <span>SAKU</span>
+  <!-- MODAL PENAMPIL PDF IN-APP FULLSCREEN (ZOOM 2 JARI + GESER PENUH + LAYAR LUAR) -->
+  <div id="inAppPdfOverlay" class="inapp-viewer-overlay" role="dialog" aria-modal="true">
+    <div class="inapp-viewer-bar">
+      <button type="button" class="viewer-back-btn" onclick="closeInAppPdfViewer()">
+        <i class="bi bi-arrow-left"></i><span>Kembali</span>
       </button>
-      <h4 class="brand-title m-0 d-flex align-items-center justify-content-center gap-2" style="font-size: 1.38rem;">
-        <i class="bi bi-shield-check" style="-webkit-text-fill-color: var(--accent-primary);"></i>
-        WELDCARE
-      </h4>
+      <div class="viewer-title-box">
+        <div class="viewer-title-txt" id="inAppPdfTitle">Laporan P2H</div>
+        <div class="viewer-sub-txt" id="inAppPdfSub">Menyiapkan dokumen PDF...</div>
+      </div>
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <button type="button" class="viewer-tool-btn" onclick="openCurrentPdfExternally()" title="Buka di Layar Luar / Unduh">
+          <i class="bi bi-box-arrow-up-right"></i><span class="d-none d-sm-inline">Layar Luar</span>
+        </button>
+      </div>
     </div>
 
-    <div class="container py-4">
+    <div class="inapp-viewer-subbar" id="pdfZoomSubbar">
+      <div id="pdfPageStatus">Halaman 1 / 1</div>
+      <div class="d-flex align-items-center gap-1">
+        <button type="button" class="viewer-tool-btn" style="height:28px;min-width:28px;" onclick="stepPdfZoom(-0.25)" title="Perkecil">&minus;</button>
+        <span id="pdfZoomLabel" style="min-width:44px;text-align:center;">100%</span>
+        <button type="button" class="viewer-tool-btn" style="height:28px;min-width:28px;" onclick="stepPdfZoom(0.25)" title="Perbesar">+</button>
+        <button type="button" class="viewer-tool-btn" style="height:28px;" onclick="resetPdfZoom()" title="Pas Layar">Fit</button>
+      </div>
+    </div>
 
-      <!-- HALAMAN BERANDA / DASHBOARD STATISTIK -->
-      <div id="dashboardPage" class="page-section" style="display:none;">
-        <h5 class="section-heading mb-3"><i class="bi bi-speedometer2 me-2" style="color: var(--accent-primary);"></i>Dashboard Statistik</h5>
+    <div class="inapp-viewer-body">
+      <div class="viewer-loading" id="inAppPdfLoading">
+        <div class="spinner-border text-primary" role="status"></div>
+        <div class="fw-bold small" id="inAppPdfLoadingText">Mengunduh dokumen PDF...</div>
+        <div class="text-muted" style="font-size:0.72rem;">Mendukung zoom 2 jari &amp; geser bebas</div>
+      </div>
 
-        <!-- BANNER NOTIFIKASI BELUM P2H -->
-        <div id="uninspectedBanner" class="card banner-danger mb-3 p-3 text-center page-section" style="display:none; cursor:pointer;" onclick="openUninspectedPage()">
-          <div class="d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center gap-3">
-              <div style="background: rgba(255,255,255,0.22); border-radius: 50%; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;">
-                <i class="bi bi-exclamation-triangle-fill text-white fs-4"></i>
-              </div>
-              <div class="text-start">
-                <h6 class="fw-bold text-white mb-0 fs-5"><span id="uninspectedCount">0</span> Unit Belum P2H</h6>
-                <small class="text-white" style="opacity: 0.92;">Lebih dari 1 hari. Klik untuk melihat rincian.</small>
-              </div>
-            </div>
-            <i class="bi bi-chevron-right text-white fs-4"></i>
-          </div>
+      <div class="pdf-stage-wrap" id="pdfStageWrap">
+        <div class="pdf-stage" id="pdfViewerStage">
+          <div class="pdf-zoom-layer" id="pdfZoomLayer"></div>
         </div>
-
-        <!-- BANNER NOTIFIKASI SUDAH P2H -->
-        <div id="inspectedBanner" class="card banner-success mb-4 p-3 text-center page-section" style="display:none; cursor:pointer;" onclick="openInspectedPage()">
-          <div class="d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center gap-3">
-              <div style="background: rgba(255,255,255,0.22); border-radius: 50%; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;">
-                <i class="bi bi-check-circle-fill text-white fs-4"></i>
-              </div>
-              <div class="text-start">
-                <h6 class="fw-bold text-white mb-0 fs-5"><span id="inspectedCount">0</span> Unit Sudah P2H</h6>
-                <small class="text-white" style="opacity: 0.92;">Telah dilaporkan hari ini. Klik untuk melihat.</small>
-              </div>
-            </div>
-            <i class="bi bi-chevron-right text-white fs-4"></i>
-          </div>
-        </div>
-
-        <div class="row g-4">
-          <!-- Chart Kondisi -->
-          <div class="col-md-6 col-12">
-            <div class="card p-3 h-100">
-              <h6 class="fw-bold text-center mb-1" style="color: var(--text-primary);">Persentase Kondisi Alat</h6>
-              <p class="text-center small mb-3" style="color: var(--accent-primary); font-size: 0.78rem; font-weight: 600;">(Klik pada diagram untuk melihat rincian)</p>
-              <div style="position: relative; height: 210px; width: 100%;">
-                <canvas id="kondisiChart"></canvas>
-              </div>
-            </div>
-          </div>
-
-          <!-- Chart Frekuensi -->
-          <div class="col-md-6 col-12">
-            <div class="card p-3 h-100">
-              <h6 class="fw-bold text-center mb-3" style="color: var(--text-primary);">Frekuensi P2H (7 Hari Terakhir)</h6>
-              <div style="position: relative; height: 210px; width: 100%;">
-                <canvas id="frekuensiChart"></canvas>
-              </div>
-            </div>
-          </div>
-
-          <!-- Chart Populasi -->
-          <div class="col-12">
-            <div class="card p-3">
-              <h6 class="fw-bold text-center mb-3" style="color: var(--text-primary);">Populasi Kategori Alat</h6>
-              <div style="position: relative; height: 265px; width: 100%;">
-                <canvas id="populasiChart"></canvas>
-              </div>
-            </div>
-          </div>
+        <div class="pdf-hint-bar">
+          <span><i class="bi bi-info-circle-fill text-accent me-1"></i><b>Catatan:</b> Untuk mencetak atau melihat detail PDF lebih tajam, buka di layar luar.</span>
+          <button type="button" class="btn btn-theme btn-sm py-1 px-3 flex-shrink-0" style="font-size:0.7rem;" onclick="openCurrentPdfExternally()">Buka di Layar Luar</button>
         </div>
       </div>
 
-      <!-- HALAMAN UNIT BELUM P2H -->
-      <div id="uninspectedPage" class="page-section" style="display:none;">
-        <button class="btn btn-outline-theme btn-sm mb-3" onclick="navTo('dashboardPage', 'navHome')"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
-        <h5 class="section-heading mb-1"><i class="bi bi-exclamation-octagon-fill text-danger me-2"></i>Unit Belum P2H</h5>
-        <p class="small section-subtitle mb-3">Daftar populasi alat yang belum dilaporkan P2H hari ini. Klik unit untuk mengisi P2H.</p>
+      <div class="iframe-stage" id="iframeStageWrap">
+        <iframe id="inAppPdfFrame" src="about:blank"></iframe>
+        <div class="pdf-hint-bar">
+          <span>Jika dokumen tidak tampil atau ingin langsung mengunduh file PDF, klik tombol kanan.</span>
+          <button type="button" class="btn btn-outline-theme btn-sm py-1 px-2 flex-shrink-0" style="font-size:0.7rem;" onclick="openCurrentPdfExternally()">Buka di Layar Luar</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        <div class="row g-2 mb-4">
-          <div class="col-12">
-            <div class="input-icon-group">
-              <i class="bi bi-search input-icon-left"></i>
-              <input type="text" class="form-control input-with-left-icon" id="searchUninspected" placeholder="Cari Code Unit..." onkeyup="applyUninspectedFilters()">
+  <!-- PORTAL WELDCARE (TERBUKA OTOMATIS VIA SSO SAKU FABRIKASI) -->
+  <div class="app-content-layer portal-shell" id="portalShell">
+
+    <!-- SIDEBAR KIRI KHUSUS PC / LAPTOP (>= 992px) -->
+    <aside class="desktop-sidebar" id="desktopSidebar">
+      <div class="d-flex align-items-center gap-3 mb-3 px-1">
+        <div class="logo-squircle-sm">
+          <img src="https://fabrication01.github.io/SakuFabrikasi/logo.jpeg" alt="SAKU">
+        </div>
+        <div>
+          <div class="font-display" style="font-weight:800;font-size:1.02rem;line-height:1.15;color:var(--text-primary);">WELDCARE</div>
+          <div style="font-size:0.68rem;font-weight:700;color:var(--accent-primary);letter-spacing:1.2px;">P2H FABRIKASI</div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-outline-theme w-100 btn-sm mb-3 d-flex align-items-center justify-content-center gap-2" onclick="kembaliKeSaku()">
+        <i class="bi bi-arrow-left"></i><span>Kembali ke SAKU</span>
+      </button>
+
+      <div class="flex-grow-1">
+        <button type="button" class="sidebar-nav-btn active" id="sideNavHome" data-nav="navHome" onclick="navTo('dashboardPage', 'navHome')">
+          <i class="bi bi-house-door-fill"></i><span>Home</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" id="sideNavP2h" data-nav="navP2h" onclick="navTo('p2hCategoryPage', 'navP2h')">
+          <i class="bi bi-ui-checks-grid"></i><span>Input P2H</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" id="sideNavApproval" data-nav="navApproval" onclick="navTo('approvalPage', 'navApproval')">
+          <i class="bi bi-check-square-fill"></i><span>Approval GL</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" id="sideNavMonitor" data-nav="navMonitor" onclick="navTo('monitoringPage', 'navMonitor')">
+          <i class="bi bi-bar-chart-fill"></i><span>Monitoring</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" id="sideNavHistory" data-nav="navHistory" onclick="navTo('historyPage', 'navHistory')">
+          <i class="bi bi-clock-history"></i><span>Riwayat Saya</span>
+        </button>
+      </div>
+
+      <div class="sub-card p-3 mt-auto">
+        <div class="fw-bold small text-truncate" id="sidebarUserName">Karyawan</div>
+        <div class="text-muted text-truncate" style="font-size:0.72rem;" id="sidebarUserRole">-</div>
+        <div class="d-flex gap-2 mt-2">
+          <button type="button" class="btn btn-outline-theme btn-sm flex-fill py-1" style="font-size:0.74rem;" onclick="kembaliKeSaku()">
+            <i class="bi bi-grid-1x2-fill me-1"></i>Portal
+          </button>
+          <button type="button" class="btn btn-outline-theme btn-sm py-1 px-2" onclick="confirmLogoutWeldcare()" title="Keluar Akun">
+            <i class="bi bi-box-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- AREA KONTEN UTAMA -->
+    <main class="portal-main">
+
+      <!-- HEADER TOP RAPI (TANPA FLOATING OVERLAP) -->
+      <header class="top-header" id="topHeader">
+        <div class="d-flex align-items-center gap-2 min-w-0">
+          <button type="button" class="back-portal-btn mobile-back-saku" onclick="kembaliKeSaku()" title="Kembali ke SAKU FABRIKASI">
+            <i class="bi bi-arrow-left"></i><span>SAKU</span>
+          </button>
+          <div class="d-flex align-items-center gap-2 min-w-0">
+            <i class="bi bi-shield-check fs-4 flex-shrink-0" style="color: var(--accent-primary);"></i>
+            <div class="min-w-0">
+              <h4 class="brand-title m-0 text-truncate">WELDCARE</h4>
+              <div class="text-muted text-truncate d-none d-sm-block" style="font-size:0.7rem;font-weight:600;" id="topbarSubUser">P2H Digital Section Fabrikasi</div>
             </div>
           </div>
-          <div class="col-6">
-            <select class="form-select" id="filterCategory" onchange="applyUninspectedFilters()">
-              <option value="">Semua Kategori</option>
-            </select>
-          </div>
-          <div class="col-6">
-            <select class="form-select" id="filterLocation" onchange="applyUninspectedFilters()">
-              <option value="">Semua Lokasi</option>
-            </select>
-          </div>
         </div>
-
-        <div class="row g-3" id="uninspectedListContainer"></div>
-      </div>
-
-      <!-- HALAMAN UNIT SUDAH P2H -->
-      <div id="inspectedPage" class="page-section" style="display:none;">
-        <button class="btn btn-outline-theme btn-sm mb-3" onclick="navTo('dashboardPage', 'navHome')"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
-        <h5 class="section-heading mb-1" style="color: #059669;"><i class="bi bi-check-circle-fill me-2"></i>Unit Sudah P2H</h5>
-        <p class="small section-subtitle mb-3">Daftar unit yang telah dilaporkan kondisinya pada hari ini.</p>
-
-        <div class="row g-2 mb-4">
-          <div class="col-12">
-            <div class="input-icon-group">
-              <i class="bi bi-search input-icon-left" style="color: #059669;"></i>
-              <input type="text" class="form-control input-with-left-icon" id="searchInspected" placeholder="Cari Code Unit..." onkeyup="applyInspectedFilters()">
-            </div>
-          </div>
-          <div class="col-6">
-            <select class="form-select" id="filterCategoryInspected" onchange="applyInspectedFilters()">
-              <option value="">Semua Kategori</option>
-            </select>
-          </div>
-          <div class="col-6">
-            <select class="form-select" id="filterLocationInspected" onchange="applyInspectedFilters()">
-              <option value="">Semua Lokasi</option>
-            </select>
-          </div>
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <button type="button" class="topbar-icon-btn" id="themeToggleBtn" onclick="toggleAppTheme()" title="Ganti Tema Terang / Gelap">
+            <i class="bi bi-moon-fill" id="themeToggleIcon"></i>
+          </button>
         </div>
+      </header>
 
-        <div class="row g-3" id="inspectedListContainer"></div>
-      </div>
+      <div class="container-fluid px-3 px-md-4 py-4" style="max-width: 1100px;">
 
-      <!-- HALAMAN DETAIL KONDISI ALAT -->
-      <div id="detailKondisiPage" class="page-section" style="display:none;">
-        <button class="btn btn-outline-theme btn-sm mb-3" onclick="navTo('dashboardPage', 'navHome')"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
-        <h5 class="section-heading mb-1" id="detailKondisiTitle"><i class="bi bi-pie-chart-fill me-2" style="color: var(--accent-primary);"></i>Detail Kondisi Alat</h5>
-        <p class="small section-subtitle mb-3">Daftar unit berdasarkan laporan kondisi terbaru.</p>
+        <!-- HALAMAN BERANDA / DASHBOARD STATISTIK -->
+        <div id="dashboardPage" class="page-section" style="display:none;">
+          <h5 class="section-heading mb-3"><i class="bi bi-speedometer2 me-2" style="color: var(--accent-primary);"></i>Dashboard Statistik</h5>
 
-        <div class="d-flex gap-2 mb-3">
-          <button class="btn w-50 fw-bold rounded-pill py-2" id="btnTabGood" onclick="switchDetailKondisiTab('GOOD')">GOOD</button>
-          <button class="btn w-50 fw-bold rounded-pill py-2" id="btnTabTrouble" onclick="switchDetailKondisiTab('TROUBLE')">TROUBLE</button>
-        </div>
-
-        <div class="row g-2 mb-4">
-          <div class="col-12">
-            <div class="input-icon-group">
-              <i class="bi bi-search input-icon-left"></i>
-              <input type="text" class="form-control input-with-left-icon" id="searchDetailKondisi" placeholder="Cari Code Unit..." onkeyup="applyDetailKondisiFilters()">
-            </div>
-          </div>
-          <div class="col-6">
-            <select class="form-select" id="filterCategoryKondisi" onchange="applyDetailKondisiFilters()">
-              <option value="">Semua Kategori</option>
-            </select>
-          </div>
-          <div class="col-6">
-            <select class="form-select" id="filterLocationKondisi" onchange="applyDetailKondisiFilters()">
-              <option value="">Semua Lokasi</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="row g-3" id="detailKondisiListContainer"></div>
-      </div>
-
-      <!-- HALAMAN P2H CATEGORY -->
-      <div id="p2hCategoryPage" class="page-section" style="display:none;">
-        <h5 class="section-heading mb-3"><i class="bi bi-grid-fill me-2" style="color: var(--accent-primary);"></i>Kategori Alat</h5>
-        <div class="row g-3" id="categoryCardList"></div>
-      </div>
-
-      <!-- HALAMAN APPROVAL GL -->
-      <div id="approvalPage" class="page-section" style="display:none;">
-        <div class="card p-4">
-          <div class="border-bottom divider-soft pb-3 mb-4 d-flex justify-content-between align-items-center">
-            <div>
-              <h5 class="section-heading m-0"><i class="bi bi-check2-square me-2" style="color: var(--accent-primary);"></i>Menunggu Approval</h5>
-              <p class="small section-subtitle m-0">Tinjau laporan P2H tim Anda.</p>
-            </div>
-            <span class="badge badge-soft-blue px-3 py-2 rounded-pill"><i class="bi bi-shield-lock-fill me-1"></i>GL / Admin</span>
-          </div>
-          <div id="approvalListContainer"></div>
-        </div>
-      </div>
-
-      <!-- HALAMAN FORMULIR P2H -->
-      <div id="formPage" class="page-section" style="display:none;">
-        <button class="btn btn-outline-theme btn-sm mb-3" onclick="navTo(window.currentFormSource || 'p2hCategoryPage', window.currentFormNav || 'navP2h')"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
-        <div class="card p-4">
-          <div class="mb-3 text-center">
-            <span class="badge badge-soft-blue px-3 py-2 fs-6 rounded-pill" id="waktuPelaporan"><i class="bi bi-clock me-1"></i> Memuat Waktu...</span>
-          </div>
-
-          <h4 class="section-heading mb-4 text-center" id="formTitle">Laporan P2H</h4>
-          <form id="p2hForm" onsubmit="previewSubmitP2H(event)">
-            <div class="row g-3 mb-4">
-              <div class="col-md-6">
-                <label class="form-label small">Pilih Code Unit</label>
-                <input type="text" class="form-control fw-bold" id="selectCodeUnit" required readonly placeholder="Klik untuk pilih unit" onclick="pickUnit()" style="cursor:pointer;">
+          <!-- BANNER NOTIFIKASI BELUM P2H -->
+          <div id="uninspectedBanner" class="card banner-danger mb-3 p-3 text-center page-section" style="display:none; cursor:pointer;" onclick="openUninspectedPage()">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-3">
+                <div style="background: rgba(255,255,255,0.22); border-radius: 50%; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; flex-shrink:0;">
+                  <i class="bi bi-exclamation-triangle-fill text-white fs-4"></i>
+                </div>
+                <div class="text-start">
+                  <h6 class="fw-bold text-white mb-0 fs-5"><span id="uninspectedCount">0</span> Unit Belum P2H</h6>
+                  <small class="text-white" style="opacity: 0.92;">Lebih dari 1 hari. Klik untuk melihat rincian.</small>
+                </div>
               </div>
-              <div class="col-md-6">
-                <label class="form-label small">Lokasi Unit</label>
-                <input type="text" class="form-control" id="inputLokasi" required placeholder="Bisa diedit jika alat pindah">
-              </div>
-              <div class="col-md-12">
-                <label class="form-label small">Shift Kerja</label>
-                <input type="text" class="form-control fw-bold" id="inputShift" required readonly placeholder="Klik untuk pilih shift" onclick="pickShift()" style="cursor:pointer;">
-              </div>
+              <i class="bi bi-chevron-right text-white fs-4"></i>
             </div>
+          </div>
 
-            <div class="row g-3 mb-4" id="hmFuelContainer" style="display: none;">
-              <div class="col-md-6">
-                <label class="form-label small">Hour Meter (HM)</label>
-                <input type="text" class="form-control" id="inputHm" placeholder="Masukkan angka HM">
+          <!-- BANNER NOTIFIKASI SUDAH P2H -->
+          <div id="inspectedBanner" class="card banner-success mb-4 p-3 text-center page-section" style="display:none; cursor:pointer;" onclick="openInspectedPage()">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-3">
+                <div style="background: rgba(255,255,255,0.22); border-radius: 50%; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; flex-shrink:0;">
+                  <i class="bi bi-check-circle-fill text-white fs-4"></i>
+                </div>
+                <div class="text-start">
+                  <h6 class="fw-bold text-white mb-0 fs-5"><span id="inspectedCount">0</span> Unit Sudah P2H</h6>
+                  <small class="text-white" style="opacity: 0.92;">Telah dilaporkan hari ini. Klik untuk melihat.</small>
+                </div>
               </div>
-              <div class="col-md-6">
-                <label class="form-label small">Check Fuel (%)</label>
-                <input type="text" class="form-control" id="inputCheckFuel" placeholder="Contoh: 80">
+              <i class="bi bi-chevron-right text-white fs-4"></i>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <!-- Chart Kondisi -->
+            <div class="col-md-6 col-12">
+              <div class="card p-3 h-100">
+                <h6 class="fw-bold text-center mb-1" style="color: var(--text-primary);">Persentase Kondisi Alat</h6>
+                <p class="text-center small mb-3" style="color: var(--accent-primary); font-size: 0.78rem; font-weight: 600;">(Klik pada diagram untuk melihat rincian)</p>
+                <div style="position: relative; height: 215px; width: 100%;">
+                  <canvas id="kondisiChart"></canvas>
+                </div>
               </div>
             </div>
 
-            <hr class="my-4 divider-soft">
-            <h6 class="section-heading mb-3"><i class="bi bi-card-checklist me-2" style="color: var(--accent-primary);"></i>Checklist Pemeriksaan</h6>
-            <div id="checklistContainer"></div>
-
-            <hr class="my-4 divider-soft">
-            <div class="mb-4">
-              <label class="form-label small text-danger fw-bold"><i class="bi bi-person-badge me-1"></i>Kirim Ke (Group Leader)</label>
-              <input type="text" class="form-control fw-bold" id="selectGroupLeader" required readonly placeholder="Klik untuk pilih Group Leader" onclick="pickGL()" style="cursor:pointer; border-color: #DC2626 !important;">
+            <!-- Chart Frekuensi -->
+            <div class="col-md-6 col-12">
+              <div class="card p-3 h-100">
+                <h6 class="fw-bold text-center mb-3" style="color: var(--text-primary);">Frekuensi P2H (7 Hari Terakhir)</h6>
+                <div style="position: relative; height: 215px; width: 100%;">
+                  <canvas id="frekuensiChart"></canvas>
+                </div>
+              </div>
             </div>
 
-            <button type="submit" class="btn btn-theme w-100 py-3 fs-6" id="btnSubmitForm"><i class="bi bi-send-fill me-2"></i>PREVIEW & KIRIM</button>
-          </form>
-        </div>
-      </div>
-
-      <!-- HALAMAN RIWAYAT P2H SAYA -->
-      <div id="historyPage" class="page-section" style="display:none;">
-        <div class="card p-4">
-          <div class="border-bottom divider-soft pb-3 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div>
-              <h5 class="section-heading m-0" id="myHistoryTitle"><i class="bi bi-clock-history me-2" style="color: var(--accent-primary);"></i>Riwayat P2H Saya</h5>
-              <p class="small section-subtitle m-0 mt-1" id="myHistorySubtitle">-</p>
+            <!-- Chart Populasi -->
+            <div class="col-12">
+              <div class="card p-3">
+                <h6 class="fw-bold text-center mb-3" style="color: var(--text-primary);">Populasi Kategori Alat</h6>
+                <div style="position: relative; height: 270px; width: 100%;">
+                  <canvas id="populasiChart"></canvas>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="table-responsive" style="max-height: 66vh;">
-            <table class="table table-hover align-middle small">
-              <thead></thead>
-              <tbody id="myHistoryBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- HALAMAN MONITORING P2H FABRIKASI -->
-      <div id="monitoringPage" class="page-section" style="display:none;">
-        <h5 class="section-heading mb-3"><i class="bi bi-clipboard-data me-2" style="color: var(--accent-primary);"></i>Monitoring P2H Fabrikasi</h5>
-
-        <!-- STEP 1: PILIH KATEGORI / PENCARIAN GLOBAL -->
-        <div id="monitorCategoryView">
-          <div class="input-icon-group mb-3">
-            <i class="bi bi-search input-icon-left"></i>
-            <input type="text" class="form-control input-with-left-icon" id="searchGlobalUnit" placeholder="Cari Nomor Alat Langsung (Cth: WL 0010)..." onkeyup="filterGlobalUnit()">
-          </div>
-
-          <div class="row g-3" id="monitorCategoryList"></div>
-          <div class="row g-2 mt-2" id="globalUnitSearchResult" style="display:none;"></div>
         </div>
 
-        <!-- STEP 2: PILIH UNIT DARI KATEGORI -->
-        <div id="monitorUnitView" style="display:none;">
-          <button class="btn btn-outline-theme btn-sm mb-3" onclick="showMonitorCategoryView()"><i class="bi bi-arrow-left me-1"></i> Kembali Kategori</button>
-          <h6 class="section-heading mb-3" id="monitorUnitTitle"><i class="bi bi-tools me-1"></i> Daftar Unit</h6>
+        <!-- HALAMAN UNIT BELUM P2H -->
+        <div id="uninspectedPage" class="page-section" style="display:none;">
+          <button class="btn btn-outline-theme btn-sm mb-3" onclick="navTo('dashboardPage', 'navHome')"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
+          <h5 class="section-heading mb-1"><i class="bi bi-exclamation-octagon-fill text-danger me-2"></i>Unit Belum P2H</h5>
+          <p class="small section-subtitle mb-3">Daftar populasi alat yang belum dilaporkan P2H hari ini. Klik unit untuk mengisi P2H.</p>
 
-          <div class="input-icon-group mb-3">
-            <i class="bi bi-search input-icon-left"></i>
-            <input type="text" class="form-control input-with-left-icon" id="searchUnit" placeholder="Cari Nomor Unit (Misal: WL 0010)..." onkeyup="filterMonitorUnit()">
+          <div class="row g-2 mb-4">
+            <div class="col-12">
+              <div class="input-icon-group">
+                <i class="bi bi-search input-icon-left"></i>
+                <input type="text" class="form-control input-with-left-icon" id="searchUninspected" placeholder="Cari Code Unit..." onkeyup="applyUninspectedFilters()">
+              </div>
+            </div>
+            <div class="col-6">
+              <select class="form-select" id="filterCategory" onchange="applyUninspectedFilters()">
+                <option value="">Semua Kategori</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <select class="form-select" id="filterLocation" onchange="applyUninspectedFilters()">
+                <option value="">Semua Lokasi</option>
+              </select>
+            </div>
           </div>
 
-          <div class="row g-3" id="monitorUnitList"></div>
+          <div class="row g-3" id="uninspectedListContainer"></div>
         </div>
 
-        <!-- STEP 3: RIWAYAT TABEL SPESIFIK UNIT -->
-        <div id="monitorHistoryView" style="display:none;">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <button class="btn btn-outline-theme btn-sm" id="btnBackHistory" onclick="goBackFromHistory()"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
-            <button class="btn btn-theme btn-sm px-3" onclick="showCetakPDFPopup()"><i class="bi bi-printer-fill me-1"></i> Cetak PDF</button>
+        <!-- HALAMAN UNIT SUDAH P2H -->
+        <div id="inspectedPage" class="page-section" style="display:none;">
+          <button class="btn btn-outline-theme btn-sm mb-3" onclick="navTo('dashboardPage', 'navHome')"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
+          <h5 class="section-heading mb-1" style="color: #059669;"><i class="bi bi-check-circle-fill me-2"></i>Unit Sudah P2H</h5>
+          <p class="small section-subtitle mb-3">Daftar unit yang telah dilaporkan kondisinya pada hari ini.</p>
+
+          <div class="row g-2 mb-4">
+            <div class="col-12">
+              <div class="input-icon-group">
+                <i class="bi bi-search input-icon-left" style="color: #059669;"></i>
+                <input type="text" class="form-control input-with-left-icon" id="searchInspected" placeholder="Cari Code Unit..." onkeyup="applyInspectedFilters()">
+              </div>
+            </div>
+            <div class="col-6">
+              <select class="form-select" id="filterCategoryInspected" onchange="applyInspectedFilters()">
+                <option value="">Semua Kategori</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <select class="form-select" id="filterLocationInspected" onchange="applyInspectedFilters()">
+                <option value="">Semua Lokasi</option>
+              </select>
+            </div>
           </div>
-          <h6 class="section-heading mb-3" id="monitorHistoryTitle"><i class="bi bi-clock-history me-1"></i> Riwayat Unit</h6>
-          <div class="card p-3">
-            <div class="table-responsive" style="max-height: 62vh;">
-              <table class="table table-hover align-middle small m-0">
-                <thead>
-                  <tr>
-                    <th>Waktu</th>
-                    <th>Pelapor</th>
-                    <th>Unit</th>
-                    <th>Lokasi</th>
-                    <th>Status</th>
-                    <th>Kondisi</th>
-                    <th>Nama GL</th>
-                    <th>Aksi</th>
-                  </tr>
-                </thead>
-                <tbody id="monitoringTableBody"></tbody>
+
+          <div class="row g-3" id="inspectedListContainer"></div>
+        </div>
+
+        <!-- HALAMAN DETAIL KONDISI ALAT -->
+        <div id="detailKondisiPage" class="page-section" style="display:none;">
+          <button class="btn btn-outline-theme btn-sm mb-3" onclick="navTo('dashboardPage', 'navHome')"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
+          <h5 class="section-heading mb-1" id="detailKondisiTitle"><i class="bi bi-pie-chart-fill me-2" style="color: var(--accent-primary);"></i>Detail Kondisi Alat</h5>
+          <p class="small section-subtitle mb-3">Daftar unit berdasarkan laporan kondisi terbaru.</p>
+
+          <div class="d-flex gap-2 mb-3">
+            <button class="btn w-50 fw-bold rounded-pill py-2" id="btnTabGood" onclick="switchDetailKondisiTab('GOOD')">GOOD</button>
+            <button class="btn w-50 fw-bold rounded-pill py-2" id="btnTabTrouble" onclick="switchDetailKondisiTab('TROUBLE')">TROUBLE</button>
+          </div>
+
+          <div class="row g-2 mb-4">
+            <div class="col-12">
+              <div class="input-icon-group">
+                <i class="bi bi-search input-icon-left"></i>
+                <input type="text" class="form-control input-with-left-icon" id="searchDetailKondisi" placeholder="Cari Code Unit..." onkeyup="applyDetailKondisiFilters()">
+              </div>
+            </div>
+            <div class="col-6">
+              <select class="form-select" id="filterCategoryKondisi" onchange="applyDetailKondisiFilters()">
+                <option value="">Semua Kategori</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <select class="form-select" id="filterLocationKondisi" onchange="applyDetailKondisiFilters()">
+                <option value="">Semua Lokasi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row g-3" id="detailKondisiListContainer"></div>
+        </div>
+
+        <!-- HALAMAN P2H CATEGORY -->
+        <div id="p2hCategoryPage" class="page-section" style="display:none;">
+          <h5 class="section-heading mb-3"><i class="bi bi-grid-fill me-2" style="color: var(--accent-primary);"></i>Kategori Alat</h5>
+          <div class="row g-3" id="categoryCardList"></div>
+        </div>
+
+        <!-- HALAMAN APPROVAL GL -->
+        <div id="approvalPage" class="page-section" style="display:none;">
+          <div class="card p-4">
+            <div class="border-bottom divider-soft pb-3 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <h5 class="section-heading m-0"><i class="bi bi-check2-square me-2" style="color: var(--accent-primary);"></i>Menunggu Approval</h5>
+                <p class="small section-subtitle m-0">Tinjau laporan P2H tim Anda.</p>
+              </div>
+              <span class="badge badge-soft-blue px-3 py-2 rounded-pill"><i class="bi bi-shield-lock-fill me-1"></i>GL / Admin</span>
+            </div>
+            <div id="approvalListContainer"></div>
+          </div>
+        </div>
+
+        <!-- HALAMAN FORMULIR P2H -->
+        <div id="formPage" class="page-section" style="display:none;">
+          <button class="btn btn-outline-theme btn-sm mb-3" onclick="navTo(window.currentFormSource || 'p2hCategoryPage', window.currentFormNav || 'navP2h')"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
+          <div class="card p-3 p-md-4">
+            <div class="mb-3 text-center">
+              <span class="badge badge-soft-blue px-3 py-2 fs-6 rounded-pill" id="waktuPelaporan"><i class="bi bi-clock me-1"></i> Memuat Waktu...</span>
+            </div>
+
+            <h4 class="section-heading mb-4 text-center" id="formTitle">Laporan P2H</h4>
+            <form id="p2hForm" onsubmit="previewSubmitP2H(event)">
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label class="form-label small">Pilih Code Unit</label>
+                  <input type="text" class="form-control fw-bold" id="selectCodeUnit" required readonly placeholder="Klik untuk pilih unit" onclick="pickUnit()" style="cursor:pointer;">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small">Lokasi Unit</label>
+                  <input type="text" class="form-control" id="inputLokasi" required placeholder="Bisa diedit jika alat pindah">
+                </div>
+                <div class="col-md-12">
+                  <label class="form-label small">Shift Kerja</label>
+                  <input type="text" class="form-control fw-bold" id="inputShift" required readonly placeholder="Klik untuk pilih shift" onclick="pickShift()" style="cursor:pointer;">
+                </div>
+              </div>
+
+              <div class="row g-3 mb-4" id="hmFuelContainer" style="display: none;">
+                <div class="col-md-6">
+                  <label class="form-label small">Hour Meter (HM)</label>
+                  <input type="text" class="form-control" id="inputHm" placeholder="Masukkan angka HM">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small">Check Fuel (%)</label>
+                  <input type="text" class="form-control" id="inputCheckFuel" placeholder="Contoh: 80">
+                </div>
+              </div>
+
+              <hr class="my-4 divider-soft">
+              <h6 class="section-heading mb-3"><i class="bi bi-card-checklist me-2" style="color: var(--accent-primary);"></i>Checklist Pemeriksaan</h6>
+              <div id="checklistContainer"></div>
+
+              <hr class="my-4 divider-soft">
+              <div class="mb-4">
+                <label class="form-label small text-danger fw-bold"><i class="bi bi-person-badge me-1"></i>Kirim Ke (Group Leader)</label>
+                <input type="text" class="form-control fw-bold" id="selectGroupLeader" required readonly placeholder="Klik untuk pilih Group Leader" onclick="pickGL()" style="cursor:pointer; border-color: #DC2626 !important;">
+              </div>
+
+              <button type="submit" class="btn btn-theme w-100 py-3 fs-6" id="btnSubmitForm"><i class="bi bi-send-fill me-2"></i>PREVIEW &amp; KIRIM</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- HALAMAN RIWAYAT P2H SAYA -->
+        <div id="historyPage" class="page-section" style="display:none;">
+          <div class="card p-3 p-md-4">
+            <div class="border-bottom divider-soft pb-3 mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <h5 class="section-heading m-0" id="myHistoryTitle"><i class="bi bi-clock-history me-2" style="color: var(--accent-primary);"></i>Riwayat P2H Saya</h5>
+                <p class="small section-subtitle m-0 mt-1" id="myHistorySubtitle">-</p>
+              </div>
+            </div>
+            <div class="table-responsive" style="max-height: 66vh;">
+              <table class="table table-hover align-middle small">
+                <thead></thead>
+                <tbody id="myHistoryBody"></tbody>
               </table>
             </div>
           </div>
         </div>
+
+        <!-- HALAMAN MONITORING P2H FABRIKASI -->
+        <div id="monitoringPage" class="page-section" style="display:none;">
+          <h5 class="section-heading mb-3"><i class="bi bi-clipboard-data me-2" style="color: var(--accent-primary);"></i>Monitoring P2H Fabrikasi</h5>
+
+          <!-- STEP 1: PILIH KATEGORI / PENCARIAN GLOBAL -->
+          <div id="monitorCategoryView">
+            <div class="input-icon-group mb-3">
+              <i class="bi bi-search input-icon-left"></i>
+              <input type="text" class="form-control input-with-left-icon" id="searchGlobalUnit" placeholder="Cari Nomor Alat Langsung (Cth: WL 0010)..." onkeyup="filterGlobalUnit()">
+            </div>
+
+            <div class="row g-3" id="monitorCategoryList"></div>
+            <div class="row g-2 mt-2" id="globalUnitSearchResult" style="display:none;"></div>
+          </div>
+
+          <!-- STEP 2: PILIH UNIT DARI KATEGORI -->
+          <div id="monitorUnitView" style="display:none;">
+            <button class="btn btn-outline-theme btn-sm mb-3" onclick="showMonitorCategoryView()"><i class="bi bi-arrow-left me-1"></i> Kembali Kategori</button>
+            <h6 class="section-heading mb-3" id="monitorUnitTitle"><i class="bi bi-tools me-1"></i> Daftar Unit</h6>
+
+            <div class="input-icon-group mb-3">
+              <i class="bi bi-search input-icon-left"></i>
+              <input type="text" class="form-control input-with-left-icon" id="searchUnit" placeholder="Cari Nomor Unit (Misal: WL 0010)..." onkeyup="filterMonitorUnit()">
+            </div>
+
+            <div class="row g-3" id="monitorUnitList"></div>
+          </div>
+
+          <!-- STEP 3: RIWAYAT TABEL SPESIFIK UNIT -->
+          <div id="monitorHistoryView" style="display:none;">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+              <button class="btn btn-outline-theme btn-sm" id="btnBackHistory" onclick="goBackFromHistory()"><i class="bi bi-arrow-left me-1"></i> Kembali</button>
+              <button class="btn btn-theme btn-sm px-3" onclick="showCetakPDFPopup()"><i class="bi bi-printer-fill me-1"></i> Cetak PDF</button>
+            </div>
+            <h6 class="section-heading mb-3" id="monitorHistoryTitle"><i class="bi bi-clock-history me-1"></i> Riwayat Unit</h6>
+            <div class="card p-3">
+              <div class="table-responsive" style="max-height: 62vh;">
+                <table class="table table-hover align-middle small m-0">
+                  <thead>
+                    <tr>
+                      <th>Waktu</th>
+                      <th>Pelapor</th>
+                      <th>Unit</th>
+                      <th>Lokasi</th>
+                      <th>Status</th>
+                      <th>Kondisi</th>
+                      <th>Nama GL</th>
+                      <th>Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="monitoringTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
+    </main>
 
-    </div><!-- End Container -->
-
-    <!-- BOTTOM NAVIGATION BAR -->
-    <div class="bottom-nav" id="bottomNav" style="display: none;">
+    <!-- BOTTOM NAVIGATION BAR HP (5 MENU, IKON BOOTSTRAP BAWAAN) -->
+    <div class="bottom-nav" id="bottomNav">
       <a href="#" class="nav-item active" id="navHome" onclick="navTo('dashboardPage', this.id); return false;">
         <i class="bi bi-house-door-fill"></i>
         <span>Home</span>
@@ -972,19 +1116,27 @@
       </a>
     </div>
 
-  </div><!-- End app-content-layer -->
-
-  <!-- JAVASCRIPT LOGIC -->
+  </div><!-- End portalShell -->
+<!-- ==================== BATAS BAGIAN 1 ==================== -->
   <script>
     // =========================================================================
     // KONFIGURASI PORTAL SSO & API BACKEND WELDCARE
     // =========================================================================
     const SAKU_PORTAL_URL = "https://fabrication01.github.io/SakuFabrikasi/";
     const API_URL = "https://script.google.com/macros/s/AKfycbzMU33rhOG-M0n5DJ2zvqI8YNh_d6-gIBFNS4fNYTZwHo2hNTdlrqaNUsvMF4IFcM3k/exec";
+    const STORAGE_NAV_KEY = "weldcare_nav_state_v1";
+
+    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+    if (window.Chart && window.ChartDataLabels) {
+      Chart.register(ChartDataLabels);
+    }
 
     async function callApi(action, args = []) {
       const response = await fetch(API_URL, {
         method: "POST",
+        redirect: "follow",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ action: action, args: args })
       });
@@ -1000,8 +1152,14 @@
       return json.data;
     }
 
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
     // =========================================================================
-    // PENGELOLA SESI SSO (1 PINTU LOGIN SAKU FABRIKASI)
+    // PENGELOLA SESI SSO (1 PINTU LOGIN SAKU FABRIKASI + SINKRON ROLE)
     // =========================================================================
     function getSsoSession() {
       const rawStr =
@@ -1022,7 +1180,7 @@
           nama: String(raw.nama || raw.NAMA || '').trim(),
           jabatan: String(raw.jabatan || raw.JABATAN || '-').trim(),
           perusahaan: String(raw.perusahaan || raw.company || raw.COMPANY || '-').trim(),
-          role: String(raw.role || raw.rules || raw.RULES || 'USER').trim()
+          role: String(raw.role || raw.rules || raw.RULES || 'USER').trim().toUpperCase()
         };
       } catch (e) {
         return null;
@@ -1066,8 +1224,77 @@
       window.location.href = SAKU_PORTAL_URL;
     }
 
+    function confirmLogoutWeldcare() {
+      Swal.fire({
+        icon: 'question',
+        title: 'Konfirmasi Logout',
+        text: 'Sesi login Anda di seluruh aplikasi SAKU FABRIKASI akan diakhiri.',
+        showCancelButton: true,
+        confirmButtonColor: '#2563EB',
+        cancelButtonColor: '#64748B',
+        confirmButtonText: 'Ya, Keluar',
+        cancelButtonText: 'Batal'
+      }).then(res => {
+        if (res.isConfirmed) {
+          ['saku_user', 'weldcare_user', 'weldcare_active_page', 'weldcare_active_nav', STORAGE_NAV_KEY, 'saku_nav_state_v1'].forEach(k => {
+            try { localStorage.removeItem(k); } catch (e) {}
+            try { sessionStorage.removeItem(k); } catch (e) {}
+          });
+          window.location.href = SAKU_PORTAL_URL;
+        }
+      });
+    }
+
+    function syncUserHeaderLabels() {
+      if (!currentUser) return;
+      const sideName = document.getElementById('sidebarUserName');
+      const sideRole = document.getElementById('sidebarUserRole');
+      const topSub = document.getElementById('topbarSubUser');
+      if (sideName) sideName.innerText = currentUser.nama || 'Karyawan';
+      if (sideRole) sideRole.innerText = `${currentUser.nik} • ${currentUser.jabatan}`;
+      if (topSub) topSub.innerText = `${currentUser.nama} (${currentUser.nik})`;
+    }
+
+    async function syncSsoRoleFromWeldcareDb() {
+      if (!currentUser || !currentUser.nik) return;
+      try {
+        const res = await callApi('ssoSyncUser', [currentUser.nik]);
+        if (res && res.status === 'success') {
+          currentUser.nama = res.nama || currentUser.nama;
+          currentUser.jabatan = res.jabatan || currentUser.jabatan;
+          currentUser.perusahaan = res.perusahaan || currentUser.perusahaan;
+          if (res.role) currentUser.role = String(res.role).toUpperCase();
+          syncUserHeaderLabels();
+        }
+      } catch (e) {
+        console.warn('Sinkron role SSO dilewati:', e.message);
+      }
+    }
+
     // =========================================================================
-    // PENGELOLA TEMA TERANG / GELAP (SINKRON DENGAN SAKU FABRIKASI)
+    // PERSISTENSI HALAMAN SAAT REFRESH
+    // =========================================================================
+    function saveWeldcareNav(pageId, navId) {
+      try {
+        sessionStorage.setItem(STORAGE_NAV_KEY, JSON.stringify({ pageId, navId }));
+        localStorage.setItem('weldcare_active_page', pageId);
+        localStorage.setItem('weldcare_active_nav', navId);
+      } catch (e) {}
+    }
+
+    function readWeldcareNav() {
+      try {
+        const raw = sessionStorage.getItem(STORAGE_NAV_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        pageId: localStorage.getItem('weldcare_active_page') || 'dashboardPage',
+        navId: localStorage.getItem('weldcare_active_nav') || 'navHome'
+      };
+    }
+
+    // =========================================================================
+    // PENGELOLA TEMA TERANG / GELAP (SINKRON KE SEMUA APLIKASI EKOSISTEM)
     // =========================================================================
     function getThemeVar(varName) {
       return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
@@ -1087,7 +1314,7 @@
         icon.style.color = '#FBBF24';
       } else {
         icon.className = 'bi bi-moon-fill';
-        icon.style.color = '#0B1437';
+        icon.style.color = '#0D122B';
       }
     }
 
@@ -1097,9 +1324,10 @@
       document.documentElement.setAttribute('data-theme', next);
       localStorage.setItem('saku_theme', next);
       localStorage.setItem('weldcare_theme', next);
+      localStorage.setItem('apd_theme', next);
+      localStorage.setItem('ikk_theme', next);
       updateThemeIcon(next);
 
-      // Render ulang chart agar warna teks & garis langsung menyesuaikan tema
       const dash = document.getElementById('dashboardPage');
       if (dash && dash.style.display === 'block') {
         if (cachedUnits) drawPopulasi(cachedUnits);
@@ -1111,7 +1339,52 @@
     }
 
     // =========================================================================
-    // STATE APLIKASI
+    // KOMPRESI GAMBAR OTOMATIS DI PERANGKAT (RINGAN UNTUK JARINGAN LAPANGAN)
+    // =========================================================================
+    function compressImageFile(file, maxDim = 1080, quality = 0.74) {
+      return new Promise((resolve, reject) => {
+        if (!file) { resolve(''); return; }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+        reader.onload = ev => {
+          const img = new Image();
+          img.onerror = () => resolve(ev.target.result);
+          img.onload = () => {
+            try {
+              let w = img.width, h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+                else { w = Math.round((w * maxDim) / h); h = maxDim; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch (err) {
+              resolve(ev.target.result);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsBase64(file) {
+      return new Promise((res, rej) => {
+        let r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = e => rej(e);
+        r.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // STATE APLIKASI WELDCARE
     // =========================================================================
     let currentUser = null;
     let cachedUnits = null;
@@ -1148,13 +1421,14 @@
       return String(record.statusUnit || '-').trim().toUpperCase();
     }
 
-    // KATEGORI UI DENGAN PALET ICE-PASTEL KONTRAS TINGGI
+    // KATEGORI UI — IKON 3D BAWAAN WELDCARE DIPERTAHANKAN UTUH + LIP 3D
     const categoryUI = [
       {
         name: 'Mesin Las',
         img3d: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/High%20Voltage.png',
         bg: 'linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%)',
-        shadow: 'rgba(14, 165, 233, 0.22)',
+        lip: '#7DD3FC',
+        shadow: 'rgba(14, 165, 233, 0.24)',
         textColor: '#0C4A6E',
         accent: '#0284C7'
       },
@@ -1162,7 +1436,8 @@
         name: 'Mesin Trafo',
         img3d: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Electric%20Plug.png',
         bg: 'linear-gradient(135deg, #EEF2FF 0%, #C7D2FE 100%)',
-        shadow: 'rgba(99, 102, 241, 0.22)',
+        lip: '#A5B4FC',
+        shadow: 'rgba(99, 102, 241, 0.24)',
         textColor: '#1E1B4B',
         accent: '#4F46E5'
       },
@@ -1170,7 +1445,8 @@
         name: 'OAW',
         img3d: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Travel%20and%20places/Fire.png',
         bg: 'linear-gradient(135deg, #FFE4E6 0%, #FECDD3 100%)',
-        shadow: 'rgba(244, 63, 94, 0.20)',
+        lip: '#FDA4AF',
+        shadow: 'rgba(244, 63, 94, 0.22)',
         textColor: '#881337',
         accent: '#E11D48'
       },
@@ -1178,7 +1454,8 @@
         name: 'Mesin Bubut',
         img3d: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Gear.png',
         bg: 'linear-gradient(135deg, #DCFCE7 0%, #A7F3D0 100%)',
-        shadow: 'rgba(16, 185, 129, 0.20)',
+        lip: '#6EE7B7',
+        shadow: 'rgba(16, 185, 129, 0.22)',
         textColor: '#064E3B',
         accent: '#059669'
       },
@@ -1186,7 +1463,8 @@
         name: 'Mesin Bor Duduk',
         img3d: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Hammer%20and%20Wrench.png',
         bg: 'linear-gradient(135deg, #F3E8FF 0%, #DDD6FE 100%)',
-        shadow: 'rgba(139, 92, 246, 0.22)',
+        lip: '#C4B5FD',
+        shadow: 'rgba(139, 92, 246, 0.24)',
         textColor: '#4C1D95',
         accent: '#7C3AED'
       },
@@ -1194,14 +1472,19 @@
         name: 'Approval GL',
         img3d: 'https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Shield.png',
         bg: 'linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%)',
-        shadow: 'rgba(245, 158, 11, 0.22)',
+        lip: '#FCD34D',
+        shadow: 'rgba(245, 158, 11, 0.24)',
         textColor: '#78350F',
         accent: '#D97706'
       }
     ];
 
-    window.onload = function () {
+    // =========================================================================
+    // BOOT APLIKASI
+    // =========================================================================
+    window.onload = async function () {
       applySavedTheme();
+      initInAppPdfEvents();
 
       const ssoUser = getSsoSession();
       if (!ssoUser) {
@@ -1210,31 +1493,29 @@
       }
 
       currentUser = ssoUser;
-      document.getElementById('topHeader').style.display = 'block';
-      document.getElementById('bottomNav').style.display = 'flex';
-      document.getElementById('navApproval').style.display = 'flex';
-
+      document.body.classList.add('portal-active');
+      document.getElementById('portalShell').style.display = 'block';
+      syncUserHeaderLabels();
       setupP2HCategories();
 
-      let savedPage = localStorage.getItem('weldcare_active_page') || 'dashboardPage';
-      let savedNav = localStorage.getItem('weldcare_active_nav') || 'navHome';
+      // Sinkron role SSO dari Database_Karyawan WELDCARE terlebih dahulu sebelum cek akses halaman tersimpan
+      await syncSsoRoleFromWeldcareDb();
 
-      if (savedPage === 'profilePage') {
-        savedPage = 'historyPage';
-        savedNav = 'navHistory';
+      const saved = readWeldcareNav();
+      let savedPage = saved.pageId || 'dashboardPage';
+      let savedNav = saved.navId || 'navHome';
+
+      const restorablePages = ['dashboardPage', 'p2hCategoryPage', 'approvalPage', 'monitoringPage', 'historyPage'];
+      if (!restorablePages.includes(savedPage)) {
+        savedPage = 'dashboardPage';
+        savedNav = 'navHome';
       }
-      if (
-        savedPage === 'loginPage' ||
-        savedPage === 'formPage' ||
-        savedPage === 'uninspectedPage' ||
-        savedPage === 'inspectedPage' ||
-        savedPage === 'detailKondisiPage'
-      ) {
+      if (savedPage === 'approvalPage' && !canAccessApproval(currentUser)) {
         savedPage = 'dashboardPage';
         savedNav = 'navHome';
       }
 
-      navTo(savedPage, savedNav);
+      navTo(savedPage, savedNav, true);
       runPostLoginChecks();
     };
 
@@ -1274,7 +1555,17 @@
       }
     }
 
-    function navTo(pageId, navId) {
+    function setActiveNavVisual(navId) {
+      document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active'));
+      if (navId && document.getElementById(navId)) {
+        document.getElementById(navId).classList.add('active');
+      }
+      document.querySelectorAll('.sidebar-nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-nav') === navId);
+      });
+    }
+
+    function navTo(pageId, navId, isRestore = false) {
       if (pageId === 'approvalPage' && !canAccessApproval(currentUser)) {
         Swal.fire({
           icon: 'error',
@@ -1285,15 +1576,12 @@
         return;
       }
 
-      localStorage.setItem('weldcare_active_page', pageId);
-      localStorage.setItem('weldcare_active_nav', navId);
-
-      document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active'));
-      if (navId && document.getElementById(navId)) document.getElementById(navId).classList.add('active');
-      showPage(pageId);
+      saveWeldcareNav(pageId, navId);
+      setActiveNavVisual(navId);
+      showPage(pageId, isRestore);
     }
 
-    function showPage(pageId) {
+    function showPage(pageId, isRestore = false) {
       const pages = ['dashboardPage', 'p2hCategoryPage', 'formPage', 'historyPage', 'monitoringPage', 'approvalPage', 'uninspectedPage', 'inspectedPage', 'detailKondisiPage'];
       pages.forEach(id => {
         const el = document.getElementById(id);
@@ -1305,7 +1593,7 @@
       if (pageId === 'historyPage') openMyHistoryData();
       if (pageId === 'dashboardPage') renderDashboardCharts();
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!isRestore) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // =========================================================================
@@ -1314,7 +1602,6 @@
     function renderDashboardCharts() {
       Chart.defaults.color = getThemeVar('--chart-text');
       Chart.defaults.font.family = "'Plus Jakarta Sans', 'Segoe UI', sans-serif";
-      Chart.register(ChartDataLabels);
 
       if (!cachedUnits) {
         callApi('getUnitData').then(data => {
@@ -1567,12 +1854,12 @@
       categoryUI.forEach(cat => {
         if (cat.name === 'Approval GL') return;
         finalHtml += `
-          <div class="col-6">
-            <div class="card dashboard-card" style="background: ${cat.bg} !important; box-shadow: 0 10px 24px ${cat.shadow}; cursor:pointer; margin-bottom: 0;" onclick="openForm('${cat.name}', 'p2hCategoryPage', 'navP2h')">
+          <div class="col-6 col-md-4">
+            <div class="card dashboard-card" style="background: ${cat.bg} !important; box-shadow: 0 7px 0 ${cat.lip}, 0 16px 26px ${cat.shadow}, inset 0 2px 3px rgba(255,255,255,0.85); cursor:pointer; margin-bottom: 0;" onclick="openForm('${cat.name}', 'p2hCategoryPage', 'navP2h')">
               <div class="icon-3d-wrapper">
                 <img src="${cat.img3d}" alt="${cat.name}">
               </div>
-              <h6 class="fw-bold mb-0 text-center w-100" style="color: ${cat.textColor}; font-size:0.92rem;">${cat.name}</h6>
+              <h6 class="fw-bold mb-0 text-center w-100" style="color: ${cat.textColor}; font-size:0.94rem;">${cat.name}</h6>
             </div>
           </div>`;
       });
@@ -1638,7 +1925,6 @@
 
       currentSelectedCategory = kategori;
       document.getElementById('formTitle').innerText = `P2H - ${kategori}`;
-      document.querySelectorAll('.bottom-nav .nav-item').forEach(el => el.classList.remove('active'));
 
       const hmFuelContainer = document.getElementById('hmFuelContainer');
       const inputHm = document.getElementById('inputHm');
@@ -1656,10 +1942,8 @@
         hmFuelContainer.style.display = 'none'; inputHm.required = false; inputCheckFuel.required = false; inputHm.value = ''; inputCheckFuel.value = '';
       }
 
+      setActiveNavVisual(window.currentFormNav || 'navP2h');
       showPage('formPage');
-      if (window.currentFormNav && document.getElementById(window.currentFormNav)) {
-        document.getElementById(window.currentFormNav).classList.add('active');
-      }
 
       if (window.waktuInt) clearInterval(window.waktuInt);
       let elWaktu = document.getElementById('waktuPelaporan');
@@ -1674,12 +1958,14 @@
         if (elWaktu) {
           elWaktu.className = "badge badge-soft-blue px-3 py-2 fs-6 rounded-pill";
         }
-        window.waktuInt = setInterval(() => {
+        const updateClock = () => {
           let dt = new Date();
           if (elWaktu && elWaktu.offsetParent !== null) {
             elWaktu.innerHTML = `<i class="bi bi-clock me-1"></i> ${dt.toLocaleDateString('id-ID')} | ${dt.toLocaleTimeString('id-ID')}`;
           }
-        }, 1000);
+        };
+        updateClock();
+        window.waktuInt = setInterval(updateClock, 1000);
       }
 
       if (!cachedUnits) callApi('getUnitData').then(data => { cachedUnits = (data && data.units) ? data.units : []; }).catch(console.error);
@@ -1693,12 +1979,12 @@
 
         let finalChecklistHtml = '';
         for (let bagian in grouped) {
-          let partHtml = `<div class="card sub-card mb-3 p-3"><h6 class="fw-bold mb-3 border-bottom divider-soft pb-2 small" style="color: var(--accent-primary);">${bagian}</h6>`;
+          let partHtml = `<div class="card sub-card mb-3 p-3"><h6 class="fw-bold mb-3 border-bottom divider-soft pb-2 small" style="color: var(--accent-primary);">${esc(bagian)}</h6>`;
           grouped[bagian].forEach(chk => {
             partHtml += `
-              <div class="mb-3 item-row" data-item="${chk.itemPemeriksaan}">
+              <div class="mb-3 item-row" data-item="${esc(chk.itemPemeriksaan)}">
                 <div class="row align-items-center">
-                  <div class="col-12 mb-2"><span class="fw-semibold small" style="color: var(--text-primary);">${chk.itemPemeriksaan}</span></div>
+                  <div class="col-12 mb-2"><span class="fw-semibold small" style="color: var(--text-primary);">${esc(chk.itemPemeriksaan)}</span></div>
                   <div class="col-12">
                     <input type="hidden" class="kondisi-select" value="">
                     <div class="d-flex gap-2">
@@ -1714,7 +2000,7 @@
                       <input type="text" class="form-control form-control-sm remark-input" placeholder="Jelaskan kerusakan...">
                     </div>
                     <div class="col-12">
-                      <label class="small fw-bold" style="color: var(--trouble-text);"><i class="bi bi-camera-fill me-1"></i>Upload Foto Bukti</label>
+                      <label class="small fw-bold" style="color: var(--trouble-text);"><i class="bi bi-camera-fill me-1"></i>Upload Foto Bukti (Otomatis Kompres)</label>
                       <input type="file" class="form-control form-control-sm photo-input" accept="image/png, image/jpeg, image/jpg, image/webp" multiple>
                     </div>
                   </div>
@@ -1726,7 +2012,7 @@
         }
         document.getElementById('checklistContainer').innerHTML = finalChecklistHtml || '<p class="text-center text-muted small">Checklist belum tersedia untuk kategori ini.</p>';
       }).catch(err => {
-        document.getElementById('checklistContainer').innerHTML = `<div class="alert alert-danger small">Gagal memuat checklist: ${err.message}</div>`;
+        document.getElementById('checklistContainer').innerHTML = `<div class="alert alert-danger small">Gagal memuat checklist: ${esc(err.message)}</div>`;
       });
     }
 
@@ -1743,6 +2029,7 @@
       if (!cachedUnits || !cachedUnits.length) { Swal.fire({ title: 'Tunggu', text: 'Data sedang dimuat...', icon: 'info', confirmButtonColor: '#2563EB' }); return; }
       let filteredUnits = cachedUnits.filter(u => String(u.kategori).trim().toUpperCase() === String(currentSelectedCategory).trim().toUpperCase());
       if (!filteredUnits.length) { Swal.fire({ title: 'Info', text: `Tidak ada unit untuk ${currentSelectedCategory}`, icon: 'info', confirmButtonColor: '#2563EB' }); return; }
+      filteredUnits.sort((a, b) => String(a.codeUnit).trim().localeCompare(String(b.codeUnit).trim(), undefined, { numeric: true, sensitivity: 'base' }));
       let opts = {}; filteredUnits.forEach(u => opts[u.codeUnit] = u.codeUnit);
       Swal.fire({
         title: 'Pilih Unit',
@@ -1870,12 +2157,12 @@
 
       let htmlDetail = `
         <div class="text-start p-3 rounded-4 small mb-3 sub-card">
-          <p class="mb-1 label-accent">Kode Unit: <span class="value-strong">${unit}</span></p>
-          <p class="mb-1 label-accent">Lokasi: <span class="value-strong">${lokasi}</span></p>
-          <p class="mb-1 label-accent">Shift Kerja: <span class="value-strong">${shift}</span></p>
-          ${hm ? `<p class="mb-1 label-accent">Hour Meter (HM): <span class="value-strong">${hm}</span></p>` : ''}
-          ${checkFuel ? `<p class="mb-1 label-accent">Check Fuel (%): <span class="value-strong">${checkFuel}</span></p>` : ''}
-          <p class="mb-0 label-accent">Kirim ke (GL): <span class="value-strong">${glName}</span></p>
+          <p class="mb-1 label-accent">Kode Unit: <span class="value-strong">${esc(unit)}</span></p>
+          <p class="mb-1 label-accent">Lokasi: <span class="value-strong">${esc(lokasi)}</span></p>
+          <p class="mb-1 label-accent">Shift Kerja: <span class="value-strong">${esc(shift)}</span></p>
+          ${hm ? `<p class="mb-1 label-accent">Hour Meter (HM): <span class="value-strong">${esc(hm)}</span></p>` : ''}
+          ${checkFuel ? `<p class="mb-1 label-accent">Check Fuel (%): <span class="value-strong">${esc(checkFuel)}</span></p>` : ''}
+          <p class="mb-0 label-accent">Kirim ke (GL): <span class="value-strong">${esc(glName)}</span></p>
         </div>
         <h6 class="text-start fw-bold mb-2" style="color: var(--accent-primary);"><i class="bi bi-list-check me-1"></i>Hasil Pengecekan:</h6>
         <ul class="ps-3 mb-0 text-start swal-custom-list p-3" style="max-height: 250px; overflow-y: auto;">
@@ -1893,16 +2180,16 @@
         if (kondisi === 'Trouble' && photoInput.files.length > 0) {
           imgHtml += '<div class="d-flex flex-wrap gap-2 mt-2">';
           for (let file of photoInput.files) {
-            let base64 = await readFileAsBase64(file);
-            imgHtml += `<img src="${base64}" class="img-thumbnail shadow-sm rounded border-0" style="width: 60px; height: 60px; object-fit: cover;">`;
+            let thumb = await compressImageFile(file, 360, 0.7);
+            imgHtml += `<img src="${thumb}" class="img-thumbnail shadow-sm rounded border-0" style="width: 60px; height: 60px; object-fit: cover;">`;
           }
           imgHtml += '</div>';
         }
 
         htmlDetail += `
           <li class="mb-2 text-start small border-bottom divider-soft pb-2">
-            <div><strong style="color: var(--text-primary);">${item}</strong>: <span class="${badgeColor}">${kondisi}</span></div>
-            ${remark ? `<div class="text-muted mt-1">Remark: ${remark}</div>` : ''}
+            <div><strong style="color: var(--text-primary);">${esc(item)}</strong>: <span class="${badgeColor}">${esc(kondisi)}</span></div>
+            ${remark ? `<div class="text-muted mt-1">Remark: ${esc(remark)}</div>` : ''}
             ${imgHtml}
           </li>`;
       }
@@ -1929,7 +2216,12 @@
     }
 
     async function processAndSubmit() {
-      Swal.fire({ title: 'Mengirim Laporan...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+      Swal.fire({
+        title: 'Mengompres & Mengirim...',
+        text: 'Mohon tunggu, foto bukti sedang dikompres ringan sebelum dikirim ke Drive.',
+        allowOutsideClick: false,
+        didOpen: () => { Swal.showLoading(); }
+      });
       try {
         let checklistResults = [];
         let itemRows = document.querySelectorAll('.item-row');
@@ -1941,7 +2233,11 @@
           let photoInput = row.querySelector('.photo-input');
           let photos = [];
           if (kondisi === 'Trouble' && photoInput.files.length > 0) {
-            for (let file of photoInput.files) photos.push({ name: file.name, type: file.type, data: await readFileAsBase64(file) });
+            for (let file of photoInput.files) {
+              const compressedData = await compressImageFile(file, 1080, 0.74);
+              const baseName = String(file.name || 'foto').replace(/\.[^.]+$/, '') + '.jpg';
+              photos.push({ name: baseName, type: 'image/jpeg', data: compressedData });
+            }
           }
           checklistResults.push({ item: item, kondisi: kondisi, remark: remark, photos: photos });
         }
@@ -1975,15 +2271,6 @@
       }
     }
 
-    function readFileAsBase64(file) {
-      return new Promise((res, rej) => {
-        let r = new FileReader();
-        r.onload = () => res(r.result);
-        r.onerror = e => rej(e);
-        r.readAsDataURL(file);
-      });
-    }
-
     // =========================================================================
     // DETAIL POPUP & RIWAYAT P2H SAYA
     // =========================================================================
@@ -2003,7 +2290,7 @@
             urls.forEach((imgData) => {
               let rawUrl = (typeof imgData === 'string') ? imgData : (imgData.url || imgData.data || imgData.link || '');
               let imgUrl = formatGoogleDriveImgUrl(rawUrl);
-              if (imgUrl) photoSection += `<div style="cursor: pointer;" onclick="zoomImage('${imgUrl}')"><img src="${imgUrl}" loading="lazy" class="img-thumbnail shadow-sm rounded border-0" style="width: 70px; height: 70px; object-fit: cover;" onerror="${fallBackStr}"></div>`;
+              if (imgUrl) photoSection += `<div style="cursor: pointer;" onclick="zoomImage('${esc(imgUrl)}')"><img src="${esc(imgUrl)}" loading="lazy" class="img-thumbnail shadow-sm rounded border-0" style="width: 70px; height: 70px; object-fit: cover;" onerror="${fallBackStr}"></div>`;
             });
             photoSection += '</div>';
           }
@@ -2015,19 +2302,19 @@
               repairPhotosHtml = '<div class="d-flex flex-wrap gap-2 mt-1">';
               d.repairPhotos.forEach((rawUrl) => {
                 let rImgUrl = formatGoogleDriveImgUrl(rawUrl);
-                if (rImgUrl) repairPhotosHtml += `<div style="cursor: pointer;" onclick="zoomImage('${rImgUrl}')"><img src="${rImgUrl}" loading="lazy" class="img-thumbnail shadow-sm rounded border-0" style="width: 60px; height: 60px; object-fit: cover;" onerror="${fallBackStr}"></div>`;
+                if (rImgUrl) repairPhotosHtml += `<div style="cursor: pointer;" onclick="zoomImage('${esc(rImgUrl)}')"><img src="${esc(rImgUrl)}" loading="lazy" class="img-thumbnail shadow-sm rounded border-0" style="width: 60px; height: 60px; object-fit: cover;" onerror="${fallBackStr}"></div>`;
               });
               repairPhotosHtml += '</div>';
             }
             repairSection = `
               <div class="mt-2 p-2 rounded-3 sub-card">
                 <div class="small fw-bold text-danger mb-1"><i class="bi bi-tools me-1"></i>Tindakan Perbaikan:</div>
-                <div class="small mb-2" style="color: var(--text-primary);">${d.repairAction || '-'}</div>
+                <div class="small mb-2" style="color: var(--text-primary);">${esc(d.repairAction || '-')}</div>
                 ${repairPhotosHtml ? `<div class="small fw-bold mb-1" style="color: var(--accent-primary);"><i class="bi bi-camera me-1"></i>Foto Bukti Perbaikan:</div>${repairPhotosHtml}` : ''}
               </div>`;
           }
 
-          dHtml += `<li class="mb-2 text-start small border-bottom divider-soft pb-2"><div><strong style="color: var(--text-primary);">${d.item}</strong>: <span class="${badgeColor}">${d.kondisi}</span></div>${d.remark ? `<div class="text-muted mt-1">Remark: ${d.remark}</div>` : ''}${photoSection}${repairSection}</li>`;
+          dHtml += `<li class="mb-2 text-start small border-bottom divider-soft pb-2"><div><strong style="color: var(--text-primary);">${esc(d.item)}</strong>: <span class="${badgeColor}">${esc(d.kondisi)}</span></div>${d.remark ? `<div class="text-muted mt-1">Remark: ${esc(d.remark)}</div>` : ''}${photoSection}${repairSection}</li>`;
         });
         detailsHtml = dHtml;
       }
@@ -2035,13 +2322,13 @@
       let statusBadgeClass = data.status === 'APPROVE' ? 'badge-good' : (data.status === 'REJECT' ? 'badge-trouble' : 'badge-waiting');
 
       Swal.fire({
-        title: `<span class="fs-6 fw-bold" style="color: var(--accent-primary);">Detail P2H - ${data.kodeUnit}</span>`,
+        title: `<span class="fs-6 fw-bold" style="color: var(--accent-primary);">Detail P2H - ${esc(data.kodeUnit)}</span>`,
         html: `
           <div class="text-start p-3 rounded-4 small mb-3 sub-card">
-            <p class="mb-1 label-accent">Pelapor: <span class="value-strong">${data.pelapor}</span></p>
+            <p class="mb-1 label-accent">Pelapor: <span class="value-strong">${esc(data.pelapor)}</span></p>
             <p class="mb-1 label-accent">Waktu: <span class="value-strong">${new Date(data.timestamp).toLocaleString('id-ID')}</span></p>
-            <p class="mb-1 label-accent">Status: <span class="badge ${statusBadgeClass}">${data.status}</span></p>
-            <p class="mb-0 label-accent">Catatan GL: <span class="value-strong">${data.catatanGL || '-'}</span></p>
+            <p class="mb-1 label-accent">Status: <span class="badge ${statusBadgeClass}">${esc(data.status)}</span></p>
+            <p class="mb-0 label-accent">Catatan GL: <span class="value-strong">${esc(data.catatanGL || '-')}</span></p>
           </div>
           <ul class="ps-3 mb-0 text-start swal-custom-list p-3" style="max-height: 250px; overflow-y: auto;">${detailsHtml}</ul>`,
         width: '600px',
@@ -2071,7 +2358,7 @@
           window.myHistoryData = filtered;
           renderMyHistory(filtered, isGL);
         }).catch(err => {
-          tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger small">${err.message}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger small">${esc(err.message)}</td></tr>`;
         });
       } else {
         tableTitle.innerHTML = '<i class="bi bi-clock-history me-2" style="color: var(--accent-primary);"></i>Riwayat P2H Saya';
@@ -2080,7 +2367,7 @@
           window.myHistoryData = list || [];
           renderMyHistory(list, isGL);
         }).catch(err => {
-          tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger small">${err.message}</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="5" class="text-center text-danger small">${esc(err.message)}</td></tr>`;
         });
       }
     }
@@ -2097,7 +2384,7 @@
         let actionCol = '';
 
         if (!isGL && r.status === 'REJECT') {
-          actionCol = `<td class="text-nowrap">${viewBtn}<button class="btn btn-sm btn-danger rounded-pill shadow-sm" onclick="laporUlang('${r.kategori}', '${r.kodeUnit}', 'historyPage', 'navHistory', '${r.timestamp}')"><i class="bi bi-pencil-square"></i></button></td>`;
+          actionCol = `<td class="text-nowrap">${viewBtn}<button class="btn btn-sm btn-danger rounded-pill shadow-sm" onclick="laporUlang('${esc(r.kategori)}', '${esc(r.kodeUnit)}', 'historyPage', 'navHistory', '${esc(r.timestamp)}')"><i class="bi bi-pencil-square"></i></button></td>`;
         } else {
           actionCol = `<td>${viewBtn}</td>`;
         }
@@ -2107,9 +2394,9 @@
         htmlString += `
           <tr>
             <td style="color: var(--text-secondary);">${new Date(r.timestamp).toLocaleDateString('id-ID')}</td>
-            <td class="fw-bold" style="color: var(--accent-primary);">${r.kodeUnit}</td>
-            <td><span class="badge ${badgeClass}">${r.status}</span></td>
-            <td>${glOrUser}</td>
+            <td class="fw-bold" style="color: var(--accent-primary);">${esc(r.kodeUnit)}</td>
+            <td><span class="badge ${badgeClass}">${esc(r.status)}</span></td>
+            <td>${esc(glOrUser)}</td>
             ${actionCol}
           </tr>`;
       });
@@ -2153,17 +2440,17 @@
               <span class="badge badge-waiting px-2 py-1 rounded-pill">WAITING APPROVAL</span>
               <span class="small fw-semibold" style="color: var(--text-secondary);">${new Date(item.timestamp || Date.now()).toLocaleDateString('id-ID')}</span>
             </div>
-            <h5 class="fw-bold m-0" style="color: var(--text-primary);"><i class="bi bi-tools me-2" style="color: var(--accent-primary);"></i>${item.kodeUnit}</h5>
+            <h5 class="fw-bold m-0" style="color: var(--text-primary);"><i class="bi bi-tools me-2" style="color: var(--accent-primary);"></i>${esc(item.kodeUnit)}</h5>
             <div class="row g-2 p-2 rounded-3 small my-2" style="background: var(--surface-card-solid); border: 1px solid var(--border-subtle);">
-              <div class="col-6 label-accent">Pelapor:<br><span class="value-strong">${item.pelapor}</span></div>
-              <div class="col-6 label-accent">Lokasi:<br><span class="value-strong">${item.lokasi}</span></div>
+              <div class="col-6 label-accent">Pelapor:<br><span class="value-strong">${esc(item.pelapor)}</span></div>
+              <div class="col-6 label-accent">Lokasi:<br><span class="value-strong">${esc(item.lokasi)}</span></div>
             </div>
             <button class="btn btn-theme w-100 btn-sm py-2" onclick="openApprovalPopup(${item.rowIdx})"><i class="bi bi-eye me-1"></i> Tinjau Laporan</button>
           </div>`;
         });
         container.innerHTML = approvalHtml;
       } catch (err) {
-        container.innerHTML = `<div class="alert alert-danger small">Gagal memuat data approval: ${err.message}</div>`;
+        container.innerHTML = `<div class="alert alert-danger small">Gagal memuat data approval: ${esc(err.message)}</div>`;
       }
     }
 
@@ -2196,7 +2483,7 @@
             urls.forEach((imgData) => {
               let rawUrl = (typeof imgData === 'string') ? imgData : (imgData.url || imgData.data || imgData.link || '');
               let imgUrl = formatGoogleDriveImgUrl(rawUrl);
-              if (imgUrl) photoSection += `<div style="cursor: pointer;" onclick="zoomImage('${imgUrl}')"><img src="${imgUrl}" loading="lazy" class="img-thumbnail shadow-sm rounded border-0" style="width: 70px; height: 70px; object-fit: cover;" onerror="${fallBackStr}"></div>`;
+              if (imgUrl) photoSection += `<div style="cursor: pointer;" onclick="zoomImage('${esc(imgUrl)}')"><img src="${esc(imgUrl)}" loading="lazy" class="img-thumbnail shadow-sm rounded border-0" style="width: 70px; height: 70px; object-fit: cover;" onerror="${fallBackStr}"></div>`;
             });
             photoSection += '</div>';
           }
@@ -2208,26 +2495,26 @@
               repairPhotosHtml = '<div class="d-flex flex-wrap gap-2 mt-2">';
               d.repairPhotos.forEach((rawUrl) => {
                 let rImgUrl = formatGoogleDriveImgUrl(rawUrl);
-                repairPhotosHtml += `<div style="cursor: pointer;" onclick="zoomImage('${rImgUrl}')"><img src="${rImgUrl}" loading="lazy" class="img-thumbnail shadow-sm rounded border-0" style="width: 60px; height: 60px; object-fit: cover;"></div>`;
+                repairPhotosHtml += `<div style="cursor: pointer;" onclick="zoomImage('${esc(rImgUrl)}')"><img src="${esc(rImgUrl)}" loading="lazy" class="img-thumbnail shadow-sm rounded border-0" style="width: 60px; height: 60px; object-fit: cover;"></div>`;
               });
               repairPhotosHtml += '</div>';
             }
             repairSection = `
               <div class="mt-2 p-2 rounded-3 sub-card">
                 <label class="form-label fw-bold text-danger small mb-1">Tindakan Perbaikan:</label>
-                <input type="text" class="form-control form-control-sm mb-2" id="repair-text-${rowIdx}-${index}" value="${d.repairAction || ''}" placeholder="Isi tindakan perbaikan...">
-                <label class="form-label fw-bold small mb-1" style="color: var(--accent-primary);">Foto Perbaikan:</label>
+                <input type="text" class="form-control form-control-sm mb-2" id="repair-text-${rowIdx}-${index}" value="${esc(d.repairAction || '')}" placeholder="Isi tindakan perbaikan...">
+                <label class="form-label fw-bold small mb-1" style="color: var(--accent-primary);">Foto Perbaikan (Otomatis Kompres):</label>
                 <input type="file" class="form-control form-control-sm mb-1" id="repair-file-${rowIdx}-${index}" accept="image/png, image/jpeg, image/jpg, image/webp" multiple>
                 ${repairPhotosHtml}
               </div>`;
           }
-          dHtml += `<li class="mb-3 text-start small border-bottom divider-soft pb-3"><div><strong style="color: var(--text-primary);">${d.item}</strong>: <span class="${badgeColor}">${d.kondisi}</span></div>${d.remark ? `<div class="text-muted mt-1">Remark: ${d.remark}</div>` : ''}${photoSection}${repairSection}</li>`;
+          dHtml += `<li class="mb-3 text-start small border-bottom divider-soft pb-3"><div><strong style="color: var(--text-primary);">${esc(d.item)}</strong>: <span class="${badgeColor}">${esc(d.kondisi)}</span></div>${d.remark ? `<div class="text-muted mt-1">Remark: ${esc(d.remark)}</div>` : ''}${photoSection}${repairSection}</li>`;
         });
         detailsHtml = dHtml;
       }
 
       Swal.fire({
-        title: `<span class="fs-6 fw-bold" style="color: var(--accent-primary);">Tinjau - ${item.kodeUnit}</span>`,
+        title: `<span class="fs-6 fw-bold" style="color: var(--accent-primary);">Tinjau - ${esc(item.kodeUnit)}</span>`,
         html: `
           <ul class="ps-3 mb-3 p-3 text-start swal-custom-list" style="max-height: 250px; overflow-y: auto;">${detailsHtml}</ul>
           <div class="mt-2 text-start border-top divider-soft pt-3">
@@ -2292,8 +2579,9 @@
         if (String(d.kondisi).toUpperCase() === 'TROUBLE' && d.pendingFiles && d.pendingFiles.length > 0) {
           let repairPhotoUrls = d.repairPhotos || [];
           for (let file of d.pendingFiles) {
-            const base64 = await readFileAsBase64(file);
-            const uploadedUrl = await callApi('uploadPhotoToDrive', [base64, file.type, `Repair_${i}_${file.name}`]);
+            const compressed = await compressImageFile(file, 1080, 0.74);
+            const cleanName = `Repair_${i}_${String(file.name || 'foto').replace(/\.[^.]+$/, '')}.jpg`;
+            const uploadedUrl = await callApi('uploadPhotoToDrive', [compressed, 'image/jpeg', cleanName]);
             repairPhotoUrls.push(uploadedUrl);
           }
           d.repairPhotos = repairPhotoUrls;
@@ -2305,8 +2593,8 @@
 
     function zoomImage(url) {
       let overlay = document.createElement('div');
-      overlay.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 20, 55, 0.88); z-index: 99999; display: flex; align-items: center; justify-content: center; cursor: pointer; animation: smoothFadeIn 0.2s;';
-      overlay.innerHTML = `<div style="position: relative; max-width: 90%; max-height: 90%;"><img src="${url}" loading="lazy" style="max-width: 100%; max-height: 85vh; border-radius: 16px; box-shadow: 0 14px 36px rgba(0,0,0,0.5);"><button style="position: absolute; top: -12px; right: -12px; background: #DC2626; color: white; border: none; border-radius: 50%; width: 34px; height: 34px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.35);">×</button></div>`;
+      overlay.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(7, 12, 26, 0.90); z-index: 100020; display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(8px); animation: smoothFadeIn 0.2s;';
+      overlay.innerHTML = `<div style="position: relative; max-width: 92%; max-height: 90%;"><img src="${url}" loading="lazy" style="max-width: 100%; max-height: 85vh; border-radius: 18px; box-shadow: 0 18px 42px rgba(0,0,0,0.55);"><button style="position: absolute; top: -12px; right: -12px; background: #DC2626; color: white; border: none; border-radius: 50%; width: 34px; height: 34px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.35);">×</button></div>`;
       overlay.onclick = function () { document.body.removeChild(overlay); };
       document.body.appendChild(overlay);
     }
@@ -2327,12 +2615,12 @@
       categoryUI.forEach(cat => {
         if (cat.name === 'Approval GL') return;
         catHtml += `
-        <div class="col-12">
-          <div class="card monitoring-bar-hover flex-row align-items-center p-3" style="background: ${cat.bg} !important; box-shadow: 0 8px 20px ${cat.shadow}; cursor:pointer; margin-bottom:0; border-radius: 20px;" onclick="openMonitorCategory('${cat.name}')">
-            <div style="width: 52px; height: 52px; border-radius: 15px; background: rgba(255,255,255,0.85); display:flex; align-items:center; justify-content:center; margin-right:14px; padding:8px;">
+        <div class="col-12 col-md-6">
+          <div class="card monitoring-bar-hover flex-row align-items-center p-3" style="background: ${cat.bg} !important; box-shadow: 0 6px 0 ${cat.lip}, 0 14px 24px ${cat.shadow}, inset 0 2px 3px rgba(255,255,255,0.85); cursor:pointer; margin-bottom:0; border-radius: 22px;" onclick="openMonitorCategory('${cat.name}')">
+            <div style="width: 54px; height: 54px; border-radius: 16px; background: rgba(255,255,255,0.90); display:flex; align-items:center; justify-content:center; margin-right:14px; padding:8px; box-shadow: 0 4px 10px rgba(15,23,42,0.10);">
               <img src="${cat.img3d}" alt="${cat.name}" class="monitoring-icon-img" style="max-width:100%; max-height:100%;">
             </div>
-            <h6 class="fw-bold mb-0 flex-grow-1 text-start" style="color: ${cat.textColor}; font-size:1rem;">History P2H ${cat.name}</h6>
+            <h6 class="fw-bold mb-0 flex-grow-1 text-start" style="color: ${cat.textColor}; font-size:0.98rem;">History P2H ${cat.name}</h6>
             <i class="bi bi-chevron-right fs-5" style="color:${cat.textColor};"></i>
           </div>
         </div>`;
@@ -2362,7 +2650,7 @@
       document.getElementById('monitorCategoryView').style.display = 'none';
       document.getElementById('monitorUnitView').style.display = 'block';
       document.getElementById('monitorHistoryView').style.display = 'none';
-      document.getElementById('monitorUnitTitle').innerHTML = `<i class="bi bi-tools me-2" style="color: var(--accent-primary);"></i>Daftar Unit - ${category}`;
+      document.getElementById('monitorUnitTitle').innerHTML = `<i class="bi bi-tools me-2" style="color: var(--accent-primary);"></i>Daftar Unit - ${esc(category)}`;
       document.getElementById('searchUnit').value = '';
 
       let units = [];
@@ -2382,12 +2670,12 @@
       let uHtml = '';
       units.forEach(u => {
         uHtml += `
-        <div class="col-6 col-md-4">
-          <div class="card p-3 text-center monitoring-bar-hover" style="background: ${catData.bg} !important; box-shadow: 0 8px 18px ${catData.shadow}; cursor:pointer; border-radius: 18px; margin-bottom:0;" onclick="openMonitorHistory('${u.codeUnit}')">
-            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.85); padding: 8px;">
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card p-3 text-center monitoring-bar-hover" style="background: ${catData.bg} !important; box-shadow: 0 6px 0 ${catData.lip}, 0 12px 20px ${catData.shadow}, inset 0 2px 3px rgba(255,255,255,0.85); cursor:pointer; border-radius: 20px; margin-bottom:0;" onclick="openMonitorHistory('${esc(u.codeUnit)}')">
+            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.90); padding: 8px;">
               <img src="${catData.img3d}" class="monitoring-icon-img" style="max-height:100%; max-width:100%; object-fit:contain;">
             </div>
-            <h6 class="fw-bold mb-0 small" style="color:${catData.textColor};">${u.codeUnit}</h6>
+            <h6 class="fw-bold mb-0 small" style="color:${catData.textColor};">${esc(u.codeUnit)}</h6>
           </div>
         </div>`;
       });
@@ -2399,7 +2687,7 @@
       document.getElementById('monitorCategoryView').style.display = 'none';
       document.getElementById('monitorUnitView').style.display = 'none';
       document.getElementById('monitorHistoryView').style.display = 'block';
-      document.getElementById('monitorHistoryTitle').innerHTML = `<i class="bi bi-clock-history me-2" style="color: var(--accent-primary);"></i>Riwayat - ${codeUnit}`;
+      document.getElementById('monitorHistoryTitle').innerHTML = `<i class="bi bi-clock-history me-2" style="color: var(--accent-primary);"></i>Riwayat - ${esc(codeUnit)}`;
 
       let tbody = document.getElementById('monitoringTableBody');
       let list = window.globalMonitoringData || [];
@@ -2420,12 +2708,12 @@
         monitorHtml += `
         <tr>
           <td style="color: var(--text-secondary);">${new Date(r.timestamp).toLocaleDateString('id-ID')}</td>
-          <td class="fw-semibold">${r.pelapor}</td>
-          <td class="fw-bold" style="color: var(--accent-primary);">${r.kodeUnit}</td>
-          <td style="color: var(--text-secondary);">${r.lokasi || '-'}</td>
-          <td><span class="badge ${rStatusBadge}">${r.status}</span></td>
-          <td><span class="badge ${badgeUnit}">${statusUnitRaw}</span></td>
-          <td class="fw-semibold">${r.namaGL || '-'}</td>
+          <td class="fw-semibold">${esc(r.pelapor)}</td>
+          <td class="fw-bold" style="color: var(--accent-primary);">${esc(r.kodeUnit)}</td>
+          <td style="color: var(--text-secondary);">${esc(r.lokasi || '-')}</td>
+          <td><span class="badge ${rStatusBadge}">${esc(r.status)}</span></td>
+          <td><span class="badge ${badgeUnit}">${esc(statusUnitRaw)}</span></td>
+          <td class="fw-semibold">${esc(r.namaGL || '-')}</td>
           <td><button class="btn btn-sm btn-outline-theme rounded-pill" onclick="viewMonitoringDetail(${originalIndex})"><i class="bi bi-eye-fill"></i></button></td>
         </tr>`;
       });
@@ -2460,12 +2748,12 @@
       matched.forEach(u => {
         let catData = categoryUI.find(c => String(c.name).toUpperCase() === String(u.kategori).trim().toUpperCase()) || categoryUI[0];
         html += `
-        <div class="col-6 col-md-4">
-          <div class="card p-3 text-center monitoring-bar-hover" style="background: ${catData.bg} !important; box-shadow: 0 8px 18px ${catData.shadow}; cursor:pointer; border-radius: 18px; margin-bottom:0;" onclick="openMonitorHistory('${u.codeUnit}')">
-            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.85); padding: 8px;">
+        <div class="col-6 col-md-4 col-lg-3">
+          <div class="card p-3 text-center monitoring-bar-hover" style="background: ${catData.bg} !important; box-shadow: 0 6px 0 ${catData.lip}, 0 12px 20px ${catData.shadow}, inset 0 2px 3px rgba(255,255,255,0.85); cursor:pointer; border-radius: 20px; margin-bottom:0;" onclick="openMonitorHistory('${esc(u.codeUnit)}')">
+            <div class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; border-radius: 14px; background: rgba(255,255,255,0.90); padding: 8px;">
               <img src="${catData.img3d}" class="monitoring-icon-img" style="max-height:100%; max-width:100%; object-fit:contain;">
             </div>
-            <h6 class="fw-bold mb-0 small" style="color:${catData.textColor};">${u.codeUnit}</h6>
+            <h6 class="fw-bold mb-0 small" style="color:${catData.textColor};">${esc(u.codeUnit)}</h6>
           </div>
         </div>`;
       });
@@ -2482,7 +2770,7 @@
     }
 
     // =========================================================================
-    // CETAK PDF P2H
+    // CETAK PDF P2H + PENAMPIL PDF IN-APP (ZOOM 2 JARI & GESER PENUH)
     // =========================================================================
     function showCetakPDFPopup() {
       if (!window.currentMonitorUnitCode) return;
@@ -2502,7 +2790,7 @@
       Swal.fire({
         title: `<span style="color: var(--accent-primary); font-size:1.2rem; font-weight:800;">Cetak Laporan PDF</span>`,
         html: `
-          <p class="small text-muted mb-3">Pilih periode laporan bulanan untuk Unit <b>${unitCode}</b></p>
+          <p class="small text-muted mb-3">Pilih periode laporan bulanan untuk Unit <b>${esc(unitCode)}</b></p>
           <div class="mb-3 text-start">
             <label class="form-label small">Bulan</label>
             <select id="pdfMonth" class="form-select form-select-sm">${monthOptionsHtml}</select>
@@ -2540,17 +2828,25 @@
 
       try {
         const pdfUrl = await callApi('generatePDFReport', [kategori, unitCode, month, year]);
+        const docTitle = `Laporan P2H ${unitCode} (${month} ${year})`;
         Swal.fire({
           icon: 'success',
           title: 'PDF Siap!',
           text: 'Dokumen Laporan P2H berhasil dibuat.',
-          confirmButtonText: '<i class="bi bi-file-earmark-pdf-fill me-1"></i> Buka / Download PDF',
-          confirmButtonColor: '#059669',
+          confirmButtonText: '<i class="bi bi-file-earmark-pdf-fill me-1"></i> Lihat di Aplikasi (Zoom 2 Jari)',
+          confirmButtonColor: '#2563EB',
+          showDenyButton: true,
+          denyButtonText: '<i class="bi bi-box-arrow-up-right me-1"></i> Buka Layar Luar',
+          denyButtonColor: '#059669',
           showCancelButton: true,
           cancelButtonText: 'Tutup',
           cancelButtonColor: '#64748B'
         }).then((result) => {
-          if (result.isConfirmed) window.open(pdfUrl, '_blank');
+          if (result.isConfirmed) {
+            openInAppPdfViewer(pdfUrl, docTitle);
+          } else if (result.isDenied) {
+            window.open(pdfUrl, '_blank', 'noopener');
+          }
         });
       } catch (error) {
         Swal.fire({
@@ -2559,6 +2855,324 @@
           text: 'Terjadi kesalahan: ' + error.message,
           confirmButtonColor: '#DC2626'
         });
+      }
+    }
+
+    // --- MESIN PENAMPIL PDF IN-APP (PDF.JS PINCH-TO-ZOOM + GESER PENUH) ---
+    let pdfViewerState = {
+      isOpen: false,
+      rawUrl: '',
+      title: '',
+      mode: 'loading',
+      zoom: 1,
+      minZoom: 0.75,
+      maxZoom: 4.0,
+      pageCards: [],
+      totalPages: 0,
+      reqToken: 0,
+      pushedHistory: false
+    };
+
+    function initInAppPdfEvents() {
+      const stage = document.getElementById('pdfViewerStage');
+      if (!stage) return;
+
+      let pinchStartDist = 0, pinchStartZoom = 1, pinchMidX = 0, pinchMidY = 0;
+      let pinchOriginScrollX = 0, pinchOriginScrollY = 0, lastTapTime = 0;
+
+      const getTouchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+      stage.addEventListener('touchstart', e => {
+        if (pdfViewerState.mode !== 'pdf') return;
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+          pinchStartZoom = pdfViewerState.zoom;
+          const rect = stage.getBoundingClientRect();
+          pinchMidX = ((e.touches[0].clientX + e.touches[1].clientX) / 2) - rect.left;
+          pinchMidY = ((e.touches[0].clientY + e.touches[1].clientY) / 2) - rect.top;
+          pinchOriginScrollX = stage.scrollLeft;
+          pinchOriginScrollY = stage.scrollTop;
+        } else if (e.touches.length === 1) {
+          const now = Date.now();
+          if (now - lastTapTime < 280) {
+            e.preventDefault();
+            const rect = stage.getBoundingClientRect();
+            const nextZoom = pdfViewerState.zoom > 1.25 ? 1 : 2.1;
+            setPdfZoom(nextZoom, e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+            lastTapTime = 0;
+          } else {
+            lastTapTime = now;
+          }
+        }
+      }, { passive: false });
+
+      stage.addEventListener('touchmove', e => {
+        if (e.touches.length === 2 && pinchStartDist > 0) {
+          e.preventDefault();
+          const dist = getTouchDist(e.touches[0], e.touches[1]);
+          const factor = dist / pinchStartDist;
+          const nextZoom = Math.min(pdfViewerState.maxZoom, Math.max(pdfViewerState.minZoom, pinchStartZoom * factor));
+          const ratio = nextZoom / pinchStartZoom;
+
+          applyPdfZoomOnly(nextZoom);
+          stage.scrollLeft = Math.max(0, (pinchOriginScrollX + pinchMidX) * ratio - pinchMidX);
+          stage.scrollTop  = Math.max(0, (pinchOriginScrollY + pinchMidY) * ratio - pinchMidY);
+        }
+      }, { passive: false });
+
+      stage.addEventListener('touchend', e => {
+        if (e.touches.length < 2) pinchStartDist = 0;
+      });
+
+      let mouseDown = false, startX = 0, startY = 0, startSL = 0, startST = 0;
+      stage.addEventListener('mousedown', e => {
+        if (pdfViewerState.zoom <= 1.02) return;
+        mouseDown = true;
+        stage.classList.add('is-dragging');
+        startX = e.clientX; startY = e.clientY;
+        startSL = stage.scrollLeft; startST = stage.scrollTop;
+      });
+      window.addEventListener('mousemove', e => {
+        if (!mouseDown) return;
+        stage.scrollLeft = startSL - (e.clientX - startX);
+        stage.scrollTop  = startST - (e.clientY - startY);
+      });
+      window.addEventListener('mouseup', () => {
+        if (!mouseDown) return;
+        mouseDown = false;
+        stage.classList.remove('is-dragging');
+      });
+
+      stage.addEventListener('wheel', e => {
+        if (!e.ctrlKey) return;
+        e.preventDefault();
+        const rect = stage.getBoundingClientRect();
+        stepPdfZoom(e.deltaY < 0 ? 0.2 : -0.2, e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+
+      stage.addEventListener('scroll', () => {
+        if (pdfViewerState.mode !== 'pdf' || pdfViewerState.totalPages <= 1) return;
+        const midY = stage.scrollTop + stage.clientHeight * 0.35;
+        let activePage = 1;
+        for (let i = 0; i < pdfViewerState.pageCards.length; i++) {
+          if (pdfViewerState.pageCards[i].el.offsetTop <= midY) activePage = i + 1;
+        }
+        document.getElementById('pdfPageStatus').innerText = `Halaman ${activePage} / ${pdfViewerState.totalPages}`;
+      });
+
+      window.addEventListener('popstate', () => {
+        if (pdfViewerState.isOpen) {
+          pdfViewerState.pushedHistory = false;
+          closeInAppPdfViewer(true);
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && pdfViewerState.isOpen) closeInAppPdfViewer();
+      });
+    }
+
+    function applyPdfZoomOnly(newZoom) {
+      pdfViewerState.zoom = Math.round(newZoom * 100) / 100;
+      pdfViewerState.pageCards.forEach(item => {
+        item.el.style.width = Math.round(item.baseWidth * pdfViewerState.zoom) + 'px';
+      });
+      const stage = document.getElementById('pdfViewerStage');
+      if (stage) stage.classList.toggle('is-zoomed', pdfViewerState.zoom > 1.02);
+      const lbl = document.getElementById('pdfZoomLabel');
+      if (lbl) lbl.innerText = Math.round(pdfViewerState.zoom * 100) + '%';
+    }
+
+    function setPdfZoom(newZoom, pivotX = null, pivotY = null) {
+      const stage = document.getElementById('pdfViewerStage');
+      const oldZoom = pdfViewerState.zoom || 1;
+      const clamped = Math.min(pdfViewerState.maxZoom, Math.max(pdfViewerState.minZoom, newZoom));
+      const ratio = clamped / oldZoom;
+      const px = pivotX !== null ? pivotX : stage.clientWidth / 2;
+      const py = pivotY !== null ? pivotY : stage.clientHeight / 2;
+      const prevSL = stage.scrollLeft;
+      const prevST = stage.scrollTop;
+
+      applyPdfZoomOnly(clamped);
+      stage.scrollLeft = Math.max(0, (prevSL + px) * ratio - px);
+      stage.scrollTop  = Math.max(0, (prevST + py) * ratio - py);
+    }
+
+    function stepPdfZoom(delta, pivotX = null, pivotY = null) {
+      setPdfZoom(pdfViewerState.zoom + delta, pivotX, pivotY);
+    }
+
+    function resetPdfZoom() {
+      const stage = document.getElementById('pdfViewerStage');
+      applyPdfZoomOnly(1);
+      if (stage) stage.scrollLeft = 0;
+    }
+
+    function extractDriveIdPdf(url) {
+      const s = String(url || '').trim();
+      let m = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (m && m[1]) return m[1];
+      m = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return (m && m[1]) ? m[1] : '';
+    }
+
+    async function openInAppPdfViewer(pdfUrl, title = 'Laporan P2H') {
+      const overlay = document.getElementById('inAppPdfOverlay');
+      const loadingEl = document.getElementById('inAppPdfLoading');
+      const loadingTxt = document.getElementById('inAppPdfLoadingText');
+      const pdfWrap = document.getElementById('pdfStageWrap');
+      const pdfStage = document.getElementById('pdfViewerStage');
+      const pdfLayer = document.getElementById('pdfZoomLayer');
+      const iframeWrap = document.getElementById('iframeStageWrap');
+      const frame = document.getElementById('inAppPdfFrame');
+      const subbar = document.getElementById('pdfZoomSubbar');
+
+      const token = ++pdfViewerState.reqToken;
+      pdfViewerState.isOpen = true;
+      pdfViewerState.rawUrl = pdfUrl;
+      pdfViewerState.title = title;
+      pdfViewerState.mode = 'loading';
+      pdfViewerState.zoom = 1;
+      pdfViewerState.pageCards = [];
+      pdfViewerState.totalPages = 0;
+
+      document.getElementById('inAppPdfTitle').innerText = title;
+      document.getElementById('inAppPdfSub').innerText = 'Memuat dokumen PDF...';
+      loadingTxt.innerText = 'Mengunduh dokumen PDF untuk zoom 2 jari...';
+      loadingEl.style.display = 'flex';
+      pdfWrap.classList.remove('active');
+      iframeWrap.classList.remove('active');
+      subbar.classList.remove('show');
+      pdfLayer.innerHTML = '';
+      frame.src = 'about:blank';
+
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (!pdfViewerState.pushedHistory) {
+        try { history.pushState({ weldcarePdfViewer: true }, ''); pdfViewerState.pushedHistory = true; } catch (e) {}
+      }
+
+      try {
+        const res = await callApi('getPdfBase64', [pdfUrl]);
+        if (token !== pdfViewerState.reqToken) return;
+
+        if (res && res.mode === 'pdf_base64' && res.base64 && window.pdfjsLib) {
+          loadingTxt.innerText = 'Merender halaman PDF...';
+          const binStr = atob(res.base64);
+          const bytes = new Uint8Array(binStr.length);
+          for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+
+          const pdfDoc = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+          if (token !== pdfViewerState.reqToken) return;
+
+          pdfViewerState.mode = 'pdf';
+          pdfViewerState.totalPages = pdfDoc.numPages;
+          pdfViewerState.pageCards = [];
+          pdfViewerState.zoom = 1;
+
+          pdfWrap.classList.add('active');
+          subbar.classList.add('show');
+          document.getElementById('inAppPdfSub').innerText = `${res.fileName || title} • Zoom 2 jari & geser aktif`;
+          document.getElementById('pdfPageStatus').innerText = `Halaman 1 / ${pdfDoc.numPages}`;
+          document.getElementById('pdfZoomLabel').innerText = '100%';
+
+          const availW = Math.min(Math.max(pdfStage.clientWidth - 26, 280), 960);
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+            if (token !== pdfViewerState.reqToken) return;
+            const page = await pdfDoc.getPage(pageNum);
+            const unscaled = page.getViewport({ scale: 1 });
+            const fitScale = availW / unscaled.width;
+            const renderScale = Math.min(fitScale * dpr * 1.6, 3.4);
+            const viewport = page.getViewport({ scale: renderScale });
+
+            const card = document.createElement('div');
+            card.className = 'pdf-page-card';
+            card.style.width = Math.round(availW) + 'px';
+
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.floor(viewport.width);
+            canvas.height = Math.floor(viewport.height);
+            canvas.style.width = '100%';
+            canvas.style.height = 'auto';
+
+            const badge = document.createElement('span');
+            badge.className = 'pdf-page-num';
+            badge.innerText = `${pageNum} / ${pdfDoc.numPages}`;
+
+            card.appendChild(canvas);
+            card.appendChild(badge);
+            pdfLayer.appendChild(card);
+
+            pdfViewerState.pageCards.push({ el: card, baseWidth: availW });
+
+            const ctx = canvas.getContext('2d', { alpha: false });
+            await page.render({ canvasContext: ctx, viewport }).promise;
+
+            if (pageNum === 1) {
+              loadingEl.style.display = 'none';
+              pdfStage.scrollTop = 0;
+              pdfStage.scrollLeft = 0;
+            }
+          }
+          loadingEl.style.display = 'none';
+          return;
+        }
+
+        // Fallback Embed Preview
+        const fid = extractDriveIdPdf(pdfUrl);
+        const embedUrl = (res && res.embedUrl) || (fid ? `https://drive.google.com/file/d/${fid}/preview` : pdfUrl);
+        showPdfFallbackEmbed(embedUrl, (res && res.fileName) || title);
+      } catch (err) {
+        if (token !== pdfViewerState.reqToken) return;
+        const fid = extractDriveIdPdf(pdfUrl);
+        const fallbackUrl = fid ? `https://drive.google.com/file/d/${fid}/preview` : pdfUrl;
+        showPdfFallbackEmbed(fallbackUrl, 'Mode Pratinjau Cadangan');
+      }
+    }
+
+    function showPdfFallbackEmbed(embedUrl, subLabel) {
+      const loadingEl = document.getElementById('inAppPdfLoading');
+      const iframeWrap = document.getElementById('iframeStageWrap');
+      const frame = document.getElementById('inAppPdfFrame');
+
+      pdfViewerState.mode = 'iframe';
+      document.getElementById('inAppPdfSub').innerText = subLabel || 'Pratinjau Dokumen';
+      iframeWrap.classList.add('active');
+
+      let settled = false;
+      const done = () => { if (!settled) { settled = true; loadingEl.style.display = 'none'; } };
+      frame.onload = done;
+      setTimeout(done, 4500);
+      frame.src = embedUrl;
+    }
+
+    function openCurrentPdfExternally() {
+      if (pdfViewerState.rawUrl) window.open(pdfViewerState.rawUrl, '_blank', 'noopener');
+    }
+
+    function closeInAppPdfViewer(fromPopState = false) {
+      if (!pdfViewerState.isOpen) return;
+      pdfViewerState.isOpen = false;
+      pdfViewerState.reqToken++;
+
+      const overlay = document.getElementById('inAppPdfOverlay');
+      const pdfWrap = document.getElementById('pdfStageWrap');
+      const iframeWrap = document.getElementById('iframeStageWrap');
+      const frame = document.getElementById('inAppPdfFrame');
+      const pdfLayer = document.getElementById('pdfZoomLayer');
+
+      overlay.classList.remove('open');
+      if (pdfWrap) pdfWrap.classList.remove('active');
+      if (iframeWrap) iframeWrap.classList.remove('active');
+      document.body.style.overflow = '';
+      if (frame) frame.src = 'about:blank';
+      if (pdfLayer) pdfLayer.innerHTML = '';
+
+      if (!fromPopState && pdfViewerState.pushedHistory) {
+        pdfViewerState.pushedHistory = false;
+        try { history.back(); } catch (e) {}
       }
     }
 
@@ -2634,9 +3248,7 @@
       if (catView) catView.style.display = 'none';
       if (histView) histView.style.display = 'block';
 
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-      let navMonitor = document.getElementById('navMonitor');
-      if (navMonitor) navMonitor.classList.add('active');
+      setActiveNavVisual('navMonitor');
 
       setTimeout(() => {
         openMonitorHistory(unitCode);
@@ -2660,8 +3272,8 @@
         categories.add(item.unit.kategori);
         locations.add(item.lastRecord && item.lastRecord.lokasi ? item.lastRecord.lokasi : (item.unit.lokasi || '-'));
       });
-      document.getElementById('filterCategory').innerHTML = '<option value="">Semua Kategori</option>' + Array.from(categories).sort().map(c => `<option value="${c}">${c}</option>`).join('');
-      document.getElementById('filterLocation').innerHTML = '<option value="">Semua Lokasi</option>' + Array.from(locations).sort().map(l => `<option value="${l}">${l}</option>`).join('');
+      document.getElementById('filterCategory').innerHTML = '<option value="">Semua Kategori</option>' + Array.from(categories).sort().map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      document.getElementById('filterLocation').innerHTML = '<option value="">Semua Lokasi</option>' + Array.from(locations).sort().map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
     }
 
     function openUninspectedPage() {
@@ -2709,23 +3321,23 @@
           ? `<span class="badge badge-good py-1 px-2"><i class="bi bi-check-circle me-1"></i>GOOD</span>`
           : (lastCondition === 'TROUBLE'
             ? `<span class="badge badge-trouble py-1 px-2"><i class="bi bi-exclamation-triangle-fill me-1"></i>TROUBLE</span>`
-            : `<span class="badge bg-secondary py-1 px-2">${lastCondition}</span>`);
+            : `<span class="badge bg-secondary py-1 px-2">${esc(lastCondition)}</span>`);
 
         html += `
         <div class="col-md-6 col-12">
-          <div class="card p-3 h-100 monitoring-bar-hover d-flex flex-column" style="border-left: 5px solid #DC2626 !important; cursor: pointer;" onclick="laporUlang('${item.unit.kategori}', '${item.unit.codeUnit}', 'uninspectedPage', 'navHome')">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <h6 class="fw-bold mb-0 fs-5" style="color: var(--text-primary);"><i class="bi bi-tools me-2" style="color: var(--accent-primary);"></i>${item.unit.codeUnit}</h6>
-              <span class="badge badge-trouble rounded-pill py-2 px-3" style="font-size:0.74rem;"><i class="bi bi-clock-history me-1"></i>${badgeText}</span>
+          <div class="card p-3 h-100 monitoring-bar-hover d-flex flex-column" style="border-left: 5px solid #DC2626 !important; cursor: pointer;" onclick="laporUlang('${esc(item.unit.kategori)}', '${esc(item.unit.codeUnit)}', 'uninspectedPage', 'navHome')">
+            <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+              <h6 class="fw-bold mb-0 fs-5 text-truncate" style="color: var(--text-primary);"><i class="bi bi-tools me-2" style="color: var(--accent-primary);"></i>${esc(item.unit.codeUnit)}</h6>
+              <span class="badge badge-trouble rounded-pill py-2 px-3 flex-shrink-0" style="font-size:0.74rem;"><i class="bi bi-clock-history me-1"></i>${esc(badgeText)}</span>
             </div>
             <hr class="divider-soft my-2">
             <div class="row g-2 small mb-2 flex-grow-1">
-              <div class="col-6"><span class="label-accent">Kategori:</span><br><span class="value-strong">${item.unit.kategori}</span></div>
-              <div class="col-6"><span class="label-accent">Tgl Terakhir:</span><br><span class="value-strong">${lastDateText}</span></div>
-              <div class="col-6"><span class="label-accent">Lokasi Terakhir:</span><br><span class="value-strong">${lastLocation}</span></div>
-              <div class="col-6"><span class="label-accent">Shift Terakhir:</span><br><span class="badge badge-soft-blue mt-1">${shiftValue}</span></div>
+              <div class="col-6"><span class="label-accent">Kategori:</span><br><span class="value-strong">${esc(item.unit.kategori)}</span></div>
+              <div class="col-6"><span class="label-accent">Tgl Terakhir:</span><br><span class="value-strong">${esc(lastDateText)}</span></div>
+              <div class="col-6"><span class="label-accent">Lokasi Terakhir:</span><br><span class="value-strong">${esc(lastLocation)}</span></div>
+              <div class="col-6"><span class="label-accent">Shift Terakhir:</span><br><span class="badge badge-soft-blue mt-1">${esc(shiftValue)}</span></div>
               <div class="col-6"><span class="label-accent">Kondisi:</span><br><div class="mt-1">${condBadge}</div></div>
-              <div class="col-6"><span class="label-accent">Pelapor:</span><br><span class="value-strong text-truncate d-block" title="${pelaporValue}">${pelaporValue}</span></div>
+              <div class="col-6"><span class="label-accent">Pelapor:</span><br><span class="value-strong text-truncate d-block" title="${esc(pelaporValue)}">${esc(pelaporValue)}</span></div>
             </div>
             <div class="mt-auto pt-2">
               <div class="text-center rounded-pill py-2" style="background: var(--accent-soft-bg); border: 1px dashed var(--accent-primary);">
@@ -2745,8 +3357,8 @@
         categories.add(item.unit.kategori);
         locations.add(item.lastRecord && item.lastRecord.lokasi ? item.lastRecord.lokasi : (item.unit.lokasi || '-'));
       });
-      document.getElementById('filterCategoryInspected').innerHTML = '<option value="">Semua Kategori</option>' + Array.from(categories).sort().map(c => `<option value="${c}">${c}</option>`).join('');
-      document.getElementById('filterLocationInspected').innerHTML = '<option value="">Semua Lokasi</option>' + Array.from(locations).sort().map(l => `<option value="${l}">${l}</option>`).join('');
+      document.getElementById('filterCategoryInspected').innerHTML = '<option value="">Semua Kategori</option>' + Array.from(categories).sort().map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      document.getElementById('filterLocationInspected').innerHTML = '<option value="">Semua Lokasi</option>' + Array.from(locations).sort().map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
     }
 
     function openInspectedPage() {
@@ -2790,34 +3402,34 @@
         let isPending = !(item.lastRecord && item.lastRecord.status === 'APPROVE');
         let cardBorder = isPending ? '#D97706' : '#059669';
         let badgeHtml = isPending
-          ? `<span class="badge badge-waiting rounded-pill py-2 px-3" style="font-size:0.74rem;"><i class="bi bi-hourglass-split me-1"></i>Waiting Approval</span>`
-          : `<span class="badge badge-good rounded-pill py-2 px-3" style="font-size:0.74rem;"><i class="bi bi-check2-circle me-1"></i>Selesai P2H</span>`;
+          ? `<span class="badge badge-waiting rounded-pill py-2 px-3 flex-shrink-0" style="font-size:0.74rem;"><i class="bi bi-hourglass-split me-1"></i>Waiting Approval</span>`
+          : `<span class="badge badge-good rounded-pill py-2 px-3 flex-shrink-0" style="font-size:0.74rem;"><i class="bi bi-check2-circle me-1"></i>Selesai P2H</span>`;
 
         let condBadge = lastCondition === 'GOOD'
           ? `<span class="badge badge-good py-1 px-2"><i class="bi bi-check-circle me-1"></i>GOOD</span>`
           : (lastCondition === 'TROUBLE'
             ? `<span class="badge badge-trouble py-1 px-2"><i class="bi bi-exclamation-triangle-fill me-1"></i>TROUBLE</span>`
-            : `<span class="badge bg-secondary py-1 px-2">${lastCondition}</span>`);
+            : `<span class="badge bg-secondary py-1 px-2">${esc(lastCondition)}</span>`);
 
         html += `
         <div class="col-md-6 col-12">
           <div class="card p-3 h-100 d-flex flex-column" style="border-left: 5px solid ${cardBorder} !important;">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <h6 class="fw-bold mb-0 fs-5" style="color: var(--text-primary);"><i class="bi bi-tools me-2" style="color: ${cardBorder};"></i>${item.unit.codeUnit}</h6>
+            <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+              <h6 class="fw-bold mb-0 fs-5 text-truncate" style="color: var(--text-primary);"><i class="bi bi-tools me-2" style="color: ${cardBorder};"></i>${esc(item.unit.codeUnit)}</h6>
               ${badgeHtml}
             </div>
             <hr class="divider-soft my-2">
             <div class="row g-2 small mb-2 flex-grow-1">
-              <div class="col-6"><span class="label-accent">Kategori:</span><br><span class="value-strong">${item.unit.kategori}</span></div>
-              <div class="col-6"><span class="label-accent">Tgl Terakhir:</span><br><span class="value-strong">${lastDateText}</span></div>
-              <div class="col-6"><span class="label-accent">Lokasi Terakhir:</span><br><span class="value-strong">${lastLocation}</span></div>
-              <div class="col-6"><span class="label-accent">Shift Terakhir:</span><br><span class="badge badge-soft-blue mt-1">${shiftValue}</span></div>
+              <div class="col-6"><span class="label-accent">Kategori:</span><br><span class="value-strong">${esc(item.unit.kategori)}</span></div>
+              <div class="col-6"><span class="label-accent">Tgl Terakhir:</span><br><span class="value-strong">${esc(lastDateText)}</span></div>
+              <div class="col-6"><span class="label-accent">Lokasi Terakhir:</span><br><span class="value-strong">${esc(lastLocation)}</span></div>
+              <div class="col-6"><span class="label-accent">Shift Terakhir:</span><br><span class="badge badge-soft-blue mt-1">${esc(shiftValue)}</span></div>
               <div class="col-6"><span class="label-accent">Kondisi:</span><br><div class="mt-1">${condBadge}</div></div>
-              <div class="col-6"><span class="label-accent">Pelapor:</span><br><span class="value-strong text-truncate d-block" title="${pelaporValue}">${pelaporValue}</span></div>
+              <div class="col-6"><span class="label-accent">Pelapor:</span><br><span class="value-strong text-truncate d-block" title="${esc(pelaporValue)}">${esc(pelaporValue)}</span></div>
             </div>
             <div class="row g-2 mt-auto pt-3 border-top divider-soft">
-              <div class="col-6"><button class="btn btn-outline-theme w-100 btn-sm" onclick="openHistoryFromCard('${item.unit.codeUnit}', 'inspectedPage', 'navHome', false)"><i class="bi bi-clock-history me-1"></i>Detail P2H</button></div>
-              <div class="col-6"><button class="btn btn-theme w-100 btn-sm" onclick="openHistoryFromCard('${item.unit.codeUnit}', 'inspectedPage', 'navHome', true)"><i class="bi bi-printer-fill me-1"></i>Cetak</button></div>
+              <div class="col-6"><button class="btn btn-outline-theme w-100 btn-sm" onclick="openHistoryFromCard('${esc(item.unit.codeUnit)}', 'inspectedPage', 'navHome', false)"><i class="bi bi-clock-history me-1"></i>Detail P2H</button></div>
+              <div class="col-6"><button class="btn btn-theme w-100 btn-sm" onclick="openHistoryFromCard('${esc(item.unit.codeUnit)}', 'inspectedPage', 'navHome', true)"><i class="bi bi-printer-fill me-1"></i>Cetak</button></div>
             </div>
           </div>
         </div>`;
@@ -2883,8 +3495,8 @@
         categories.add(item.unit.kategori);
         locations.add(item.lastRecord && item.lastRecord.lokasi ? item.lastRecord.lokasi : (item.unit.lokasi || '-'));
       });
-      document.getElementById('filterCategoryKondisi').innerHTML = '<option value="">Semua Kategori</option>' + Array.from(categories).sort().map(c => `<option value="${c}">${c}</option>`).join('');
-      document.getElementById('filterLocationKondisi').innerHTML = '<option value="">Semua Lokasi</option>' + Array.from(locations).sort().map(l => `<option value="${l}">${l}</option>`).join('');
+      document.getElementById('filterCategoryKondisi').innerHTML = '<option value="">Semua Kategori</option>' + Array.from(categories).sort().map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      document.getElementById('filterLocationKondisi').innerHTML = '<option value="">Semua Lokasi</option>' + Array.from(locations).sort().map(l => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
     }
 
     function applyDetailKondisiFilters() {
@@ -2920,24 +3532,24 @@
         html += `
         <div class="col-md-6 col-12">
           <div class="card p-3 h-100 d-flex flex-column" style="border-left: 5px solid ${borderColor} !important;">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <h6 class="fw-bold mb-0 fs-5" style="color: var(--text-primary);"><i class="bi bi-tools me-2" style="color: ${borderColor};"></i>${item.unit.codeUnit}</h6>
-              <span class="badge rounded-pill text-white py-2 px-3" style="background: ${borderColor}; font-size:0.78rem;"><i class="bi bi-info-circle me-1"></i>${item.kondisi}</span>
+            <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+              <h6 class="fw-bold mb-0 fs-5 text-truncate" style="color: var(--text-primary);"><i class="bi bi-tools me-2" style="color: ${borderColor};"></i>${esc(item.unit.codeUnit)}</h6>
+              <span class="badge rounded-pill text-white py-2 px-3 flex-shrink-0" style="background: ${borderColor}; font-size:0.78rem;"><i class="bi bi-info-circle me-1"></i>${esc(item.kondisi)}</span>
             </div>
             <hr class="divider-soft my-2">
             <div class="row g-2 small mb-2 flex-grow-1">
-              <div class="col-6"><span class="label-accent">Kategori:</span><br><span class="value-strong">${item.unit.kategori}</span></div>
-              <div class="col-6"><span class="label-accent">Tgl Terakhir:</span><br><span class="value-strong">${lastDateText}</span></div>
-              <div class="col-6"><span class="label-accent">Lokasi:</span><br><span class="value-strong">${lastLocation}</span></div>
-              <div class="col-6"><span class="label-accent">Shift:</span><br><span class="badge badge-soft-blue mt-1">${shiftValue}</span></div>
+              <div class="col-6"><span class="label-accent">Kategori:</span><br><span class="value-strong">${esc(item.unit.kategori)}</span></div>
+              <div class="col-6"><span class="label-accent">Tgl Terakhir:</span><br><span class="value-strong">${esc(lastDateText)}</span></div>
+              <div class="col-6"><span class="label-accent">Lokasi:</span><br><span class="value-strong">${esc(lastLocation)}</span></div>
+              <div class="col-6"><span class="label-accent">Shift:</span><br><span class="badge badge-soft-blue mt-1">${esc(shiftValue)}</span></div>
               <div class="col-12 mt-2 pt-2 border-top divider-soft text-end text-truncate">
                 <span class="label-accent">Pelapor: </span>
-                <span class="value-strong" title="${pelaporValue}">${pelaporValue}</span>
+                <span class="value-strong" title="${esc(pelaporValue)}">${esc(pelaporValue)}</span>
               </div>
             </div>
             <div class="row g-2 mt-auto pt-3 border-top divider-soft">
-              <div class="col-6"><button class="btn btn-outline-theme w-100 btn-sm" onclick="openHistoryFromCard('${item.unit.codeUnit}', 'detailKondisiPage', 'navHome', false)"><i class="bi bi-clock-history me-1"></i>Detail P2H</button></div>
-              <div class="col-6"><button class="btn btn-theme w-100 btn-sm" onclick="openHistoryFromCard('${item.unit.codeUnit}', 'detailKondisiPage', 'navHome', true)"><i class="bi bi-printer-fill me-1"></i>Cetak</button></div>
+              <div class="col-6"><button class="btn btn-outline-theme w-100 btn-sm" onclick="openHistoryFromCard('${esc(item.unit.codeUnit)}', 'detailKondisiPage', 'navHome', false)"><i class="bi bi-clock-history me-1"></i>Detail P2H</button></div>
+              <div class="col-6"><button class="btn btn-theme w-100 btn-sm" onclick="openHistoryFromCard('${esc(item.unit.codeUnit)}', 'detailKondisiPage', 'navHome', true)"><i class="bi bi-printer-fill me-1"></i>Cetak</button></div>
             </div>
           </div>
         </div>`;
