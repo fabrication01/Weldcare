@@ -949,15 +949,15 @@
           <div class="row g-3" id="categoryCardList"></div>
         </div>
 
-        <!-- HALAMAN APPROVAL GL -->
+        <!-- HALAMAN APPROVAL GL / SUPERVISOR / ADMIN -->
         <div id="approvalPage" class="page-section" style="display:none;">
           <div class="card p-4">
             <div class="border-bottom divider-soft pb-3 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
               <div>
                 <h5 class="section-heading m-0"><i class="bi bi-check2-square me-2" style="color: var(--accent-primary);"></i>Menunggu Approval</h5>
-                <p class="small section-subtitle m-0">Tinjau laporan P2H tim Anda.</p>
+                <p class="small section-subtitle m-0">Tinjau laporan P2H yang menunggu persetujuan.</p>
               </div>
-              <span class="badge badge-soft-blue px-3 py-2 rounded-pill"><i class="bi bi-shield-lock-fill me-1"></i>GL / Admin</span>
+              <span class="badge badge-soft-blue px-3 py-2 rounded-pill"><i class="bi bi-shield-lock-fill me-1"></i>GL / Spv / Admin</span>
             </div>
             <div id="approvalListContainer"></div>
           </div>
@@ -1159,7 +1159,7 @@
     }
 
     // =========================================================================
-    // PENGELOLA SESI SSO (1 PINTU LOGIN SAKU FABRIKASI + SINKRON ROLE)
+    // PENGELOLA SESI SSO (1 PINTU LOGIN SAKU FABRIKASI + MULTI-ROLE APPROVAL)
     // =========================================================================
     function getSsoSession() {
       const rawStr =
@@ -1174,13 +1174,15 @@
         const raw = JSON.parse(rawStr);
         const nik = String(raw.nik || raw.NIK || '').trim();
         if (!nik) return null;
+        const initRole = String(raw.role || raw.rules || raw.RULES || 'USER').trim().toUpperCase();
 
         return {
           nik: nik,
           nama: String(raw.nama || raw.NAMA || '').trim(),
           jabatan: String(raw.jabatan || raw.JABATAN || '-').trim(),
           perusahaan: String(raw.perusahaan || raw.company || raw.COMPANY || '-').trim(),
-          role: String(raw.role || raw.rules || raw.RULES || 'USER').trim().toUpperCase()
+          role: initRole,
+          sakuRole: initRole
         };
       } catch (e) {
         return null;
@@ -1189,21 +1191,26 @@
 
     function isSupervisorOrGL(user) {
       if (!user) return false;
-      const role = String(user.role || '').toUpperCase();
+      const roles = `${user.role || ''} ${user.sakuRole || ''}`.toUpperCase();
       const jabatan = String(user.jabatan || '').toUpperCase();
       return (
-        role.includes('SUPERVISOR') ||
-        role.includes('GROUP LEADER') ||
-        role.includes('GL') ||
+        roles.includes('SUPERVISOR') ||
+        roles.includes('GROUP LEADER') ||
+        roles.includes('GL') ||
         jabatan.includes('GROUP LEADER') ||
         jabatan.includes('SECTION HEAD')
       );
     }
 
+    function canApproveAll(user) {
+      if (!user) return false;
+      const roles = `${user.role || ''} ${user.sakuRole || ''}`.toUpperCase();
+      return roles.includes('ADMIN') || roles.includes('SUPERVISOR');
+    }
+
     function canAccessApproval(user) {
       if (!user) return false;
-      const role = String(user.role || '').toUpperCase();
-      return isSupervisorOrGL(user) || role.includes('ADMIN');
+      return isSupervisorOrGL(user) || canApproveAll(user);
     }
 
     function redirectToSakuLogin() {
@@ -1498,7 +1505,7 @@
       syncUserHeaderLabels();
       setupP2HCategories();
 
-      // Sinkron role SSO dari Database_Karyawan WELDCARE terlebih dahulu sebelum cek akses halaman tersimpan
+      // Sinkron role SSO dari Database_Karyawan WELDCARE terlebih dahulu (sakuRole tetap terjaga)
       await syncSsoRoleFromWeldcareDb();
 
       const saved = readWeldcareNav();
@@ -1535,12 +1542,13 @@
             confirmButtonText: '<i class="bi bi-clock-history me-1"></i> Buka Riwayat',
             cancelButtonText: 'Tutup'
           }).then((resAlert) => { if (resAlert.isConfirmed) navTo('historyPage', 'navHistory'); });
-        } else if (isSupervisorOrGL(currentUser)) {
-          const pendingList = await callApi('getPendingApprovals', [currentUser.nik]);
+        } else if (canAccessApproval(currentUser)) {
+          const filterNik = canApproveAll(currentUser) ? '' : currentUser.nik;
+          const pendingList = await callApi('getPendingApprovals', [filterNik]);
           if (pendingList && pendingList.length > 0) {
             Swal.fire({
               title: 'Ada Laporan Menunggu!',
-              text: `Terdapat ${pendingList.length} laporan P2H baru.`,
+              text: `Terdapat ${pendingList.length} laporan P2H menunggu approval.`,
               icon: 'info',
               showCancelButton: true,
               confirmButtonText: 'Buka Approval',
@@ -1570,7 +1578,7 @@
         Swal.fire({
           icon: 'error',
           title: 'Akses Ditolak!',
-          text: 'Maaf, menu Approval ini khusus untuk Group Leader (GL), Supervisor, atau Admin.',
+          text: 'Maaf, menu Approval ini khusus untuk Group Leader (GL), Supervisor, atau Administrator.',
           confirmButtonColor: '#2563EB'
         });
         return;
@@ -2021,7 +2029,7 @@
       if (canAccessApproval(currentUser)) {
         navTo('approvalPage', 'navApproval');
       } else {
-        Swal.fire({ icon: 'error', title: 'Akses Ditolak!', text: 'Maaf, menu Approval ini khusus untuk Group Leader (GL), Supervisor, atau Admin.', confirmButtonColor: '#2563EB' });
+        Swal.fire({ icon: 'error', title: 'Akses Ditolak!', text: 'Maaf, menu Approval ini khusus untuk Group Leader (GL), Supervisor, atau Administrator.', confirmButtonColor: '#2563EB' });
       }
     }
 
@@ -2326,6 +2334,7 @@
         html: `
           <div class="text-start p-3 rounded-4 small mb-3 sub-card">
             <p class="mb-1 label-accent">Pelapor: <span class="value-strong">${esc(data.pelapor)}</span></p>
+            <p class="mb-1 label-accent">Group Leader (GL): <span class="value-strong">${esc(data.namaGL || data.nikGL || '-')}</span></p>
             <p class="mb-1 label-accent">Waktu: <span class="value-strong">${new Date(data.timestamp).toLocaleString('id-ID')}</span></p>
             <p class="mb-1 label-accent">Status: <span class="badge ${statusBadgeClass}">${esc(data.status)}</span></p>
             <p class="mb-0 label-accent">Catatan GL: <span class="value-strong">${esc(data.catatanGL || '-')}</span></p>
@@ -2419,13 +2428,14 @@
     }
 
     // =========================================================================
-    // APPROVAL GROUP LEADER
+    // APPROVAL GROUP LEADER / SUPERVISOR / ADMINISTRATOR
     // =========================================================================
     async function loadApprovals() {
       let container = document.getElementById('approvalListContainer');
       container.innerHTML = `<div class="text-center py-5"><div class="spinner-border text-primary"></div></div>`;
       try {
-        const list = await callApi('getPendingApprovals', [currentUser.nik]);
+        const filterNik = canApproveAll(currentUser) ? '' : currentUser.nik;
+        const list = await callApi('getPendingApprovals', [filterNik]);
         if (!list || list.length === 0) {
           container.innerHTML = `<div class="text-center py-5 rounded-4 sub-card"><i class="bi bi-check-circle display-4 text-success mb-2 d-block"></i><h6 class="fw-bold" style="color: var(--text-primary);">Selesai!</h6><p class="small text-muted m-0">Tidak ada laporan pending.</p></div>`;
           return;
@@ -2444,6 +2454,7 @@
             <div class="row g-2 p-2 rounded-3 small my-2" style="background: var(--surface-card-solid); border: 1px solid var(--border-subtle);">
               <div class="col-6 label-accent">Pelapor:<br><span class="value-strong">${esc(item.pelapor)}</span></div>
               <div class="col-6 label-accent">Lokasi:<br><span class="value-strong">${esc(item.lokasi)}</span></div>
+              <div class="col-12 label-accent border-top divider-soft pt-1 mt-1">Group Leader (GL): <span class="value-strong" style="color: var(--accent-primary);">${esc(item.namaGL || item.nikGL || '-')}</span></div>
             </div>
             <button class="btn btn-theme w-100 btn-sm py-2" onclick="openApprovalPopup(${item.rowIdx})"><i class="bi bi-eye me-1"></i> Tinjau Laporan</button>
           </div>`;
@@ -2516,6 +2527,10 @@
       Swal.fire({
         title: `<span class="fs-6 fw-bold" style="color: var(--accent-primary);">Tinjau - ${esc(item.kodeUnit)}</span>`,
         html: `
+          <div class="text-start p-2 px-3 rounded-4 small mb-3 sub-card">
+            <span class="label-accent">Pelapor:</span> <span class="value-strong">${esc(item.pelapor)}</span> &bull;
+            <span class="label-accent">GL:</span> <span class="value-strong" style="color: var(--accent-primary);">${esc(item.namaGL || item.nikGL || '-')}</span>
+          </div>
           <ul class="ps-3 mb-3 p-3 text-start swal-custom-list" style="max-height: 250px; overflow-y: auto;">${detailsHtml}</ul>
           <div class="mt-2 text-start border-top divider-soft pt-3">
             <label class="fw-bold small mb-1 label-accent">Catatan Lanjutan (Opsional):</label>
@@ -2549,9 +2564,11 @@
         return d;
       });
 
+      const targetGlLabel = item.namaGL || item.nikGL || currentUser.nama;
+
       Swal.fire({
         title: 'Konfirmasi',
-        text: `Ubah status laporan menjadi ${status}?`,
+        html: `Ubah status laporan menjadi <b>${status}</b>?<br><small class="text-muted">Keterangan approval tetap tercatat atas nama GL: <b>${esc(targetGlLabel)}</b></small>`,
         icon: 'question',
         showCancelButton: true,
         confirmButtonColor: status === 'APPROVE' ? '#059669' : '#DC2626',
@@ -2563,7 +2580,10 @@
           Swal.fire({ title: 'Memproses...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
           try {
             const finalDetails = await uploadAllRepairPhotos(updatedDetails);
-            await callApi('updateApprovalWithRepair', [rowIdx, status, generalCat, finalDetails, currentUser.nik, currentUser.nama]);
+            // Kirim NIK & Nama GL yang dipilih pelapor (fallback ke currentUser jika kosong)
+            const keepNikGL = item.nikGL || currentUser.nik;
+            const keepNamaGL = item.namaGL || currentUser.nama;
+            await callApi('updateApprovalWithRepair', [rowIdx, status, generalCat, finalDetails, keepNikGL, keepNamaGL]);
             Swal.fire({ icon: 'success', title: 'Berhasil!', timer: 1500, showConfirmButton: false });
             loadApprovals();
           } catch (err) {
@@ -3120,7 +3140,6 @@
           return;
         }
 
-        // Fallback Embed Preview
         const fid = extractDriveIdPdf(pdfUrl);
         const embedUrl = (res && res.embedUrl) || (fid ? `https://drive.google.com/file/d/${fid}/preview` : pdfUrl);
         showPdfFallbackEmbed(embedUrl, (res && res.fileName) || title);
